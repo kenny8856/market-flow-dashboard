@@ -32,6 +32,9 @@ data/
 *.txt
 *.log
 
+# Local-only TradingView viewer (never deploy to GitHub)
+local_tv_viewer/
+
 # Scratch & debug files
 scratch/
 *.bin
