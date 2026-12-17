@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>全球跨市場宏觀資金儀表板</title>
+    <script src="assets/echarts.min.js"></script>
+    <style>
+        :root {
+            --bg-main: #0b1120;
+            --bg-card: rgba(15, 23, 42, 0.9);
+            --border: rgba(148, 163, 184, 0.16);
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", sans-serif;
+            background: var(--bg-main);
+            color: var(--text-primary);
+            padding: 16px;
+            line-height: 1.5;
+        }
+        .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+        .container { max-width: 1440px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+        }
+        .section-title {
+            font-size: 15px;
+            font-weight: 800;
+            color: #e2e8f0;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 1fr;
+            gap: 16px;
+        }
+        .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 10px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 700;
+            background: rgba(30, 41, 59, 0.9);
+            border: 1px solid rgba(148, 163, 184, 0.22);
+        }
+        .score-big { font-size: 38px; font-weight: 900; line-height: 1.1; }
+        .pillar-list { display: flex; flex-direction: column; gap: 10px; }
+        .pillar-meta { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 4px; }
+        .pillar-meta small { color: var(--text-secondary); }
+        .pillar-bar-bg { height: 7px; background: rgba(255,255,255,0.08); border-radius: 99px; overflow: hidden; }
+        .pillar-bar-fill { height: 100%; border-radius: 99px; }
+        .gates-grid {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 10px;
+        }
+        .gate-card {
+            background: rgba(15, 23, 42, 0.75);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px;
+            border-top-width: 3px;
+        }
+        .gate-green { border-top-color: #10b981; }
+        .gate-yellow { border-top-color: #f59e0b; }
+        .gate-red { border-top-color: #ef4444; }
+        .gate-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #cbd5e1; gap: 4px; }
+        .gate-status { font-size: 10px; font-weight: 800; opacity: 0.85; }
+        .gate-val { font-size: 20px; font-weight: 800; margin: 6px 0 4px; font-family: monospace; }
+        .gate-val small { font-size: 12px; color: var(--text-secondary); font-weight: 500; }
+        .gate-note { font-size: 11px; color: var(--text-secondary); }
+        .proxy-badge {
+            background: rgba(245, 158, 11, 0.2);
+            color: #fbbf24;
+            padding: 1px 5px;
+            border-radius: 4px;
+            font-size: 10px;
+        }
+        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .chart-box { width: 100%; height: 350px; }
+        .alert-banner {
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+        .alert-danger {
+            background: rgba(239, 68, 68, 0.16);
+            border: 1px solid rgba(239, 68, 68, 0.5);
+            color: #fecaca;
+        }
+        .ratio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .ratio-card {
+            background: rgba(30, 41, 59, 0.55);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px 12px;
+        }
+        .ratio-head { display: flex; justify-content: space-between; font-size: 13px; }
+        .ratio-val { font-size: 18px; font-weight: 800; margin: 4px 0; }
+        .ratio-legs { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--text-secondary); }
+        .state-pill {
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            background: rgba(56, 189, 248, 0.14);
+            color: #7dd3fc;
+            border: 1px solid rgba(56, 189, 248, 0.35);
+        }
+        .etf-list { display: flex; flex-direction: column; gap: 8px; }
+        .etf-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            background: rgba(30, 41, 59, 0.55);
+            border: 1px solid var(--border);
+            border-left: 4px solid #38bdf8;
+            border-radius: 8px;
+            flex-wrap: wrap;
+        }
+        .etf-code { font-size: 14px; font-weight: 800; color: #38bdf8; margin-right: 6px; }
+        .etf-name { font-size: 14px; margin-right: 6px; }
+        .etf-guidance { font-size: 12px; color: var(--text-secondary); margin-top: 3px; }
+        .etf-metrics { display: flex; gap: 16px; align-items: center; }
+        .etf-metrics > div { display: flex; flex-direction: column; align-items: flex-end; }
+        .etf-metrics small { font-size: 10px; color: var(--text-secondary); }
+        .mkt-chip, .ok-chip, .muted-chip, .warn-chip {
+            display: inline-block;
+            font-size: 10.5px;
+            padding: 1px 6px;
+            border-radius: 4px;
+            margin-right: 4px;
+            font-weight: 700;
+        }
+        .mkt-chip { background: rgba(148,163,184,0.16); color: #cbd5e1; }
+        .ok-chip { background: rgba(16,185,129,0.16); color: #34d399; }
+        .muted-chip { background: rgba(148,163,184,0.12); color: #94a3b8; }
+        .warn-prem { background: rgba(245,158,11,0.2); color: #fbbf24; }
+        .warn-cot { background: rgba(239,68,68,0.2); color: #fca5a5; }
+        .blocked-box { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+        .blocked-row {
+            padding: 8px 10px;
+            border-radius: 7px;
+            background: rgba(127, 29, 29, 0.16);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            font-size: 12px;
+        }
+        .blocked-badge {
+            background: #dc2626;
+            color: #fff;
+            padding: 1px 6px;
+            border-radius: 4px;
+            font-size: 10.5px;
+            font-weight: 800;
+            margin-right: 6px;
+        }
+        .blocked-guide { color: #fca5a5; margin-top: 3px; font-size: 11.5px; }
+        .strategy-box {
+            margin-top: 14px;
+            padding: 12px 14px;
+            border-radius: 10px;
+            background: rgba(30, 41, 59, 0.65);
+            border: 1px solid rgba(99, 102, 241, 0.35);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .theme-chip {
+            display: inline-block;
+            padding: 3px 9px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-right: 6px;
+        }
+        .theme-fav { background: rgba(16,185,129,0.18); color: #34d399; border: 1px solid rgba(16,185,129,0.35); }
+        .theme-avoid { background: rgba(239,68,68,0.15); color: #fca5a5; border: 1px solid rgba(239,68,68,0.3); }
+        .jump-btn {
+            background: rgba(99, 102, 241, 0.25);
+            color: #e0e7ff;
+            border: 1px solid rgba(99, 102, 241, 0.55);
+            border-radius: 7px;
+            padding: 5px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .jump-btn:hover { background: rgba(99, 102, 241, 0.45); }
+        .muted-text { color: var(--text-secondary); }
+        .stock-pick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+        .stock-pick-panel {
+            background: rgba(15, 23, 42, 0.55);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .stock-pick-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 10px;
+            background: rgba(30, 41, 59, 0.55);
+            border-radius: 7px;
+            flex-wrap: wrap;
+        }
+        .empty-box { padding: 16px; text-align: center; color: var(--text-secondary); font-size: 13px; }
+        .footer { text-align: center; color: var(--text-secondary); font-size: 11.5px; padding: 6px 0; }
+        @media (max-width: 1100px) {
+            .gates-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .hero-grid, .two-col, .stock-pick-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 640px) {
+            .gates-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .ratio-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- Hero Summary -->
+    <div class="card hero-grid">
+        <div>
+            <div style="font-size:12px; color:#94a3b8; font-weight:700;">GLOBAL MACRO CAPITAL FLOW & REGIME MONITOR</div>
+            <div style="display:flex; align-items:baseline; gap:14px; margin-top:6px; flex-wrap:wrap;">
+                <span class="score-big mono" style="color:#fbbf24;">-22.3</span>
+                <div>
+                    <div style="font-size:17px; font-weight:800; color:#fbbf24;">謹慎防禦（水閘收緊・降低槓桿）</div>
+                    <div style="font-size:12px; color:#94a3b8;">美股基準日：<span class="mono">2026-12-16</span> ｜ 台股籌碼基準：<span class="mono">2026-12-16</span></div>
+                </div>
+            </div>
+            <div class="hero-badges">
+                <span class="badge">🧭 四象限：<strong>通縮衰退（成長弱・通膨降）</strong></span>
+                <span class="badge">⚖️ 股債相關：<strong style="color:#34d399">-0.154</strong>（股債負相關保護有效）</span>
+                <span class="badge">🇹🇼 外資5日現貨：<strong class="mono" style="color:#34d399">-381.8億</strong> ｜ 期貨淨OI：<strong class="mono" style="color:#34d399">-99,571口</strong></span>
+                <span class="badge">🛡️ 建議台股水位：<strong style="color:#fde047;">20% - 40%</strong></span>
+            </div>
+        </div>
+        <div class="pillar-list">
+            
+        <div class="pillar-row">
+            <div class="pillar-meta">
+                <span>美元流動性水閘 <small>(30%)</small></span>
+                <strong style="color:#38bdf8; font-family:monospace;">-3.7</strong>
+            </div>
+            <div class="pillar-bar-bg">
+                <div class="pillar-bar-fill" style="width:48.1%; background:#38bdf8;"></div>
+            </div>
+        </div>
+        
+        <div class="pillar-row">
+            <div class="pillar-meta">
+                <span>信用利差與衍生品 <small>(20%)</small></span>
+                <strong style="color:#f87171; font-family:monospace;">-69.1</strong>
+            </div>
+            <div class="pillar-bar-bg">
+                <div class="pillar-bar-fill" style="width:15.5%; background:#f87171;"></div>
+            </div>
+        </div>
+        
+        <div class="pillar-row">
+            <div class="pillar-meta">
+                <span>商品比值與通膨脈衝 <small>(20%)</small></span>
+                <strong style="color:#38bdf8; font-family:monospace;">-0.3</strong>
+            </div>
+            <div class="pillar-bar-bg">
+                <div class="pillar-bar-fill" style="width:49.9%; background:#38bdf8;"></div>
+            </div>
+        </div>
+        
+        <div class="pillar-row">
+            <div class="pillar-meta">
+                <span>CFTC 籌碼擁擠度 <small>(15%)</small></span>
+                <strong style="color:#f87171; font-family:monospace;">-32.0</strong>
+            </div>
+            <div class="pillar-bar-bg">
+                <div class="pillar-bar-fill" style="width:34.0%; background:#f87171;"></div>
+            </div>
+        </div>
+        
+        <div class="pillar-row">
+            <div class="pillar-meta">
+                <span>亞洲傳導與相關性體制 <small>(15%)</small></span>
+                <strong style="color:#f87171; font-family:monospace;">-16.7</strong>
+            </div>
+            <div class="pillar-bar-bg">
+                <div class="pillar-bar-fill" style="width:41.6%; background:#f87171;"></div>
+            </div>
+        </div>
+        
+        </div>
+    </div>
+
+    <!-- Block 1: Six Water Gates -->
+    <div class="card">
+        <div class="section-title">
+            <span>🚰 六大美元流動性與風險水閘</span>
+            <span style="font-size:12px; color:#94a3b8; font-weight:500;">評估資金寬鬆度、利率壓力與衍生品避險需求</span>
+        </div>
+        <div class="gates-grid">
+            
+        <div class="gate-card gate-green">
+            <div class="gate-top">
+                <span class="gate-name">🟢 美元淨流動性 </span>
+                <span class="gate-status">GREEN</span>
+            </div>
+            <div class="gate-val">5865.7 <small>B</small></div>
+            <div class="gate-note">區間變動 +74.9B（SOFR 4.20%）</div>
+        </div>
+        
+        <div class="gate-card gate-red">
+            <div class="gate-top">
+                <span class="gate-name">🔴 10Y 實質利率 </span>
+                <span class="gate-status">RED</span>
+            </div>
+            <div class="gate-val">2.77 <small>%</small></div>
+            <div class="gate-note">區間變動 -0.01%</div>
+        </div>
+        
+        <div class="gate-card gate-red">
+            <div class="gate-top">
+                <span class="gate-name">🔴 美元指數 </span>
+                <span class="gate-status">RED</span>
+            </div>
+            <div class="gate-val">106.62 <small>pt</small></div>
+            <div class="gate-note">區間漲跌 +3.61%</div>
+        </div>
+        
+        <div class="gate-card gate-green">
+            <div class="gate-top">
+                <span class="gate-name">🟢 債市波動 (MOVE) </span>
+                <span class="gate-status">GREEN</span>
+            </div>
+            <div class="gate-val">86.56 <small>pt</small></div>
+            <div class="gate-note">區間變動 -5.9pt</div>
+        </div>
+        
+        <div class="gate-card gate-red">
+            <div class="gate-top">
+                <span class="gate-name">🔴 高收益債 OAS </span>
+                <span class="gate-status">RED</span>
+            </div>
+            <div class="gate-val">3.91 <small>%</small></div>
+            <div class="gate-note">信用利差區間變動 +0.61%</div>
+        </div>
+        
+        <div class="gate-card gate-yellow">
+            <div class="gate-top">
+                <span class="gate-name">🟡 VIX 期限比 </span>
+                <span class="gate-status">YELLOW</span>
+            </div>
+            <div class="gate-val">0.97 <small>x</small></div>
+            <div class="gate-note">VIX 23.8 / SKEW 139.5</div>
+        </div>
+        
+        </div>
+    </div>
+
+    <!-- Block 2: Quadrant Trajectory + Asset Flow Ranking -->
+    <div class="two-col">
+        <div class="card">
+            <div class="section-title">
+                <span>🧭 總經成長與通膨四象限（近期演進軌跡）</span>
+                <span class="state-pill">通縮衰退（成長弱・通膨降）</span>
+            </div>
+            <div id="quadrantChart" class="chart-box"></div>
+        </div>
+        <div class="card">
+            <div class="section-title">
+                <span>🌊 跨資產資金流向強度排行</span>
+                <span style="font-size:12px; color:#94a3b8; font-weight:500;">多週期波動調整動能評分</span>
+            </div>
+            <div id="flowChart" class="chart-box"></div>
+        </div>
+    </div>
+
+    <!-- Block 3: Commodity Ratios 4-State + Institutional COT Crowding -->
+    <div class="two-col">
+        <div class="card">
+            <div class="section-title">
+                <span>🧪 商品比值結構與分子分母拆解</span>
+                <span class="state-pill">流動性緊縮（金小跌↓油暴跌↓↓）</span>
+            </div>
+            
+            <div class="ratio-grid">
+                
+        <div class="ratio-card">
+            <div class="ratio-head">
+                <strong>金油比</strong>
+                <span class="mono" style="color:#fb7185; font-weight:700;">+0.47%</span>
+            </div>
+            <div class="ratio-val mono">46.4488</div>
+            <div class="ratio-legs">
+                <span>分子: <b style="color:#34d399">-9.04%</b></span>
+                <span>分母: <b style="color:#34d399">-9.46%</b></span>
+            </div>
+        </div>
+        
+        <div class="ratio-card">
+            <div class="ratio-head">
+                <strong>銅油比</strong>
+                <span class="mono" style="color:#34d399; font-weight:700;">-8.06%</span>
+            </div>
+            <div class="ratio-val mono">0.0667</div>
+            <div class="ratio-legs">
+                <span>分子: <b style="color:#34d399">-16.77%</b></span>
+                <span>分母: <b style="color:#34d399">-9.46%</b></span>
+            </div>
+        </div>
+        
+        <div class="ratio-card">
+            <div class="ratio-head">
+                <strong>銅金比</strong>
+                <span class="mono" style="color:#34d399; font-weight:700;">-8.49%</span>
+            </div>
+            <div class="ratio-val mono">0.0014</div>
+            <div class="ratio-legs">
+                <span>分子: <b style="color:#34d399">-16.77%</b></span>
+                <span>分母: <b style="color:#34d399">-9.04%</b></span>
+            </div>
+        </div>
+        
+        <div class="ratio-card">
+            <div class="ratio-head">
+                <strong>金銀比</strong>
+                <span class="mono" style="color:#fb7185; font-weight:700;">+14.04%</span>
+            </div>
+            <div class="ratio-val mono">87.9341</div>
+            <div class="ratio-legs">
+                <span>分子: <b style="color:#34d399">-9.04%</b></span>
+                <span>分母: <b style="color:#34d399">-20.24%</b></span>
+            </div>
+        </div>
+        
+            </div>
+        </div>
+        <div class="card">
+            <div class="section-title">
+                <span>🎯 機構期貨籌碼擁擠度水位</span>
+                <span style="font-size:12px; color:#94a3b8; font-weight:500;">三年歷史百分位極端逆向預警</span>
+            </div>
+            <div id="cotChart" class="chart-box"></div>
+        </div>
+    </div>
+
+    <!-- Block 4: Actionable TW ETFs & Theme Strategy -->
+    <div class="card">
+        <div class="section-title">
+            <span>🚀 台股跨資產 ETF 實戰配置與主題連動</span>
+            <button class="jump-btn" onclick="jumpToThemes()">前往主題籃子檢視 ↗</button>
+        </div>
+        <div class="etf-list">
+            
+            <div class="etf-row">
+                <div class="etf-main">
+                    <div>
+                        <span class="etf-code mono">00632R</span>
+                        <strong class="etf-name">元大台灣50反1</strong>
+                        <span class="mkt-chip">TWSE</span>
+                        <span class="ok-chip">站上月線</span>
+                        
+                    </div>
+                    <div class="etf-guidance">趨勢與流動性俱佳，可納入配置觀察</div>
+                </div>
+                <div class="etf-metrics mono">
+                    <div><small>收盤</small><b>11.85</b></div>
+                    <div><small>5日</small><b style="color:#fb7185;">+4.13%</b></div>
+                    <div><small>均量</small><b>44.66 億</b></div>
+                    <div><small>流向分</small><b style="color:#38bdf8;">+67.9</b></div>
+                </div>
+            </div>
+            
+            <div class="etf-row">
+                <div class="etf-main">
+                    <div>
+                        <span class="etf-code mono">00673R</span>
+                        <strong class="etf-name">期元大S&P原油反1</strong>
+                        <span class="mkt-chip">TWSE</span>
+                        <span class="ok-chip">站上月線</span>
+                        <span class="warn-chip warn-cot">籌碼極端擁擠</span>
+                    </div>
+                    <div class="etf-guidance">期貨籌碼極端擁擠，控管部位</div>
+                </div>
+                <div class="etf-metrics mono">
+                    <div><small>收盤</small><b>12.09</b></div>
+                    <div><small>5日</small><b style="color:#fb7185;">+6.90%</b></div>
+                    <div><small>均量</small><b>2.37 億</b></div>
+                    <div><small>流向分</small><b style="color:#38bdf8;">+46.4</b></div>
+                </div>
+            </div>
+            
+            <div class="etf-row">
+                <div class="etf-main">
+                    <div>
+                        <span class="etf-code mono">00679B</span>
+                        <strong class="etf-name">元大美債20年</strong>
+                        <span class="mkt-chip">TPEx</span>
+                        <span class="ok-chip">站上月線</span>
+                        
+                    </div>
+                    <div class="etf-guidance">趨勢與流動性俱佳，可納入配置觀察</div>
+                </div>
+                <div class="etf-metrics mono">
+                    <div><small>收盤</small><b>26.93</b></div>
+                    <div><small>5日</small><b style="color:#fb7185;">+1.47%</b></div>
+                    <div><small>均量</small><b>7.25 億</b></div>
+                    <div><small>流向分</small><b style="color:#38bdf8;">+30.2</b></div>
+                </div>
+            </div>
+            
+            <div class="etf-row">
+                <div class="etf-main">
+                    <div>
+                        <span class="etf-code mono">00687B</span>
+                        <strong class="etf-name">國泰20年美債</strong>
+                        <span class="mkt-chip">TPEx</span>
+                        <span class="ok-chip">站上月線</span>
+                        
+                    </div>
+                    <div class="etf-guidance">趨勢與流動性俱佳，可納入配置觀察</div>
+                </div>
+                <div class="etf-metrics mono">
+                    <div><small>收盤</small><b>27.95</b></div>
+                    <div><small>5日</small><b style="color:#fb7185;">+0.18%</b></div>
+                    <div><small>均量</small><b>4.55 億</b></div>
+                    <div><small>流向分</small><b style="color:#38bdf8;">+30.2</b></div>
+                </div>
+            </div>
+            
+            <div class="etf-row">
+                <div class="etf-main">
+                    <div>
+                        <span class="etf-code mono">00680L</span>
+                        <strong class="etf-name">元大美債20正2</strong>
+                        <span class="mkt-chip">TWSE</span>
+                        <span class="ok-chip">站上月線</span>
+                        
+                    </div>
+                    <div class="etf-guidance">趨勢與流動性俱佳，可納入配置觀察</div>
+                </div>
+                <div class="etf-metrics mono">
+                    <div><small>收盤</small><b>6.47</b></div>
+                    <div><small>5日</small><b style="color:#fb7185;">+3.69%</b></div>
+                    <div><small>均量</small><b>6,888 萬</b></div>
+                    <div><small>流向分</small><b style="color:#38bdf8;">+30.2</b></div>
+                </div>
+            </div>
+            
+        </div>
+        <div class="blocked-box">
+            
+        <div class="blocked-row">
+            <span class="blocked-badge">流動性不足攔截</span>
+            <strong class="mono">00682U</strong> 期元大美元指數
+            <span class="muted-text">（均量 27 萬）</span>
+            <div class="blocked-guide">流動性不足攔截；資金轉向美元時改採拉高現金／美元定存防禦、降低股票水位</div>
+        </div>
+        
+        <div class="blocked-row">
+            <span class="blocked-badge">流動性不足攔截</span>
+            <strong class="mono">00684R</strong> 期元大美元指反1
+            <span class="muted-text">（均量 137 萬）</span>
+            <div class="blocked-guide">流動性不足攔截；資金轉向美元時改採拉高現金／美元定存防禦、降低股票水位</div>
+        </div>
+        
+        <div class="blocked-row">
+            <span class="blocked-badge">流動性不足攔截</span>
+            <strong class="mono">00683L</strong> 期元大美元指正2
+            <span class="muted-text">（均量 259 萬）</span>
+            <div class="blocked-guide">流動性不足攔截；資金轉向美元時改採拉高現金／美元定存防禦、降低股票水位</div>
+        </div>
+        
+        </div>
+        <div class="strategy-box">
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; align-items:center;">
+                <div><strong>📋 台股配置定調：</strong>成長動能偏弱：配置長天期美債與防禦型資產，台股僅保留高確定性龍頭</div>
+                <div class="badge">建議總曝險：<strong style="color:#fde047;">20% - 40%</strong></div>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; font-size:12.5px;">
+                <div><span class="muted-text">優先關注族群：</span><span class="theme-chip theme-fav">醫療</span><span class="theme-chip theme-fav">國防</span><span class="theme-chip theme-fav">電力</span><span class="theme-chip theme-fav">半導體</span></div>
+                <div><span class="muted-text">建議避開／減碼：</span><span class="theme-chip theme-avoid">航運</span><span class="theme-chip theme-avoid">電動車</span><span class="theme-chip theme-avoid">加密股</span></div>
+            </div>
+        </div>
+        <div class="stock-pick-grid">
+            <div class="stock-pick-panel">
+                <div style="font-size:13.5px; font-weight:800; color:#34d399;">🎯 偏好族群達標個股（趨勢 × 法人雙篩）</div>
+                
+            <div class="stock-pick-row" style="border-left: 3px solid #10b981;">
+                <div>
+                    <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                        <a href="stock_1795.html" onclick="openParentStock('1795', '美時', event)" class="etf-code mono" style="text-decoration:none;">1795</a>
+                        <strong>美時</strong>
+                        <span class="mkt-chip">醫療</span>
+                        <span class="ok-chip" style="background:rgba(56,189,248,0.15); color:#7dd3fc;">關聯</span>
+                        <span class="mkt-chip" style="background:rgba(16,185,129,0.16); color:#34d399;">✅ 趨勢與籌碼達標</span>
+                    </div>
+                    <div class="etf-guidance">
+                        收盤 <b class="mono">153.00</b> ｜ 相對大盤 <b class="mono">+35.34%</b> ｜ 均量 <b class="mono">4.96 億</b>
+                    </div>
+                </div>
+                <div class="etf-metrics mono">
+                    <div><small>5日</small><b style="color:#fb7185;">+30.77%</b></div>
+                    <div><small>5日法人</small><b style="color:#fb7185;">+3,450張 (+5.28億)</b></div>
+                </div>
+            </div>
+            
+            <div class="stock-pick-row" style="border-left: 3px solid #10b981;">
+                <div>
+                    <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                        <a href="stock_1519.html" onclick="openParentStock('1519', '華城', event)" class="etf-code mono" style="text-decoration:none;">1519</a>
+                        <strong>華城</strong>
+                        <span class="mkt-chip">電力</span>
+                        <span class="ok-chip" style="background:rgba(56,189,248,0.15); color:#7dd3fc;">關聯</span>
+                        <span class="mkt-chip" style="background:rgba(16,185,129,0.16); color:#34d399;">✅ 趨勢與籌碼達標</span>
+                    </div>
+                    <div class="etf-guidance">
+                        收盤 <b class="mono">531.00</b> ｜ 相對大盤 <b class="mono">+12.39%</b> ｜ 均量 <b class="mono">7.73 億</b>
+                    </div>
+                </div>
+                <div class="etf-metrics mono">
+                    <div><small>5日</small><b style="color:#fb7185;">+7.82%</b></div>
+                    <div><small>5日法人</small><b style="color:#fb7185;">+10張 (+590萬)</b></div>
+                </div>
+            </div>
+            
+            <div class="stock-pick-row" style="border-left: 3px solid #10b981;">
+                <div>
+                    <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                        <a href="stock_6472.html" onclick="openParentStock('6472', '保瑞', event)" class="etf-code mono" style="text-decoration:none;">6472</a>
+                        <strong>保瑞</strong>
+                        <span class="mkt-chip">醫療</span>
+                        <span class="ok-chip" style="background:rgba(56,189,248,0.15); color:#7dd3fc;">核心</span>
+                        <span class="mkt-chip" style="background:rgba(16,185,129,0.16); color:#34d399;">✅ 趨勢與籌碼達標</span>
+                    </div>
+                    <div class="etf-guidance">
+                        收盤 <b class="mono">315.00</b> ｜ 相對大盤 <b class="mono">+8.88%</b> ｜ 均量 <b class="mono">3.43 億</b>
+                    </div>
+                </div>
+                <div class="etf-metrics mono">
+                    <div><small>5日</small><b style="color:#fb7185;">+4.30%</b></div>
+                    <div><small>5日法人</small><b style="color:#fb7185;">+881張 (+2.78億)</b></div>
+                </div>
+            </div>
+            
+            <div class="stock-pick-row" style="border-left: 3px solid #10b981;">
+                <div>
+                    <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                        <a href="stock_1503.html" onclick="openParentStock('1503', '士電', event)" class="etf-code mono" style="text-decoration:none;">1503</a>
+                        <strong>士電</strong>
+                        <span class="mkt-chip">電力</span>
+                        <span class="ok-chip" style="background:rgba(56,189,248,0.15); color:#7dd3fc;">關聯</span>
+                        <span class="mkt-chip" style="background:rgba(16,185,129,0.16); color:#34d399;">✅ 趨勢與籌碼達標</span>
+                    </div>
+                    <div class="etf-guidance">
+                        收盤 <b class="mono">160.50</b> ｜ 相對大盤 <b class="mono">+4.89%</b> ｜ 均量 <b class="mono">1.53 億</b>
+                    </div>
+                </div>
+                <div class="etf-metrics mono">
+                    <div><small>5日</small><b style="color:#fb7185;">+0.31%</b></div>
+                    <div><small>5日法人</small><b style="color:#fb7185;">+368張 (+5,936萬)</b></div>
+                </div>
+            </div>
+            
+            <div class="stock-pick-row" style="border-left: 3px solid #10b981;">
+                <div>
+                    <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                        <a href="stock_6446.html" onclick="openParentStock('6446', '藥華藥', event)" class="etf-code mono" style="text-decoration:none;">6446</a>
+                        <strong>藥華藥</strong>
+                        <span class="mkt-chip">醫療</span>
+                        <span class="ok-chip" style="background:rgba(56,189,248,0.15); color:#7dd3fc;">核心</span>
+                        <span class="mkt-chip" style="background:rgba(16,185,129,0.16); color:#34d399;">✅ 趨勢與籌碼達標</span>
+                    </div>
+                    <div class="etf-guidance">
+                        收盤 <b class="mono">1220.00</b> ｜ 相對大盤 <b class="mono">-0.11%</b> ｜ 均量 <b class="mono">33.86 億</b>
+                    </div>
+                </div>
+                <div class="etf-metrics mono">
+                    <div><small>5日</small><b style="color:#34d399;">-4.69%</b></div>
+                    <div><small>5日法人</small><b style="color:#fb7185;">+718張 (+8.80億)</b></div>
+                </div>
+            </div>
+            
+            </div>
+            <div class="stock-pick-panel">
+                <div style="font-size:13.5px; font-weight:800; color:#fca5a5;">⚠️ 避開族群破位／逆風警示</div>
+                
+            <div class="stock-pick-row" style="border-left: 3px solid #ef4444;">
+                <div>
+                    <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                        <a href="stock_2603.html" onclick="openParentStock('2603', '長榮', event)" class="etf-code mono" style="text-decoration:none;">2603</a>
+                        <strong>長榮</strong>
+                        <span class="mkt-chip">航運</span>
+                        <span class="ok-chip" style="background:rgba(56,189,248,0.15); color:#7dd3fc;">核心</span>
+                        <span class="mkt-chip" style="background:rgba(239,68,68,0.18); color:#fca5a5;">⚠️ 宏觀逆風 × 空方破位共振</span>
+                    </div>
+                    <div class="etf-guidance">
+                        收盤 <b class="mono">243.50</b> ｜ 相對大盤 <b class="mono">-2.84%</b> ｜ 均量 <b class="mono">45.71 億</b>
+                    </div>
+                </div>
+                <div class="etf-metrics mono">
+                    <div><small>5日</small><b style="color:#34d399;">-7.41%</b></div>
+                    <div><small>5日法人</small><b style="color:#34d399;">-7,225張 (-17.59億)</b></div>
+                </div>
+            </div>
+            
+            <div class="stock-pick-row" style="border-left: 3px solid #ef4444;">
+                <div>
+                    <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                        <a href="stock_2637.html" onclick="openParentStock('2637', '慧洋-KY', event)" class="etf-code mono" style="text-decoration:none;">2637</a>
+                        <strong>慧洋-KY</strong>
+                        <span class="mkt-chip">航運</span>
+                        <span class="ok-chip" style="background:rgba(56,189,248,0.15); color:#7dd3fc;">核心</span>
+                        <span class="mkt-chip" style="background:rgba(239,68,68,0.18); color:#fca5a5;">⚠️ 宏觀逆風 × 空方破位共振</span>
+                    </div>
+                    <div class="etf-guidance">
+                        收盤 <b class="mono">86.50</b> ｜ 相對大盤 <b class="mono">+0.68%</b> ｜ 均量 <b class="mono">1.38 億</b>
+                    </div>
+                </div>
+                <div class="etf-metrics mono">
+                    <div><small>5日</small><b style="color:#34d399;">-3.89%</b></div>
+                    <div><small>5日法人</small><b style="color:#34d399;">-711張 (-6,133萬)</b></div>
+                </div>
+            </div>
+            
+            <div class="stock-pick-row" style="border-left: 3px solid #ef4444;">
+                <div>
+                    <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                        <a href="stock_2615.html" onclick="openParentStock('2615', '萬海', event)" class="etf-code mono" style="text-decoration:none;">2615</a>
+                        <strong>萬海</strong>
+                        <span class="mkt-chip">航運</span>
+                        <span class="ok-chip" style="background:rgba(56,189,248,0.15); color:#7dd3fc;">核心</span>
+                        <span class="mkt-chip" style="background:rgba(239,68,68,0.18); color:#fca5a5;">⚠️ 破線且法人賣超</span>
+                    </div>
+                    <div class="etf-guidance">
+                        收盤 <b class="mono">93.00</b> ｜ 相對大盤 <b class="mono">-5.14%</b> ｜ 均量 <b class="mono">17.92 億</b>
+                    </div>
+                </div>
+                <div class="etf-metrics mono">
+                    <div><small>5日</small><b style="color:#34d399;">-9.71%</b></div>
+                    <div><small>5日法人</small><b style="color:#34d399;">-3,711張 (-3.45億)</b></div>
+                </div>
+            </div>
+            
+            <div class="stock-pick-row" style="border-left: 3px solid #ef4444;">
+                <div>
+                    <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                        <a href="stock_2606.html" onclick="openParentStock('2606', '裕民', event)" class="etf-code mono" style="text-decoration:none;">2606</a>
+                        <strong>裕民</strong>
+                        <span class="mkt-chip">航運</span>
+                        <span class="ok-chip" style="background:rgba(56,189,248,0.15); color:#7dd3fc;">核心</span>
+                        <span class="mkt-chip" style="background:rgba(239,68,68,0.18); color:#fca5a5;">⚠️ 破線且法人賣超</span>
+                    </div>
+                    <div class="etf-guidance">
+                        收盤 <b class="mono">64.70</b> ｜ 相對大盤 <b class="mono">+0.28%</b> ｜ 均量 <b class="mono">1.93 億</b>
+                    </div>
+                </div>
+                <div class="etf-metrics mono">
+                    <div><small>5日</small><b style="color:#34d399;">-4.29%</b></div>
+                    <div><small>5日法人</small><b style="color:#34d399;">-1,389張 (-8,967萬)</b></div>
+                </div>
+            </div>
+            
+            <div class="stock-pick-row" style="border-left: 3px solid #ef4444;">
+                <div>
+                    <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                        <a href="stock_2609.html" onclick="openParentStock('2609', '陽明', event)" class="etf-code mono" style="text-decoration:none;">2609</a>
+                        <strong>陽明</strong>
+                        <span class="mkt-chip">航運</span>
+                        <span class="ok-chip" style="background:rgba(56,189,248,0.15); color:#7dd3fc;">核心</span>
+                        <span class="mkt-chip" style="background:rgba(239,68,68,0.18); color:#fca5a5;">⚠️ 破線且法人賣超</span>
+                    </div>
+                    <div class="etf-guidance">
+                        收盤 <b class="mono">55.70</b> ｜ 相對大盤 <b class="mono">+0.61%</b> ｜ 均量 <b class="mono">7.56 億</b>
+                    </div>
+                </div>
+                <div class="etf-metrics mono">
+                    <div><small>5日</small><b style="color:#34d399;">-3.97%</b></div>
+                    <div><small>5日法人</small><b style="color:#34d399;">-683張 (-3,792萬)</b></div>
+                </div>
+            </div>
+            
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">Macro Flow Intelligence • 離線雙圖表互動引擎 • 更新時間：2026-12-18 05:44</div>
+</div>
+
+<script>
+window.__MACRO_DATA__ = {"snapshot_date": "2026-12-16", "composite_score": -22.3, "regime": "CAUTIOUS", "regime_zh": "謹慎防禦（水閘收緊・降低槓桿）", "vix_backwardation": false, "move_proxy_used": false, "pillars": [{"id": "P1", "name_zh": "美元流動性水閘", "weight_pct": 30, "score": -3.7}, {"id": "P2", "name_zh": "信用利差與衍生品", "weight_pct": 20, "score": -69.1}, {"id": "P3", "name_zh": "商品比值與通膨脈衝", "weight_pct": 20, "score": -0.3}, {"id": "P4", "name_zh": "CFTC 籌碼擁擠度", "weight_pct": 15, "score": -32.0}, {"id": "P5", "name_zh": "亞洲傳導與相關性體制", "weight_pct": 15, "score": -16.7}], "water_gates": [{"key": "net_liquidity", "name_zh": "美元淨流動性", "value": 5865.7, "unit": "B", "chg_mid": 74.9, "chg_unit": "B", "status": "GREEN", "proxy_used": false, "note": "區間變動 +74.9B（SOFR 4.20%）"}, {"key": "real_yield", "name_zh": "10Y 實質利率", "value": 2.77, "unit": "%", "chg_mid": -0.01, "chg_unit": "%", "status": "RED", "proxy_used": false, "note": "區間變動 -0.01%"}, {"key": "dxy", "name_zh": "美元指數", "value": 106.62, "unit": "pt", "chg_mid": 3.61, "chg_unit": "%", "status": "RED", "proxy_used": false, "note": "區間漲跌 +3.61%"}, {"key": "move", "name_zh": "債市波動 (MOVE)", "value": 86.56, "unit": "pt", "chg_mid": -5.87, "chg_unit": "pt", "status": "GREEN", "proxy_used": false, "note": "區間變動 -5.9pt"}, {"key": "hy_oas", "name_zh": "高收益債 OAS", "value": 3.91, "unit": "%", "chg_mid": 0.61, "chg_unit": "%", "status": "RED", "proxy_used": false, "note": "信用利差區間變動 +0.61%"}, {"key": "vix_term", "name_zh": "VIX 期限比", "value": 0.97, "unit": "x", "chg_mid": 23.77, "chg_unit": "VIX", "status": "YELLOW", "proxy_used": false, "note": "VIX 23.8 / SKEW 139.5"}], "flows": [{"rank": 1, "name_zh": "美元指數", "asset_class": "fx", "latest_price": 106.62, "score_100": 75.2, "ret_5d_pct": 1.88, "direction": "INFLOW"}, {"rank": 2, "name_zh": "長天期美債", "asset_class": "bond", "latest_price": 81.64, "score_100": 30.2, "ret_5d_pct": 0.7, "direction": "INFLOW"}, {"rank": 3, "name_zh": "費城半導體", "asset_class": "equity", "latest_price": 9369.93, "score_100": -35.9, "ret_5d_pct": 1.54, "direction": "OUTFLOW"}, {"rank": 4, "name_zh": "黃金", "asset_class": "commodity", "latest_price": 3638.8, "score_100": -37.1, "ret_5d_pct": -4.29, "direction": "OUTFLOW"}, {"rank": 5, "name_zh": "白銀", "asset_class": "commodity", "latest_price": 41.38, "score_100": -45.9, "ret_5d_pct": -8.99, "direction": "OUTFLOW"}, {"rank": 6, "name_zh": "原油", "asset_class": "commodity", "latest_price": 78.34, "score_100": -46.4, "ret_5d_pct": -4.48, "direction": "OUTFLOW"}, {"rank": 7, "name_zh": "農產品", "asset_class": "commodity", "latest_price": 25.78, "score_100": -58.9, "ret_5d_pct": -2.05, "direction": "OUTFLOW"}, {"rank": 8, "name_zh": "美股標普", "asset_class": "equity", "latest_price": 696.15, "score_100": -67.3, "ret_5d_pct": -3.95, "direction": "OUTFLOW"}, {"rank": 9, "name_zh": "台灣加權", "asset_class": "equity", "latest_price": 36866.52, "score_100": -67.9, "ret_5d_pct": -4.57, "direction": "OUTFLOW"}, {"rank": 10, "name_zh": "工業銅", "asset_class": "commodity", "latest_price": 5.22, "score_100": -80.0, "ret_5d_pct": -6.38, "direction": "OUTFLOW"}], "ratios": {"items": [{"key": "gold_oil", "name_zh": "金油比", "value": 46.4488, "ratio_chg_pct": 0.47, "num_ret_pct": -9.04, "den_ret_pct": -9.46}, {"key": "copper_oil", "name_zh": "銅油比", "value": 0.0667, "ratio_chg_pct": -8.06, "num_ret_pct": -16.77, "den_ret_pct": -9.46}, {"key": "copper_gold", "name_zh": "銅金比", "value": 0.0014, "ratio_chg_pct": -8.49, "num_ret_pct": -16.77, "den_ret_pct": -9.04}, {"key": "gold_silver", "name_zh": "金銀比", "value": 87.9341, "ratio_chg_pct": 14.04, "num_ret_pct": -9.04, "den_ret_pct": -20.24}], "gold_oil_state": "LIQUIDITY_CRUNCH", "gold_oil_state_label": "流動性緊縮（金小跌↓油暴跌↓↓）", "stagflation_trap": false, "alert_label": "商品比值結構正常"}, "quadrant": {"current": {"date": "2026-12-16", "x": -1.827, "y": -0.988, "quadrant": "DEFLATION_RECESSION", "label_zh": "通縮衰退（成長弱・通膨降）"}, "trail": [{"date": "2026-11-12", "x": -0.767, "y": -1.31, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-11-13", "x": -0.955, "y": -1.02, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-11-16", "x": -1.089, "y": -1.142, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-11-17", "x": -0.806, "y": -1.415, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-11-18", "x": -0.953, "y": -1.671, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-11-19", "x": -0.834, "y": -1.58, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-11-20", "x": -1.444, "y": -1.886, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-11-23", "x": -1.276, "y": -1.909, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-11-24", "x": -1.532, "y": -1.986, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-11-25", "x": -1.482, "y": -2.14, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-11-27", "x": -1.24, "y": -1.826, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-11-30", "x": -1.427, "y": -1.696, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-12-01", "x": -1.193, "y": -1.594, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-12-02", "x": -1.156, "y": -1.424, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-12-03", "x": -1.186, "y": -1.801, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-12-04", "x": -1.146, "y": -1.803, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-12-07", "x": -1.286, "y": -1.688, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-12-08", "x": -1.26, "y": -1.33, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-12-09", "x": -1.136, "y": -1.109, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-12-10", "x": -0.981, "y": -1.049, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-12-11", "x": -1.135, "y": -1.015, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-12-14", "x": -1.606, "y": -1.033, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-12-15", "x": -1.949, "y": -1.075, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-12-16", "x": -1.827, "y": -0.988, "quadrant": "DEFLATION_RECESSION"}]}, "cftc_crowding": [{"contract_key": "GC", "name_zh": "黃金期貨", "level_pct": 17.9, "crowding_flag": "NORMAL", "crowding_label": "中性區間", "as_of_date": "2026-12-08"}, {"contract_key": "SI", "name_zh": "白銀期貨", "level_pct": 2.6, "crowding_flag": "CROWDED_SHORT", "crowding_label": "極度偏空", "as_of_date": "2026-12-08"}, {"contract_key": "HG", "name_zh": "工業銅期貨", "level_pct": 35.3, "crowding_flag": "NORMAL", "crowding_label": "中性區間", "as_of_date": "2026-12-08"}, {"contract_key": "CL", "name_zh": "WTI 原油", "level_pct": 5.8, "crowding_flag": "CROWDED_SHORT", "crowding_label": "極度偏空", "as_of_date": "2026-12-08"}, {"contract_key": "ZC", "name_zh": "玉米期貨", "level_pct": 35.9, "crowding_flag": "NORMAL", "crowding_label": "中性區間", "as_of_date": "2026-12-08"}, {"contract_key": "ZS", "name_zh": "黃豆期貨", "level_pct": 76.3, "crowding_flag": "NORMAL", "crowding_label": "中性區間", "as_of_date": "2026-12-08"}, {"contract_key": "ES", "name_zh": "標普500期貨", "level_pct": 95.5, "crowding_flag": "CROWDED_LONG", "crowding_label": "極度偏多", "as_of_date": "2026-12-08"}, {"contract_key": "ZN", "name_zh": "10年美債期貨", "level_pct": 0.6, "crowding_flag": "CROWDED_SHORT", "crowding_label": "極度偏空", "as_of_date": "2026-12-08"}, {"contract_key": "DX", "name_zh": "美元指數期貨", "level_pct": 45.5, "crowding_flag": "NORMAL", "crowding_label": "中性區間", "as_of_date": "2026-12-08"}, {"contract_key": "6J", "name_zh": "日圓期貨", "level_pct": 84.6, "crowding_flag": "NORMAL", "crowding_label": "中性區間", "as_of_date": "2026-12-08"}], "stock_bond_corr": {"corr_val": -0.154, "positive_corr_alert": false, "status_label": "股債負相關保護有效"}, "tw_chips": {"tw_date": "2026-12-16", "foreign_spot_5d_yi": -381.78, "foreign_fut_oi": -99571, "foreign_fut_oi_5d_chg": -2108}, "action_playbook": {"recommended_etfs": [{"code": "00632R", "name": "元大台灣50反1", "market": "TWSE", "close": 11.85, "turnover_str": "44.66 億", "ret_5d_pct": 4.13, "above_ma20": true, "status": "ACTIONABLE", "premium_warning": false, "crowding_warning": false, "aligned_score_100": 67.9, "guidance": "趨勢與流動性俱佳，可納入配置觀察"}, {"code": "00673R", "name": "期元大S&P原油反1", "market": "TWSE", "close": 12.09, "turnover_str": "2.37 億", "ret_5d_pct": 6.9, "above_ma20": true, "status": "ACTIONABLE", "premium_warning": false, "crowding_warning": true, "aligned_score_100": 46.4, "guidance": "期貨籌碼極端擁擠，控管部位"}, {"code": "00679B", "name": "元大美債20年", "market": "TPEx", "close": 26.93, "turnover_str": "7.25 億", "ret_5d_pct": 1.47, "above_ma20": true, "status": "ACTIONABLE", "premium_warning": false, "crowding_warning": false, "aligned_score_100": 30.2, "guidance": "趨勢與流動性俱佳，可納入配置觀察"}, {"code": "00687B", "name": "國泰20年美債", "market": "TPEx", "close": 27.95, "turnover_str": "4.55 億", "ret_5d_pct": 0.18, "above_ma20": true, "status": "ACTIONABLE", "premium_warning": false, "crowding_warning": false, "aligned_score_100": 30.2, "guidance": "趨勢與流動性俱佳，可納入配置觀察"}, {"code": "00680L", "name": "元大美債20正2", "market": "TWSE", "close": 6.47, "turnover_str": "6,888 萬", "ret_5d_pct": 3.69, "above_ma20": true, "status": "ACTIONABLE", "premium_warning": false, "crowding_warning": false, "aligned_score_100": 30.2, "guidance": "趨勢與流動性俱佳，可納入配置觀察"}], "blocked_etfs": [{"code": "00682U", "name": "期元大美元指數", "market": "TWSE", "close": 21.97, "turnover_str": "27 萬", "ret_5d_pct": 0.73, "above_ma20": true, "status": "BLOCKED_LIQUIDITY", "premium_warning": false, "crowding_warning": false, "aligned_score_100": 75.2, "guidance": "流動性不足攔截；資金轉向美元時改採拉高現金／美元定存防禦、降低股票水位"}, {"code": "00684R", "name": "期元大美元指反1", "market": "TWSE", "close": 14.21, "turnover_str": "137 萬", "ret_5d_pct": -0.98, "above_ma20": false, "status": "BLOCKED_LIQUIDITY", "premium_warning": false, "crowding_warning": false, "aligned_score_100": -75.2, "guidance": "流動性不足攔截；資金轉向美元時改採拉高現金／美元定存防禦、降低股票水位"}, {"code": "00683L", "name": "期元大美元指正2", "market": "TWSE", "close": 24.48, "turnover_str": "259 萬", "ret_5d_pct": 2.13, "above_ma20": true, "status": "BLOCKED_LIQUIDITY", "premium_warning": false, "crowding_warning": false, "aligned_score_100": 75.2, "guidance": "流動性不足攔截；資金轉向美元時改採拉高現金／美元定存防禦、降低股票水位"}], "standby_etfs": [{"code": "00706L", "name": "期元大S&P日圓正2", "market": "TWSE", "close": 18.01, "turnover_str": "1,748 萬", "ret_5d_pct": -1.37, "above_ma20": false, "status": "STANDBY", "premium_warning": false, "crowding_warning": false, "aligned_score_100": 0.0, "guidance": "尚未站上月線，分批或待轉強"}, {"code": "00830", "name": "國泰費城半導體", "market": "TWSE", "close": 66.6, "turnover_str": "9.50 億", "ret_5d_pct": 3.66, "above_ma20": false, "status": "STANDBY", "premium_warning": false, "crowding_warning": false, "aligned_score_100": -35.9, "guidance": "尚未站上月線，分批或待轉強"}, {"code": "00635U", "name": "期元大S&P黃金", "market": "TWSE", "close": 37.77, "turnover_str": "1.00 億", "ret_5d_pct": -2.07, "above_ma20": true, "status": "STANDBY", "premium_warning": false, "crowding_warning": false, "aligned_score_100": -37.1, "guidance": "趨勢與流動性俱佳，可納入配置觀察"}, {"code": "00738U", "name": "期元大道瓊白銀", "market": "TWSE", "close": 33.5, "turnover_str": "1.18 億", "ret_5d_pct": -5.02, "above_ma20": false, "status": "STANDBY", "premium_warning": true, "crowding_warning": false, "aligned_score_100": -45.9, "guidance": "短線溢價提醒，切勿追高；尚未站上月線，分批或待轉強"}], "tw_strategy": {"suggested_exposure_pct": "20% - 40%", "favored_themes": ["醫療", "國防", "電力", "半導體"], "avoid_themes": ["航運", "電動車", "加密股"], "usd_defense_active": true, "stance_note": "成長動能偏弱：配置長天期美債與防禦型資產，台股僅保留高確定性龍頭"}, "theme_stocks": {"taiex_ret_5d_pct": -4.57, "favored_stock_picks": [{"code": "1795", "name": "美時", "market": "TWSE", "sector": "醫療", "role_tier": "關聯", "close": 153.0, "ret_5d_pct": 30.77, "rs_vs_taiex_5d": 35.34, "turnover_str": "4.96 億", "inst_5d_lots": 3450, "inst_5d_wan": 52804.4, "above_ma20": true, "passed_filter": true, "resonance_tag": "✅ 趨勢與籌碼達標", "resonance_priority": 1}, {"code": "1519", "name": "華城", "market": "TWSE", "sector": "電力", "role_tier": "關聯", "close": 531.0, "ret_5d_pct": 7.82, "rs_vs_taiex_5d": 12.39, "turnover_str": "7.73 億", "inst_5d_lots": 10, "inst_5d_wan": 589.6, "above_ma20": true, "passed_filter": true, "resonance_tag": "✅ 趨勢與籌碼達標", "resonance_priority": 1}, {"code": "6472", "name": "保瑞", "market": "TWSE", "sector": "醫療", "role_tier": "核心", "close": 315.0, "ret_5d_pct": 4.3, "rs_vs_taiex_5d": 8.88, "turnover_str": "3.43 億", "inst_5d_lots": 881, "inst_5d_wan": 27817.3, "above_ma20": true, "passed_filter": true, "resonance_tag": "✅ 趨勢與籌碼達標", "resonance_priority": 1}, {"code": "1503", "name": "士電", "market": "TWSE", "sector": "電力", "role_tier": "關聯", "close": 160.5, "ret_5d_pct": 0.31, "rs_vs_taiex_5d": 4.89, "turnover_str": "1.53 億", "inst_5d_lots": 368, "inst_5d_wan": 5935.7, "above_ma20": true, "passed_filter": true, "resonance_tag": "✅ 趨勢與籌碼達標", "resonance_priority": 1}, {"code": "6446", "name": "藥華藥", "market": "TWSE", "sector": "醫療", "role_tier": "核心", "close": 1220.0, "ret_5d_pct": -4.69, "rs_vs_taiex_5d": -0.11, "turnover_str": "33.86 億", "inst_5d_lots": 718, "inst_5d_wan": 88002.9, "above_ma20": true, "passed_filter": true, "resonance_tag": "✅ 趨勢與籌碼達標", "resonance_priority": 1}], "favored_watchlist": [{"code": "8033", "name": "雷虎", "market": "TWSE", "sector": "國防", "role_tier": "關聯", "close": 124.5, "ret_5d_pct": 10.67, "rs_vs_taiex_5d": 15.24, "turnover_str": "4.72 億", "inst_5d_lots": -4029, "inst_5d_wan": -50127.9, "above_ma20": true, "passed_filter": false, "resonance_tag": "⏸️ 未達標（觀察）", "resonance_priority": 0}, {"code": "2634", "name": "漢翔", "market": "TWSE", "sector": "國防", "role_tier": "關聯", "close": 51.9, "ret_5d_pct": 2.98, "rs_vs_taiex_5d": 7.55, "turnover_str": "3.95 億", "inst_5d_lots": -4818, "inst_5d_wan": -24993.1, "above_ma20": true, "passed_filter": false, "resonance_tag": "⏸️ 未達標（觀察）", "resonance_priority": 0}, {"code": "6829", "name": "千附精密", "market": "TPEx", "sector": "醫療", "role_tier": "關聯", "close": 164.5, "ret_5d_pct": -0.6, "rs_vs_taiex_5d": 3.97, "turnover_str": "1.44 億", "inst_5d_lots": -92, "inst_5d_wan": -1454.5, "above_ma20": true, "passed_filter": false, "resonance_tag": "⏸️ 未達標（觀察）", "resonance_priority": 0}], "avoid_stock_alerts": [{"code": "2603", "name": "長榮", "market": "TWSE", "sector": "航運", "role_tier": "核心", "close": 243.5, "ret_5d_pct": -7.41, "rs_vs_taiex_5d": -2.84, "turnover_str": "45.71 億", "inst_5d_lots": -7225, "inst_5d_wan": -175870.0, "above_ma20": false, "passed_filter": false, "resonance_tag": "⚠️ 宏觀逆風 × 空方破位共振", "resonance_priority": 2}, {"code": "2637", "name": "慧洋-KY", "market": "TWSE", "sector": "航運", "role_tier": "核心", "close": 86.5, "ret_5d_pct": -3.89, "rs_vs_taiex_5d": 0.68, "turnover_str": "1.38 億", "inst_5d_lots": -711, "inst_5d_wan": -6133.1, "above_ma20": false, "passed_filter": false, "resonance_tag": "⚠️ 宏觀逆風 × 空方破位共振", "resonance_priority": 2}, {"code": "2615", "name": "萬海", "market": "TWSE", "sector": "航運", "role_tier": "核心", "close": 93.0, "ret_5d_pct": -9.71, "rs_vs_taiex_5d": -5.14, "turnover_str": "17.92 億", "inst_5d_lots": -3711, "inst_5d_wan": -34488.0, "above_ma20": false, "passed_filter": false, "resonance_tag": "⚠️ 破線且法人賣超", "resonance_priority": 1}, {"code": "2606", "name": "裕民", "market": "TWSE", "sector": "航運", "role_tier": "核心", "close": 64.7, "ret_5d_pct": -4.29, "rs_vs_taiex_5d": 0.28, "turnover_str": "1.93 億", "inst_5d_lots": -1389, "inst_5d_wan": -8966.8, "above_ma20": false, "passed_filter": false, "resonance_tag": "⚠️ 破線且法人賣超", "resonance_priority": 1}, {"code": "2609", "name": "陽明", "market": "TWSE", "sector": "航運", "role_tier": "核心", "close": 55.7, "ret_5d_pct": -3.97, "rs_vs_taiex_5d": 0.61, "turnover_str": "7.56 億", "inst_5d_lots": -683, "inst_5d_wan": -3791.9, "above_ma20": false, "passed_filter": false, "resonance_tag": "⚠️ 破線且法人賣超", "resonance_priority": 1}], "favored_empty_reason": ""}}};
+
+function jumpToThemes() {
+    if (window.parent && typeof window.parent.switchTabById === 'function') {
+        window.parent.switchTabById('tab-themes');
+    }
+}
+
+function openParentStock(code, name, evt) {
+    if (evt) evt.preventDefault();
+    if (window.parent && typeof window.parent.openStockModal === 'function') {
+        window.parent.openStockModal(code, name, evt);
+    }
+}
+
+let quadrantChart = null;
+let flowChart = null;
+let cotChart = null;
+
+function initCharts() {
+    if (typeof echarts === 'undefined') return;
+    const d = window.__MACRO_DATA__;
+
+    // 1. Quadrant Trajectory Chart
+    const qDom = document.getElementById('quadrantChart');
+    if (qDom) {
+        quadrantChart = echarts.init(qDom);
+        const trail = d.quadrant.trail || [];
+        const pts = trail.map((p, i) => [p.x, p.y, p.date, i === trail.length - 1 ? 1 : 0]);
+        const lastPt = pts.length ? pts[pts.length - 1] : [0, 0, '', 1];
+        const coords = trail.map(p => [p.x, p.y]);
+        quadrantChart.setOption({
+            backgroundColor: 'transparent',
+            tooltip: {
+                trigger: 'item',
+                formatter: (p) => {
+                    if (!p.data) return '';
+                    return p.data[2] + '<br/>成長動能: <b>' + p.data[0].toFixed(2) + '</b><br/>通膨壓力: <b>' + p.data[1].toFixed(2) + '</b>';
+                }
+            },
+            grid: { left: 48, right: 24, top: 28, bottom: 38 },
+            xAxis: {
+                name: '成長動能 →',
+                nameLocation: 'middle',
+                nameGap: 24,
+                min: -3, max: 3,
+                axisLine: { lineStyle: { color: '#475569' } },
+                splitLine: { lineStyle: { color: 'rgba(148,163,184,0.12)' } },
+                axisLabel: { color: '#94a3b8' }
+            },
+            yAxis: {
+                name: '通膨壓力 ↑',
+                min: -3, max: 3,
+                axisLine: { lineStyle: { color: '#475569' } },
+                splitLine: { lineStyle: { color: 'rgba(148,163,184,0.12)' } },
+                axisLabel: { color: '#94a3b8' }
+            },
+            series: [
+                {
+                    type: 'line',
+                    data: coords,
+                    smooth: 0.2,
+                    showSymbol: false,
+                    lineStyle: { color: '#38bdf8', width: 2.5, opacity: 0.85 },
+                    markArea: {
+                        silent: true,
+                        data: [
+                            [{ coord: [0, 0], itemStyle: { color: 'rgba(16,185,129,0.08)' }, label: { show: true, position: 'insideBottomRight', formatter: '金髮女孩', color: '#34d399', fontSize: 11 } }, { coord: [3, -3] }],
+                            [{ coord: [0, 0], itemStyle: { color: 'rgba(245,158,11,0.08)' }, label: { show: true, position: 'insideTopRight', formatter: '再通膨擴張', color: '#fbbf24', fontSize: 11 } }, { coord: [3, 3] }],
+                            [{ coord: [-3, 0], itemStyle: { color: 'rgba(239,68,68,0.09)' }, label: { show: true, position: 'insideTopLeft', formatter: '停滯通膨', color: '#f87171', fontSize: 11 } }, { coord: [0, 3] }],
+                            [{ coord: [-3, -3], itemStyle: { color: 'rgba(56,189,248,0.08)' }, label: { show: true, position: 'insideBottomLeft', formatter: '通縮衰退', color: '#7dd3fc', fontSize: 11 } }, { coord: [0, 0] }]
+                        ]
+                    }
+                },
+                {
+                    type: 'scatter',
+                    data: pts,
+                    symbolSize: (val) => val[3] ? 14 : 6,
+                    itemStyle: {
+                        color: (p) => p.data[3] ? '#fde047' : 'rgba(56,189,248,0.65)',
+                        borderColor: '#0f172a',
+                        borderWidth: 1.5
+                    }
+                },
+                {
+                    type: 'effectScatter',
+                    data: [lastPt],
+                    symbolSize: 14,
+                    rippleEffect: { brushType: 'stroke', scale: 2.5 },
+                    itemStyle: { color: '#fde047' }
+                }
+            ]
+        });
+    }
+
+    // 2. Cross-Asset Flow Ranking Bar Chart
+    const fDom = document.getElementById('flowChart');
+    if (fDom) {
+        flowChart = echarts.init(fDom);
+        const flows = [...(d.flows || [])].reverse();
+        flowChart.setOption({
+            backgroundColor: 'transparent',
+            tooltip: {
+                trigger: 'axis',
+                axisPointer: { type: 'shadow' },
+                formatter: (arr) => {
+                    const it = flows[arr[0].dataIndex];
+                    return it.name_zh + '<br/>流向分數: <b>' + it.score_100.toFixed(1) + '</b><br/>近5日漲跌: <b>' + it.ret_5d_pct.toFixed(2) + '%</b>';
+                }
+            },
+            grid: { left: 86, right: 32, top: 12, bottom: 26 },
+            xAxis: {
+                type: 'value', min: -100, max: 100,
+                splitLine: { lineStyle: { color: 'rgba(148,163,184,0.12)' } },
+                axisLabel: { color: '#94a3b8' }
+            },
+            yAxis: {
+                type: 'category',
+                data: flows.map(f => f.name_zh),
+                axisLabel: { color: '#e2e8f0', fontSize: 12 },
+                axisLine: { lineStyle: { color: '#475569' } }
+            },
+            series: [{
+                type: 'bar',
+                data: flows.map(f => ({
+                    value: f.score_100,
+                    itemStyle: {
+                        color: f.score_100 >= 0 ? '#fb7185' : '#34d399',
+                        borderRadius: f.score_100 >= 0 ? [0, 4, 4, 0] : [4, 0, 0, 4]
+                    }
+                })),
+                label: {
+                    show: true,
+                    position: 'right',
+                    formatter: (p) => (p.value >= 0 ? '+' : '') + p.value.toFixed(1),
+                    color: '#cbd5e1',
+                    fontSize: 11
+                }
+            }]
+        });
+    }
+
+    // 3. CFTC Institutional Crowding Bar Chart
+    const cDom = document.getElementById('cotChart');
+    if (cDom) {
+        cotChart = echarts.init(cDom);
+        const cots = [...(d.cftc_crowding || [])].reverse();
+        cotChart.setOption({
+            backgroundColor: 'transparent',
+            tooltip: {
+                trigger: 'axis',
+                axisPointer: { type: 'shadow' },
+                formatter: (arr) => {
+                    const it = cots[arr[0].dataIndex];
+                    return it.name_zh + '<br/>歷史水位: <b>' + it.level_pct.toFixed(1) + '%</b> (' + it.crowding_label + ')<br/>統計日: ' + it.as_of_date;
+                }
+            },
+            grid: { left: 96, right: 44, top: 14, bottom: 26 },
+            xAxis: {
+                type: 'value', min: 0, max: 100,
+                splitLine: { lineStyle: { color: 'rgba(148,163,184,0.12)' } },
+                axisLabel: { color: '#94a3b8', formatter: '{value}%' }
+            },
+            yAxis: {
+                type: 'category',
+                data: cots.map(c => c.name_zh),
+                axisLabel: { color: '#e2e8f0', fontSize: 11.5 },
+                axisLine: { lineStyle: { color: '#475569' } }
+            },
+            series: [{
+                type: 'bar',
+                data: cots.map(c => ({
+                    value: c.level_pct,
+                    itemStyle: {
+                        color: c.crowding_flag === 'CROWDED_LONG' ? '#ef4444' : (c.crowding_flag === 'CROWDED_SHORT' ? '#10b981' : '#38bdf8'),
+                        borderRadius: [0, 4, 4, 0]
+                    }
+                })),
+                label: {
+                    show: true,
+                    position: 'right',
+                    formatter: (p) => {
+                        const it = cots[p.dataIndex];
+                        return it.level_pct.toFixed(0) + '%' + (it.crowding_flag !== 'NORMAL' ? ' [' + it.crowding_label + ']' : '');
+                    },
+                    color: '#cbd5e1',
+                    fontSize: 10.5
+                }
+            }]
+        });
+    }
+}
+
+function notifyHeight() {
+    const h = document.documentElement.scrollHeight;
+    if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ type: 'macro-iframe-height', height: h + 24 }, '*');
+    }
+}
+
+window.addEventListener('load', () => {
+    initCharts();
+    setTimeout(notifyHeight, 120);
+});
+
+window.addEventListener('resize', () => {
+    if (quadrantChart) quadrantChart.resize();
+    if (flowChart) flowChart.resize();
+    if (cotChart) cotChart.resize();
+    notifyHeight();
+});
+</script>
+</body>
+</html>
