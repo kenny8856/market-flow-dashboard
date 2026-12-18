@@ -91,7 +91,9 @@
             font-size: 10px;
         }
         .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-        .chart-box { width: 100%; height: 350px; }
+        .chart-box { width: 100%; height: 350px; touch-action: pan-y !important; }
+        .chart-box canvas { touch-action: pan-y !important; }
+        html.in-iframe, html.in-iframe body { overflow: hidden; }
         .alert-banner {
             padding: 10px 14px;
             border-radius: 8px;
@@ -253,6 +255,7 @@
         .v2-kpi small { font-size: 11px; color: var(--text-secondary); }
         .v2-kpi b { font-size: 13.5px; }
         .v2-subline { font-size: 11px; color: #94a3b8; margin-bottom: 8px; line-height: 1.5; }
+        .cta-table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
         .cta-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
         .cta-table th, .cta-table td { padding: 7px 6px; border-bottom: 1px solid rgba(148,163,184,0.12); text-align: left; }
         .cta-table th { color: var(--text-secondary); font-size: 11px; font-weight: 700; }
@@ -279,8 +282,10 @@
             .gates-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
             .micro-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .hero-grid, .two-col, .stock-pick-grid { grid-template-columns: 1fr; }
+            .etf-flow-grid { max-height: none; overflow-y: visible; }
         }
         @media (max-width: 640px) {
+            body { padding: 10px; }
             .gates-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .micro-grid, .ratio-grid, .v2-kpi-row { grid-template-columns: 1fr; }
         }
@@ -900,6 +905,7 @@
         </div>
         
             </div>
+            <div class="cta-table-wrap">
             <table class="cta-table">
                 <thead>
                     <tr><th>標的</th><th>現價</th><th>趨勢方向強度</th><th>上行追買價</th><th>下行砍倉價</th></tr>
@@ -973,6 +979,7 @@
         
                 </tbody>
             </table>
+            </div>
         </div>
     </div>
 
@@ -1201,7 +1208,7 @@
         </div>
     </div>
 
-    <div class="footer">Macro Flow Intelligence • 離線多維度機構資金引擎 • 更新時間：2026-12-18 08:53</div>
+    <div class="footer">Macro Flow Intelligence • 離線多維度機構資金引擎 • 更新時間：2026-12-18 09:01</div>
 </div>
 
 <script>
@@ -1550,20 +1557,42 @@ function initCharts() {
 
 let lastSentHeight = 0;
 let lastWindowWidth = window.innerWidth;
+if (window.parent && window.parent !== window) {
+    document.documentElement.classList.add('in-iframe');
+}
 
-function notifyHeight() {
+function notifyHeight(force = false) {
     const container = document.querySelector('.container');
-    const contentH = container ? Math.ceil(container.getBoundingClientRect().height + 36) : 1400;
-    const clamped = Math.min(7000, Math.max(1000, contentH));
-    if (Math.abs(clamped - lastSentHeight) > 4 && window.parent && window.parent !== window) {
+    const contentH = container ? Math.ceil(container.getBoundingClientRect().height + 40) : 1400;
+    const clamped = Math.min(15000, Math.max(1000, contentH));
+    if ((force || Math.abs(clamped - lastSentHeight) > 4) && window.parent && window.parent !== window) {
         lastSentHeight = clamped;
         window.parent.postMessage({ type: 'macro-iframe-height', height: clamped }, '*');
     }
 }
 
+window.addEventListener('message', (e) => {
+    if (e && e.data && e.data.type === 'request-macro-height') {
+        notifyHeight(true);
+    }
+});
+
 window.addEventListener('load', () => {
     initCharts();
-    setTimeout(notifyHeight, 150);
+    setTimeout(() => notifyHeight(true), 150);
+    setTimeout(() => notifyHeight(false), 600);
+    setTimeout(() => notifyHeight(false), 1500);
+    if (typeof ResizeObserver !== 'undefined') {
+        const cEl = document.querySelector('.container');
+        if (cEl) {
+            let roTimer = null;
+            const ro = new ResizeObserver(() => {
+                clearTimeout(roTimer);
+                roTimer = setTimeout(() => notifyHeight(false), 80);
+            });
+            ro.observe(cEl);
+        }
+    }
 });
 
 window.addEventListener('resize', () => {
@@ -1574,7 +1603,7 @@ window.addEventListener('resize', () => {
     if (etfScatterChart) etfScatterChart.resize();
     if (window.innerWidth !== lastWindowWidth) {
         lastWindowWidth = window.innerWidth;
-        setTimeout(notifyHeight, 80);
+        setTimeout(() => notifyHeight(true), 80);
     }
 });
 </script>
