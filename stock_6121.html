@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6121 新普 專業量化分析 (K線/九轉序列/13不連續/權證資金流) - 投行機構風控系統</title>
+    <style>
+        :root {
+            --bg-base: #0a0e17;
+            --bg-card: #111827;
+            --bg-card-hover: #1f2937;
+            --border-color: #2d3748;
+            --border-light: #374151;
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --text-muted: #6b7280;
+            --bull-red: #ef4444;
+            --bear-green: #10b981;
+            --accent-blue: #3b82f6;
+            --accent-cyan: #06b6d4;
+            --accent-purple: #8b5cf6;
+            --accent-yellow: #f59e0b;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-primary);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang TC", "Noto Sans TC", sans-serif;
+            line-height: 1.5;
+            padding-bottom: 60px;
+        }
+        .container { max-width: 1380px; margin: 0 auto; padding: 20px 24px; }
+        
+        /* 導航 Header */
+        .top-navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 20px;
+            background: rgba(17, 24, 39, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            margin-bottom: 24px;
+        }
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: #1e293b;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            border: 1px solid #3b82f6;
+            transition: all 0.2s;
+        }
+        .btn-back:hover {
+            background: #3b82f6;
+            color: #ffffff;
+            box-shadow: 0 0 12px rgba(59, 130, 246, 0.5);
+        }
+        .header-title-box {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .stock-main-title {
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+        .stock-price-box {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+        }
+        .stock-price {
+            font-size: 30px;
+            font-weight: 900;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+        .stock-ret {
+            font-size: 16px;
+            font-weight: 700;
+            font-family: ui-monospace, SFMono-Regular, monospace;
+        }
+        
+        /* 通用 Card */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 22px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .card-title {
+            font-size: 17px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        /* 網格統計欄 */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+        .stat-item {
+            background: #172033;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 14px 16px;
+        }
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .stat-value {
+            font-size: 18px;
+            font-weight: 800;
+            font-family: ui-monospace, SFMono-Regular, monospace;
+        }
+        
+        /* TD 診斷卡片 */
+        .td-alert-box {
+            padding: 16px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 5px solid #3b82f6;
+            background: rgba(30, 41, 59, 0.7);
+        }
+        .td-alert-title {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .td-alert-desc {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        
+        /* 圖表容器 (主圖與三大副圖) */
+        .chart-box {
+            position: relative;
+            width: 100%;
+            height: 380px;
+            border-radius: 8px;
+            background: #0f172a;
+            border: 1px solid var(--border-light);
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+        .chart-box-vol {
+            position: relative;
+            width: 100%;
+            height: 120px;
+            border-radius: 8px;
+            background: #0f172a;
+            border: 1px solid var(--border-light);
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+        .chart-box-inst {
+            position: relative;
+            width: 100%;
+            height: 140px;
+            border-radius: 8px;
+            background: #0f172a;
+            border: 1px solid var(--border-light);
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+        .chart-box-sub {
+            position: relative;
+            width: 100%;
+            height: 150px;
+            border-radius: 8px;
+            background: #0f172a;
+            border: 1px solid var(--border-light);
+            margin-bottom: 8px;
+            overflow: hidden;
+        }
+        .chart-legend {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .legend-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 2px;
+            display: inline-block;
+        }
+        
+        /* 標籤 Badge */
+        .badge-bull { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid #ef4444; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; }
+        .badge-bear { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid #10b981; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; }
+        .badge-neutral { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid #f59e0b; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; }
+        .text-bull { color: var(--bull-red); }
+        .text-bear { color: var(--bear-green); }
+        .text-muted { color: var(--text-muted); }
+        
+        /* 表格樣式 */
+        .xiaoge-warrant-box {
+            background: #0f172a;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 14px;
+        }
+        .xiaoge-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+            text-align: left;
+        }
+        .xiaoge-table th {
+            background: #1e293b;
+            color: var(--text-secondary);
+            padding: 10px 8px;
+            font-weight: 600;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .xiaoge-table td {
+            padding: 10px 8px;
+            border-bottom: 1px solid #1e293b;
+        }
+        .badge-xiaoge-pass { background: rgba(16, 185, 129, 0.2); color: #10b981; border: 1px solid #10b981; padding: 2px 6px; border-radius: 4px; font-size: 11px; font-weight: 700; }
+        .badge-xiaoge-relax { background: rgba(245, 158, 11, 0.2); color: #f59e0b; border: 1px solid #f59e0b; padding: 2px 6px; border-radius: 4px; font-size: 11px; font-weight: 700; }
+        .badge-diff-lever { background: rgba(16, 185, 129, 0.15); color: #10b981; font-weight: 700; padding: 2px 6px; border-radius: 4px; font-family: monospace; }
+        .badge-diff-lever-relax { background: rgba(245, 158, 11, 0.15); color: #f59e0b; font-weight: 700; padding: 2px 6px; border-radius: 4px; font-family: monospace; }
+        
+        /* 響應式 */
+        @media (max-width: 768px) {
+            .top-navbar { flex-direction: column; align-items: flex-start; gap: 12px; }
+            .chart-box { height: 420px; }
+            .chart-box-sub { height: 220px; }
+            .stats-grid { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+    <!-- 本地優先載入 Lightweight Charts，外網 CDN 雙重備援 -->
+    <script src="assets/lightweight-charts.standalone.production.js"></script>
+    <script>
+        if (typeof LightweightCharts === 'undefined') {
+            document.write('<script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"><\/script>');
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <!-- 頂部導航 -->
+        <div class="top-navbar">
+            <div style="display:flex; align-items:center; gap:16px;">
+                
+                <div class="header-title-box">
+                    <span class="stock-main-title">6121 新普</span>
+                    <span style="font-size:13px; color:var(--text-muted);">TPEX</span>
+                    <span class='badge-bull'>▲ LONG #9 結構走強</span>
+                    
+                    
+                    
+                    
+                    <span style="font-size: 13px; font-weight: 700; padding: 3px 9px; border-radius: 6px; background: rgba(16, 185, 129, 0.15); color: #818cf8; border: 1px solid rgba(16, 185, 129, 0.35);" title="同板塊獲法人資金同步鎖碼 (+26.1億)，具備板塊集群攻防優勢！">🏛️ 族群共振 (AI伺服器與代工 3檔)</span>
+                    <span style="font-size: 13px; font-weight: 700; padding: 3px 9px; border-radius: 6px; background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.35); display: inline-flex; align-items: center; gap: 4px;" title="全市場多因子綜合量化熱度 (0-100)">
+                        🔥 社群與市場熱度 46.6 分 <span style="font-size: 11px; opacity: 0.85;">(💧 量縮整理觀望 (低度討論))</span>
+                    </span>
+                </div>
+            </div>
+            <div class="stock-price-box">
+                <span class="stock-price text-bull">309.50</span>
+                <span class="stock-ret text-bull">5日: +13.00%</span>
+            </div>
+        </div>
+
+        <!-- 關鍵量化指標卡片格 (8大核心維度) -->
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-label">🎯 POC 短期籌碼密集區</div>
+                <div class="stat-value" style="color:#eab308;">309.67 元</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-label">🎯 POC 波段籌碼密集區</div>
+                <div class="stat-value" style="color:#f97316;">366.10 元</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-label">🎯 POC 宏觀籌碼密集區</div>
+                <div class="stat-value" style="color:#ec4899;">375.70 元</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-label">🔥 社群與市場熱度 (0-100)</div>
+                <div class="stat-value" style="font-size:15px; color:#38bdf8;">46.6 分 <span style="font-size:11px; color:var(--text-secondary);">(💧 量縮整理觀望 (低度討論))</span></div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-label">⚡ 投信 5日淨買賣</div>
+                <div class="stat-value" style="color:var(--accent-cyan);">+3511 張</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-label">🌐 外資 5日淨買賣</div>
+                <div class="stat-value" style="color:var(--accent-blue);">-1176 張</div>
+            </div>
+            
+            <div class="stat-item">
+                <div class="stat-label">📊 融資 5日增減</div>
+                <div class="stat-value" style="color:var(--accent-yellow);">-77 張</div>
+            </div>
+            
+            <div class="stat-item">
+                <div class="stat-label">🔥 今日權證多空比</div>
+                <div class="stat-value" style="font-size:15px;">認購 98.3% : 認售 1.7%</div>
+            </div>
+            
+            <div class="stat-item">
+                <div class="stat-label">🏛️ 八大官股 5日動向</div>
+                <div class="stat-value" style="font-size:14px; color:#38bdf8;">買超 +79張 (+0.23億)</div>
+            </div>
+            
+            
+            <div class="stat-item">
+                <div class="stat-label">⚡ 交易適配風格</div>
+                <div class="stat-value" style="font-size:14px; color:#818cf8;" title="日震幅 3.8% 兼具動能空間與法人鎖碼；早盤帶量可當沖套現，亦可留底倉達 +1.2R 轉保本抱波段">💎 雙軌兼備 (3.8%)</div>
+            </div>
+            
+            
+        </div>
+
+        <!-- TD Sequential & Countdown 序列診斷狀態卡 -->
+        <div class="card" style="border-left: 5px solid #ef4444;">
+            <div class="card-header">
+                <div class="card-title">
+                    <span>⏱️ Tom DeMark 九轉序列 (TD Setup 9) 與 13 不連續計數診斷</span>
+                </div>
+                <span class="badge-neutral">買入 13 倒數中 (第 9/13 步)</span>
+            </div>
+            <div class="td-alert-box">
+                <div class="td-alert-title">
+                    <span>💡 當前 K 線計數解讀：</span>
+                </div>
+                <div class="td-alert-desc">
+                    買九已成立，目前弱勢盤跌累計第 9 根 (滿足 Close <= Low[t-2])，逼近底部轉折區。<br>
+                    • <strong>九轉結構 (TD Setup 9)</strong>：當連續 9 日收盤價低於前第 4 日收盤價即觸發【買9】，代表空方動能竭盡轉折點；反之連續 9 日高於前第 4 日收盤價即觸發【賣9】。<br>
+                    • <strong>13 不連續序列 (TD Countdown 13)</strong>：九轉成立後，統計收盤價與前第 2 日極值（Close &lt;= Low[t-2] 或 Close &gt;= High[t-2]），累計滿 13 根觸發極限背離訊號！
+                </div>
+            </div>
+
+            <!-- 主圖：K線與九轉標籤 -->
+            <div class="chart-legend">
+                <div class="legend-item"><span class="legend-dot" style="background:#ef4444;"></span> 上漲K棒 (紅)</div>
+                <div class="legend-item"><span class="legend-dot" style="background:#10b981;"></span> 下跌K棒 (綠)</div>
+                <div class="legend-item"><span class="legend-dot" style="background:#10b981;"></span> ▲ 買9 (空頭力竭買點)</div>
+                <div class="legend-item"><span class="legend-dot" style="background:#ef4444;"></span> ▼ 賣9 (多頭超買賣點)</div>
+                <div class="legend-item"><span class="legend-dot" style="background:#06b6d4;"></span> ★ 買13 (終極底部背離)</div>
+                <div class="legend-item"><span class="legend-dot" style="background:#f59e0b;"></span> ★ 賣13 (終極頂部反轉)</div>
+            </div>
+            <div id="kline-chart-container" class="chart-box"></div>
+
+            <!-- 副圖 1：獨立成交量 (Volume) -->
+            <div class="chart-legend" style="margin-top: 10px; margin-bottom: 4px;">
+                <div class="legend-item" style="font-weight:700; color:var(--text-primary);">📊 每日成交量 (Volume)</div>
+                <div class="legend-item"><span class="legend-dot" style="background:#ef4444;"></span> 陽線量 (紅)</div>
+                <div class="legend-item"><span class="legend-dot" style="background:#10b981;"></span> 陰線量 (綠)</div>
+            </div>
+            <div id="volume-chart-container" class="chart-box-vol"></div>
+
+            <!-- 副圖 2：外資與投信每日多空金額 (Institutional Flow) -->
+            <div class="chart-legend" style="margin-top: 10px; margin-bottom: 4px; ">
+                <div class="legend-item" style="font-weight:700; color:var(--text-primary);">🏛️ 外資與投信每日多空金額 (萬元)</div>
+                <div class="legend-item"><span class="legend-dot" style="background:#38bdf8;"></span> 外資買超 (天藍柱)</div>
+                <div class="legend-item"><span class="legend-dot" style="background:#64748b;"></span> 外資賣超 (灰柱)</div>
+                <div class="legend-item"><span class="legend-dot" style="background:#f43f5e;"></span> 投信多空淨額 (桃紅線)</div>
+            </div>
+            <div id="inst-chart-container" class="chart-box-inst" style=""></div>
+
+            <!-- 副圖 3：個股關聯權證每日多空資金流 (Warrant Flow) -->
+            <div class="chart-legend" style="margin-top: 10px; margin-bottom: 4px;">
+                <div class="legend-item" style="font-weight:700; color:var(--text-primary);">🎯 權證每日多空資金流 (萬元)</div>
+                <div class="legend-item"><span class="legend-dot" style="background:#ef4444;"></span> 認購成交額 (多方買氣, 萬元)</div>
+                <div class="legend-item"><span class="legend-dot" style="background:#10b981;"></span> 認售成交額 (空方避險, 萬元)</div>
+                <div class="legend-item"><span class="legend-dot" style="background:#38bdf8;"></span> 權證多空淨額 (認購 - 認售, 萬元)</div>
+            </div>
+            <div id="warrant-chart-container" class="chart-box-sub"></div>
+        </div>
+
+        <!-- 權證小哥 5 大指標推薦名單 -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">
+                    <span>⚡ 權證小哥 5 大指標嚴選標的 (實戰交易優先推薦)</span>
+                </div>
+                <span style="font-size:12px; color:var(--text-secondary);">每日 16:00 元大權證網直連 ｜ 天數 &gt; 120天 ｜ 差槓比 &lt; 0.3%~0.7%</span>
+            </div>
+            
+            <div class="xiaoge-warrant-box" style="border-left: 4px solid #ef4444; margin-top:12px;">
+                <div style="font-weight:700; color:#ef4444; font-size:14px; margin-bottom:8px;">認購 CALL</div>
+                <div style="color:var(--text-muted); font-size:13px; text-align:center; padding:12px;">
+                    ⚠️ 本標的目前市場「無符合條件」之權證（剩餘天數不足 120 天或差槓比 &gt; 0.7%）。<br>
+                    💡 實戰操作紀律：寧可直接操作現股，絕不妥協買進未滿 120 天之短天期劣質權證承擔時間價值加速衰減！
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    <!-- 圖表初始化腳本 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const klineData = [{"time": "2025-04-10", "open": 378.5, "high": 379.0, "low": 374.5, "close": 376.5}, {"time": "2025-04-11", "open": 376.5, "high": 378.0, "low": 373.5, "close": 376.0}, {"time": "2025-09-19", "open": 378.5, "high": 379.0, "low": 374.5, "close": 376.5}, {"time": "2025-09-30", "open": 373.0, "high": 376.5, "low": 370.0, "close": 376.5}, {"time": "2025-10-01", "open": 378.5, "high": 379.0, "low": 374.5, "close": 376.5}, {"time": "2025-10-27", "open": 373.0, "high": 376.5, "low": 370.0, "close": 376.5}, {"time": "2025-10-28", "open": 378.5, "high": 379.0, "low": 374.5, "close": 376.5}, {"time": "2025-12-31", "open": 373.0, "high": 376.5, "low": 370.0, "close": 376.5}, {"time": "2026-01-02", "open": 378.5, "high": 379.0, "low": 374.5, "close": 376.5}, {"time": "2026-05-07", "open": 373.0, "high": 376.5, "low": 370.0, "close": 376.5}, {"time": "2026-05-08", "open": 378.5, "high": 379.0, "low": 374.5, "close": 376.5}, {"time": "2026-05-20", "open": 373.0, "high": 376.5, "low": 370.0, "close": 376.5}, {"time": "2026-05-21", "open": 378.5, "high": 379.0, "low": 374.5, "close": 376.5}, {"time": "2026-09-16", "open": 373.0, "high": 376.5, "low": 370.0, "close": 376.5}, {"time": "2026-09-17", "open": 376.0, "high": 379.5, "low": 373.5, "close": 377.0}, {"time": "2026-09-18", "open": 376.0, "high": 379.5, "low": 373.5, "close": 377.0}, {"time": "2026-09-21", "open": 376.0, "high": 379.5, "low": 373.5, "close": 377.0}, {"time": "2026-09-22", "open": 378.5, "high": 379.0, "low": 374.5, "close": 376.5}, {"time": "2026-09-23", "open": 378.5, "high": 379.0, "low": 374.5, "close": 376.5}, {"time": "2026-09-24", "open": 375.0, "high": 382.0, "low": 374.5, "close": 379.5}, {"time": "2026-09-25", "open": 375.0, "high": 382.0, "low": 374.5, "close": 379.5}, {"time": "2026-09-28", "open": 375.0, "high": 382.0, "low": 374.5, "close": 379.5}, {"time": "2026-09-29", "open": 381.0, "high": 381.0, "low": 376.5, "close": 377.0}, {"time": "2026-09-30", "open": 377.0, "high": 381.0, "low": 377.0, "close": 379.5}, {"time": "2026-10-01", "open": 379.5, "high": 385.0, "low": 379.0, "close": 383.0}, {"time": "2026-10-02", "open": 383.5, "high": 386.5, "low": 380.5, "close": 382.0}, {"time": "2026-10-05", "open": 378.0, "high": 378.0, "low": 368.0, "close": 372.5}, {"time": "2026-10-06", "open": 371.0, "high": 373.0, "low": 369.0, "close": 370.0}, {"time": "2026-10-07", "open": 372.5, "high": 372.5, "low": 363.0, "close": 364.0}, {"time": "2026-10-08", "open": 364.0, "high": 371.0, "low": 362.0, "close": 364.5}, {"time": "2026-10-09", "open": 364.0, "high": 371.0, "low": 362.0, "close": 364.5}, {"time": "2026-10-12", "open": 364.5, "high": 365.0, "low": 358.0, "close": 361.0}, {"time": "2026-10-13", "open": 359.5, "high": 367.0, "low": 359.0, "close": 365.5}, {"time": "2026-10-14", "open": 360.5, "high": 370.0, "low": 360.5, "close": 366.5}, {"time": "2026-10-15", "open": 363.0, "high": 371.0, "low": 363.0, "close": 370.0}, {"time": "2026-10-16", "open": 370.0, "high": 370.0, "low": 364.0, "close": 366.0}, {"time": "2026-10-19", "open": 368.0, "high": 368.0, "low": 364.0, "close": 366.5}, {"time": "2026-10-20", "open": 369.5, "high": 372.5, "low": 363.5, "close": 364.0}, {"time": "2026-10-21", "open": 369.5, "high": 372.5, "low": 363.5, "close": 364.0}, {"time": "2026-10-22", "open": 366.5, "high": 376.5, "low": 363.0, "close": 375.0}, {"time": "2026-10-23", "open": 366.5, "high": 376.5, "low": 363.0, "close": 375.0}, {"time": "2026-10-26", "open": 366.5, "high": 376.5, "low": 363.0, "close": 375.0}, {"time": "2026-10-27", "open": 370.5, "high": 378.0, "low": 358.5, "close": 365.0}, {"time": "2026-10-28", "open": 370.5, "high": 378.0, "low": 358.5, "close": 365.0}, {"time": "2026-10-29", "open": 370.5, "high": 378.0, "low": 358.5, "close": 365.0}, {"time": "2026-10-30", "open": 370.5, "high": 378.0, "low": 358.5, "close": 365.0}, {"time": "2026-11-02", "open": 370.5, "high": 378.0, "low": 358.5, "close": 365.0}, {"time": "2026-11-03", "open": 370.5, "high": 378.0, "low": 358.5, "close": 365.0}, {"time": "2026-11-04", "open": 364.5, "high": 367.5, "low": 355.5, "close": 356.0}, {"time": "2026-11-05", "open": 327.0, "high": 347.0, "low": 327.0, "close": 340.0}, {"time": "2026-11-06", "open": 340.5, "high": 355.0, "low": 339.5, "close": 349.0}, {"time": "2026-11-09", "open": 343.0, "high": 345.0, "low": 315.0, "close": 315.0}, {"time": "2026-11-10", "open": 318.0, "high": 319.0, "low": 305.5, "close": 313.5}, {"time": "2026-11-11", "open": 315.0, "high": 319.5, "low": 306.0, "close": 306.0}, {"time": "2026-11-12", "open": 309.0, "high": 317.0, "low": 302.0, "close": 312.0}, {"time": "2026-11-13", "open": 308.5, "high": 311.0, "low": 291.0, "close": 291.0}, {"time": "2026-11-16", "open": 291.5, "high": 291.5, "low": 281.0, "close": 284.0}, {"time": "2026-11-17", "open": 288.0, "high": 289.0, "low": 279.0, "close": 286.0}, {"time": "2026-11-18", "open": 287.0, "high": 288.5, "low": 278.5, "close": 279.0}, {"time": "2026-11-19", "open": 275.0, "high": 279.5, "low": 269.5, "close": 274.0}, {"time": "2026-11-20", "open": 270.5, "high": 279.0, "low": 269.5, "close": 271.0}, {"time": "2026-11-23", "open": 293.5, "high": 298.0, "low": 288.0, "close": 293.0}, {"time": "2026-11-24", "open": 282.5, "high": 287.0, "low": 270.0, "close": 275.0}, {"time": "2026-11-25", "open": 277.5, "high": 288.0, "low": 277.5, "close": 286.5}, {"time": "2026-11-26", "open": 283.5, "high": 285.5, "low": 277.5, "close": 281.5}, {"time": "2026-11-27", "open": 283.5, "high": 285.5, "low": 277.5, "close": 281.5}, {"time": "2026-11-30", "open": 282.5, "high": 289.5, "low": 282.0, "close": 288.0}, {"time": "2026-12-01", "open": 290.0, "high": 290.0, "low": 278.5, "close": 283.0}, {"time": "2026-12-02", "open": 282.0, "high": 294.0, "low": 280.5, "close": 289.0}, {"time": "2026-12-03", "open": 290.5, "high": 294.0, "low": 288.0, "close": 288.0}, {"time": "2026-12-04", "open": 285.0, "high": 285.5, "low": 279.5, "close": 280.0}, {"time": "2026-12-07", "open": 282.0, "high": 286.0, "low": 278.0, "close": 282.5}, {"time": "2026-12-08", "open": 281.0, "high": 285.5, "low": 280.0, "close": 280.0}, {"time": "2026-12-09", "open": 282.0, "high": 284.5, "low": 279.0, "close": 280.0}, {"time": "2026-12-10", "open": 275.0, "high": 278.5, "low": 274.5, "close": 276.0}, {"time": "2026-12-11", "open": 277.0, "high": 281.5, "low": 276.0, "close": 280.0}, {"time": "2026-12-14", "open": 272.0, "high": 291.0, "low": 266.5, "close": 285.0}, {"time": "2026-12-15", "open": 272.0, "high": 291.0, "low": 266.5, "close": 285.0}, {"time": "2026-12-16", "open": 288.0, "high": 304.0, "low": 287.5, "close": 304.0}, {"time": "2026-12-17", "open": 305.0, "high": 305.0, "low": 293.5, "close": 304.0}, {"time": "2026-12-18", "open": 299.0, "high": 309.5, "low": 296.5, "close": 309.5}, {"time": "2026-12-21", "open": 307.0, "high": 311.0, "low": 301.0, "close": 309.5}, {"time": "2026-12-22", "open": 307.0, "high": 311.0, "low": 301.0, "close": 309.5}];
+            const volumeData = [{"time": "2025-04-10", "value": 342.0, "color": "#10b98188"}, {"time": "2025-04-11", "value": 168.0, "color": "#10b98188"}, {"time": "2025-09-19", "value": 342.0, "color": "#10b98188"}, {"time": "2025-09-30", "value": 512.0, "color": "#ef444488"}, {"time": "2025-10-01", "value": 342.0, "color": "#10b98188"}, {"time": "2025-10-27", "value": 512.0, "color": "#ef444488"}, {"time": "2025-10-28", "value": 342.0, "color": "#10b98188"}, {"time": "2025-12-31", "value": 512.0, "color": "#ef444488"}, {"time": "2026-01-02", "value": 342.0, "color": "#10b98188"}, {"time": "2026-05-07", "value": 512.0, "color": "#ef444488"}, {"time": "2026-05-08", "value": 342.0, "color": "#10b98188"}, {"time": "2026-05-20", "value": 512.0, "color": "#ef444488"}, {"time": "2026-05-21", "value": 342.0, "color": "#10b98188"}, {"time": "2026-09-16", "value": 512.0, "color": "#ef444488"}, {"time": "2026-09-17", "value": 563.0, "color": "#ef444488"}, {"time": "2026-09-18", "value": 563.0, "color": "#ef444488"}, {"time": "2026-09-21", "value": 563.0, "color": "#ef444488"}, {"time": "2026-09-22", "value": 342.0, "color": "#10b98188"}, {"time": "2026-09-23", "value": 342.0, "color": "#10b98188"}, {"time": "2026-09-24", "value": 317.0, "color": "#ef444488"}, {"time": "2026-09-25", "value": 317.0, "color": "#ef444488"}, {"time": "2026-09-28", "value": 317.0, "color": "#ef444488"}, {"time": "2026-09-29", "value": 454.0, "color": "#10b98188"}, {"time": "2026-09-30", "value": 298.0, "color": "#ef444488"}, {"time": "2026-10-01", "value": 360.0, "color": "#ef444488"}, {"time": "2026-10-02", "value": 438.0, "color": "#10b98188"}, {"time": "2026-10-05", "value": 1125.0, "color": "#10b98188"}, {"time": "2026-10-06", "value": 333.0, "color": "#10b98188"}, {"time": "2026-10-07", "value": 546.0, "color": "#10b98188"}, {"time": "2026-10-08", "value": 238.0, "color": "#ef444488"}, {"time": "2026-10-09", "value": 238.0, "color": "#ef444488"}, {"time": "2026-10-12", "value": 484.0, "color": "#10b98188"}, {"time": "2026-10-13", "value": 733.0, "color": "#ef444488"}, {"time": "2026-10-14", "value": 1339.0, "color": "#ef444488"}, {"time": "2026-10-15", "value": 935.0, "color": "#ef444488"}, {"time": "2026-10-16", "value": 604.0, "color": "#10b98188"}, {"time": "2026-10-19", "value": 309.0, "color": "#10b98188"}, {"time": "2026-10-20", "value": 514.0, "color": "#10b98188"}, {"time": "2026-10-21", "value": 514.0, "color": "#10b98188"}, {"time": "2026-10-22", "value": 655.0, "color": "#ef444488"}, {"time": "2026-10-23", "value": 655.0, "color": "#ef444488"}, {"time": "2026-10-26", "value": 655.0, "color": "#ef444488"}, {"time": "2026-10-27", "value": 824.0, "color": "#10b98188"}, {"time": "2026-10-28", "value": 824.0, "color": "#10b98188"}, {"time": "2026-10-29", "value": 824.0, "color": "#10b98188"}, {"time": "2026-10-30", "value": 824.0, "color": "#10b98188"}, {"time": "2026-11-02", "value": 824.0, "color": "#10b98188"}, {"time": "2026-11-03", "value": 824.0, "color": "#10b98188"}, {"time": "2026-11-04", "value": 334.0, "color": "#10b98188"}, {"time": "2026-11-05", "value": 908.0, "color": "#ef444488"}, {"time": "2026-11-06", "value": 448.0, "color": "#ef444488"}, {"time": "2026-11-09", "value": 2959.0, "color": "#10b98188"}, {"time": "2026-11-10", "value": 1520.0, "color": "#10b98188"}, {"time": "2026-11-11", "value": 1030.0, "color": "#10b98188"}, {"time": "2026-11-12", "value": 1658.0, "color": "#ef444488"}, {"time": "2026-11-13", "value": 1351.0, "color": "#10b98188"}, {"time": "2026-11-16", "value": 2021.0, "color": "#10b98188"}, {"time": "2026-11-17", "value": 918.0, "color": "#10b98188"}, {"time": "2026-11-18", "value": 1413.0, "color": "#10b98188"}, {"time": "2026-11-19", "value": 1505.0, "color": "#10b98188"}, {"time": "2026-11-20", "value": 929.0, "color": "#ef444488"}, {"time": "2026-11-23", "value": 1650.0, "color": "#10b98188"}, {"time": "2026-11-24", "value": 790.0, "color": "#10b98188"}, {"time": "2026-11-25", "value": 659.0, "color": "#ef444488"}, {"time": "2026-11-26", "value": 1223.0, "color": "#10b98188"}, {"time": "2026-11-27", "value": 1223.0, "color": "#10b98188"}, {"time": "2026-11-30", "value": 603.0, "color": "#ef444488"}, {"time": "2026-12-01", "value": 1449.0, "color": "#10b98188"}, {"time": "2026-12-02", "value": 397.0, "color": "#ef444488"}, {"time": "2026-12-03", "value": 528.0, "color": "#10b98188"}, {"time": "2026-12-04", "value": 426.0, "color": "#10b98188"}, {"time": "2026-12-07", "value": 305.0, "color": "#ef444488"}, {"time": "2026-12-08", "value": 346.0, "color": "#10b98188"}, {"time": "2026-12-09", "value": 425.0, "color": "#10b98188"}, {"time": "2026-12-10", "value": 470.0, "color": "#ef444488"}, {"time": "2026-12-11", "value": 644.0, "color": "#ef444488"}, {"time": "2026-12-14", "value": 1268.0, "color": "#ef444488"}, {"time": "2026-12-15", "value": 1268.0, "color": "#ef444488"}, {"time": "2026-12-16", "value": 1239.0, "color": "#ef444488"}, {"time": "2026-12-17", "value": 1583.0, "color": "#10b98188"}, {"time": "2026-12-18", "value": 1244.0, "color": "#ef444488"}, {"time": "2026-12-21", "value": 1298.0, "color": "#ef444488"}, {"time": "2026-12-22", "value": 1298.0, "color": "#ef444488"}];
+            const markersData = [{"time": "2026-11-16", "position": "belowBar", "color": "#10b981", "shape": "arrowUp", "text": "\u8cb79"}];
+            const instForeignData = [{"time": "2025-04-10", "value": -3162.6, "color": "rgba(100, 116, 139, 0.75)"}, {"time": "2025-04-11", "value": -2669.6, "color": "rgba(100, 116, 139, 0.75)"}, {"time": "2025-09-19", "value": 647.6, "color": "rgba(56, 189, 248, 0.75)"}, {"time": "2025-09-30", "value": 117.0, "color": "rgba(56, 189, 248, 0.75)"}, {"time": "2025-10-01", "value": -814.2, "color": "rgba(100, 116, 139, 0.75)"}, {"time": "2025-10-27", "value": -5271.0, "color": "rgba(100, 116, 139, 0.75)"}, {"time": "2025-10-28", "value": -2747.0, "color": "rgba(100, 116, 139, 0.75)"}, {"time": "2025-12-31", "value": 29747.3, "color": "rgba(56, 189, 248, 0.75)"}, {"time": "2026-01-02", "value": 3772.6, "color": "rgba(56, 189, 248, 0.75)"}, {"time": "2026-05-07", "value": 769.2, "color": "rgba(56, 189, 248, 0.75)"}, {"time": "2026-05-08", "value": 9588.4, "color": "rgba(56, 189, 248, 0.75)"}, {"time": "2026-05-20", "value": 4058.1, "color": "rgba(56, 189, 248, 0.75)"}, {"time": "2026-05-21", "value": 6120.7, "color": "rgba(56, 189, 248, 0.75)"}, {"time": "2026-09-16", "value": -5207.3, "color": "rgba(100, 116, 139, 0.75)"}, {"time": "2026-09-17", "value": -5683.0, "color": "rgba(100, 116, 139, 0.75)"}, {"time": "2026-09-18", "value": -7509.8, "color": "rgba(100, 116, 139, 0.75)"}, {"time": "2026-09-21", "value": 4104.0, "color": "rgba(56, 189, 248, 0.75)"}, {"time": "2026-09-22", "value": -35.4, "color": "rgba(100, 116, 139, 0.75)"}, {"time": "2026-09-23", "value": -3909.6, "color": "rgba(100, 116, 139, 0.75)"}, {"time": "2026-09-24", "value": -485.6, "color": "rgba(100, 116, 139, 0.75)"}, {"time": "2026-09-25", "value": 0.0, "color": "rgba(56, 189, 248, 0.75)"}, {"time": "2026-09-28", "value": 0.0, "color": "rgba(56, 189, 248, 0.75)"}, {"time": "2026-09-29", "value": 1410.2, "color": "rgba(56, 189, 248, 0.75)"}, {"time": "2026-09-30", "value": -3613.4, "color": "rgba(100, 116, 139, 0.75)"}, {"time": "2026-10-01", "value": -1172.3, "color": "rgba(100, 116, 139, 0.75)"}, {"time": "2026-10-02", "value": 1604.4, "color": "rgba(56, 189, 248, 0.75)"}, {"time": "2026-10-05", "value": 2391.8, "color": "rgba(56, 189, 248, 0.75)"}, {"time": "2026-10-06", "value": -6547.2, "color": "rgba(100, 116, 139, 0.75)"}, {"time": "2026-10-07", "value": -1696.2, "color": "rgba(100, 116, 139, 0.75)"}, {"time": "2026-10-08", "value": -7537.9, "color": "rgba(100, 116, 139, 0.75)"}, {"time": "2026-10-09", "value": 0.0, "color": "rgba(56, 189, 248, 0.75)"}, {"time": "2026-10-12", "value": -180.5, "color": "rgba(100, 116, 139, 0.75)"}, {"time": "2026-10-13", "value": -4857.6, "color": "rgba(100, 116, 139, 0.75)"}, {"time": "2026-10-14", "value": 2797.2, "color": "rgba(56, 189, 248, 0.75)"}, {"time": "2026-10-15", "value": 3892.5, "color": "rgba(56, 189, 248, 0.75)"}, {"time": "2026-10-16", "value": 3842.9, "color": "rgba(56, 189, 248, 0.75)"}, {"time": "2026-10-19", "value": -1430.5, "color": "rgba(100, 116, 139, 0.75)"}, {"time": "2026-10-20", "value": 2208.1, "color": "rgba(56, 189, 248, 0.75)"}, {"time": "2026-10-21", "value": 4698.7, "color": "rgba(56, 189, 248, 0.75)"}, {"time": "2026-10-22", "value": 1501.0, "color": "rgba(56, 189, 248, 0.75)"}, {"time": "2026-10-23", "value": 0.0, "color": "rgba(56, 189, 248, 0.75)"}, {"time": "2026-10-26", "value": 0.0, "color": "rgba(56, 189, 248, 0.75)"}, {"time": "2026-10-27", "value": 9277.9, "color": "rgba(56, 189, 248, 0.75)"}, {"time": "2026-10-28", "value": -5392.8, "color": "rgba(100, 116, 139, 0.75)"}, {"time": "2026-10-29", "value": 579.7, "color": "rgba(56, 189, 248, 0.75)"}, {"time": "2026-10-30", "value": 342.2, "color": "rgba(56, 189, 248, 0.75)"}, {"time": "2026-11-02", "value": 4341.0, "color": "rgba(56, 189, 248, 0.75)"}, {"time": "2026-11-03", "value": 1441.4, "color": "rgba(56, 189, 248, 0.75)"}, {"time": "2026-11-04", "value": -8174.7, "color": "rgba(100, 116, 139, 0.75)"}, {"time": "2026-11-05", "value": -736.0, "color": "rgba(100, 116, 139, 0.75)"}, {"time": "2026-11-06", "value": 3522.2, "color": "rgba(56, 189, 248, 0.75)"}, {"time": "2026-11-09", "value": 1787.0, "color": "rgba(56, 189, 248, 0.75)"}, {"time": "2026-11-10", "value": -60374.5, "color": "rgba(100, 116, 139, 0.75)"}, {"time": "2026-11-11", "value": -10687.0, "color": "rgba(100, 116, 139, 0.75)"}, {"time": "2026-11-12", "value": -9396.0, "color": "rgba(100, 116, 139, 0.75)"}, {"time": "2026-11-13", "value": -11638.1, "color": "rgba(100, 116, 139, 0.75)"}, {"time": "2026-11-16", "value": -12569.0, "color": "rgba(100, 116, 139, 0.75)"}, {"time": "2026-11-17", "value": -6515.1, "color": "rgba(100, 116, 139, 0.75)"}, {"time": "2026-11-18", "value": -4330.1, "color": "rgba(100, 116, 139, 0.75)"}, {"time": "2026-11-19", "value": -5364.3, "color": "rgba(100, 116, 139, 0.75)"}, {"time": "2026-11-20", "value": -8385.7, "color": "rgba(100, 116, 139, 0.75)"}, {"time": "2026-11-23", "value": -4918.6, "color": "rgba(100, 116, 139, 0.75)"}, {"time": "2026-11-24", "value": -4646.8, "color": "rgba(100, 116, 139, 0.75)"}, {"time": "2026-11-25", "value": -3581.2, "color": "rgba(100, 116, 139, 0.75)"}, {"time": "2026-11-26", "value": -4100.0, "color": "rgba(100, 116, 139, 0.75)"}, {"time": "2026-11-27", "value": 11319.8, "color": "rgba(56, 189, 248, 0.75)"}, {"time": "2026-11-30", "value": -7309.5, "color": "rgba(100, 116, 139, 0.75)"}, {"time": "2026-12-01", "value": -2747.9, "color": "rgba(100, 116, 139, 0.75)"}, {"time": "2026-12-02", "value": -23086.2, "color": "rgba(100, 116, 139, 0.75)"}, {"time": "2026-12-03", "value": 2946.8, "color": "rgba(56, 189, 248, 0.75)"}, {"time": "2026-12-04", "value": 1392.6, "color": "rgba(56, 189, 248, 0.75)"}, {"time": "2026-12-07", "value": -69.4, "color": "rgba(100, 116, 139, 0.75)"}, {"time": "2026-12-08", "value": 776.5, "color": "rgba(56, 189, 248, 0.75)"}, {"time": "2026-12-09", "value": -754.0, "color": "rgba(100, 116, 139, 0.75)"}, {"time": "2026-12-10", "value": -4444.4, "color": "rgba(100, 116, 139, 0.75)"}, {"time": "2026-12-11", "value": -1969.7, "color": "rgba(100, 116, 139, 0.75)"}, {"time": "2026-12-14", "value": 4010.0, "color": "rgba(56, 189, 248, 0.75)"}, {"time": "2026-12-15", "value": -6455.2, "color": "rgba(100, 116, 139, 0.75)"}, {"time": "2026-12-16", "value": -13192.7, "color": "rgba(100, 116, 139, 0.75)"}, {"time": "2026-12-17", "value": -10691.9, "color": "rgba(100, 116, 139, 0.75)"}, {"time": "2026-12-18", "value": -9431.4, "color": "rgba(100, 116, 139, 0.75)"}, {"time": "2026-12-21", "value": -24.5, "color": "rgba(100, 116, 139, 0.75)"}, {"time": "2026-12-22", "value": -2585.8, "color": "rgba(100, 116, 139, 0.75)"}];
+            const instTrustData = [{"time": "2025-04-10", "value": -37.6}, {"time": "2025-04-11", "value": 1834.3}, {"time": "2025-09-19", "value": -4793.9}, {"time": "2025-09-30", "value": 1167.2}, {"time": "2025-10-01", "value": -945.6}, {"time": "2025-10-27", "value": -3997.7}, {"time": "2025-10-28", "value": -7407.4}, {"time": "2025-12-31", "value": -35355.3}, {"time": "2026-01-02", "value": -19123.0}, {"time": "2026-05-07", "value": 2325.6}, {"time": "2026-05-08", "value": -8472.2}, {"time": "2026-05-20", "value": 872.4}, {"time": "2026-05-21", "value": -2915.8}, {"time": "2026-09-16", "value": 5675.2}, {"time": "2026-09-17", "value": 309.1}, {"time": "2026-09-18", "value": 325.8}, {"time": "2026-09-21", "value": -1885.0}, {"time": "2026-09-22", "value": 2146.1}, {"time": "2026-09-23", "value": 3162.6}, {"time": "2026-09-24", "value": 362.1}, {"time": "2026-09-25", "value": 0.0}, {"time": "2026-09-28", "value": 0.0}, {"time": "2026-09-29", "value": 67.9}, {"time": "2026-09-30", "value": 191.3}, {"time": "2026-10-01", "value": 111.1}, {"time": "2026-10-02", "value": -262.0}, {"time": "2026-10-05", "value": -596.0}, {"time": "2026-10-06", "value": -610.9}, {"time": "2026-10-07", "value": -460.8}, {"time": "2026-10-08", "value": -91.1}, {"time": "2026-10-09", "value": 0.0}, {"time": "2026-10-12", "value": -236.0}, {"time": "2026-10-13", "value": -348.6}, {"time": "2026-10-14", "value": -90.0}, {"time": "2026-10-15", "value": -53.3}, {"time": "2026-10-16", "value": -940.6}, {"time": "2026-10-19", "value": 1676.5}, {"time": "2026-10-20", "value": -254.8}, {"time": "2026-10-21", "value": -291.2}, {"time": "2026-10-22", "value": -337.5}, {"time": "2026-10-23", "value": 0.0}, {"time": "2026-10-26", "value": 0.0}, {"time": "2026-10-27", "value": 53.4}, {"time": "2026-10-28", "value": 14145.0}, {"time": "2026-10-29", "value": -292.0}, {"time": "2026-10-30", "value": 171.6}, {"time": "2026-11-02", "value": 36.5}, {"time": "2026-11-03", "value": 2557.4}, {"time": "2026-11-04", "value": 9961.0}, {"time": "2026-11-05", "value": 68.0}, {"time": "2026-11-06", "value": -1462.3}, {"time": "2026-11-09", "value": -1736.8}, {"time": "2026-11-10", "value": -1644.8}, {"time": "2026-11-11", "value": -1481.0}, {"time": "2026-11-12", "value": -1324.9}, {"time": "2026-11-13", "value": 10365.5}, {"time": "2026-11-16", "value": -2410.1}, {"time": "2026-11-17", "value": -2059.8}, {"time": "2026-11-18", "value": -387.8}, {"time": "2026-11-19", "value": 82.2}, {"time": "2026-11-20", "value": 1657.9}, {"time": "2026-11-23", "value": 32.2}, {"time": "2026-11-24", "value": 7566.4}, {"time": "2026-11-25", "value": -401.1}, {"time": "2026-11-26", "value": -264.6}, {"time": "2026-11-27", "value": -13061.6}, {"time": "2026-11-30", "value": 3214.1}, {"time": "2026-12-01", "value": 2305.8}, {"time": "2026-12-02", "value": 10577.4}, {"time": "2026-12-03", "value": 288.0}, {"time": "2026-12-04", "value": 336.0}, {"time": "2026-12-07", "value": 296.0}, {"time": "2026-12-08", "value": -89.6}, {"time": "2026-12-09", "value": -56.0}, {"time": "2026-12-10", "value": 858.4}, {"time": "2026-12-11", "value": -30.8}, {"time": "2026-12-14", "value": 57.0}, {"time": "2026-12-15", "value": 541.5}, {"time": "2026-12-16", "value": 20968.4}, {"time": "2026-12-17", "value": 23529.6}, {"time": "2026-12-18", "value": 25998.0}, {"time": "2026-12-21", "value": 17239.2}, {"time": "2026-12-22", "value": 20167.0}];
+            const warrantCallData = [{"time": "2025-04-10", "value": 0}, {"time": "2025-04-11", "value": 0}, {"time": "2025-09-19", "value": 0}, {"time": "2025-09-30", "value": 0.2}, {"time": "2025-10-01", "value": 0}, {"time": "2025-10-27", "value": 0.2}, {"time": "2025-10-28", "value": 0}, {"time": "2025-12-31", "value": 0.2}, {"time": "2026-01-02", "value": 0}, {"time": "2026-05-07", "value": 0.2}, {"time": "2026-05-08", "value": 0}, {"time": "2026-05-20", "value": 0.2}, {"time": "2026-05-21", "value": 0}, {"time": "2026-09-16", "value": 0.2}, {"time": "2026-09-17", "value": 29.7}, {"time": "2026-09-18", "value": 29.7}, {"time": "2026-09-21", "value": 18.0}, {"time": "2026-09-22", "value": 29.7}, {"time": "2026-09-23", "value": 21.5}, {"time": "2026-09-24", "value": 11.1}, {"time": "2026-09-25", "value": 1.6}, {"time": "2026-09-28", "value": 1.6}, {"time": "2026-09-29", "value": 1.6}, {"time": "2026-09-30", "value": 1.6}, {"time": "2026-10-01", "value": 12.3}, {"time": "2026-10-02", "value": 39.9}, {"time": "2026-10-05", "value": 31.8}, {"time": "2026-10-06", "value": 10.9}, {"time": "2026-10-07", "value": 10.3}, {"time": "2026-10-08", "value": 9.5}, {"time": "2026-10-09", "value": 9.5}, {"time": "2026-10-12", "value": 0.5}, {"time": "2026-10-13", "value": 1.8}, {"time": "2026-10-14", "value": 6.1}, {"time": "2026-10-15", "value": 3.4}, {"time": "2026-10-16", "value": 2.8}, {"time": "2026-10-19", "value": 1.6}, {"time": "2026-10-20", "value": 0.1}, {"time": "2026-10-21", "value": 1.6}, {"time": "2026-10-22", "value": 4.6}, {"time": "2026-10-23", "value": 4.6}, {"time": "2026-10-26", "value": 4.6}, {"time": "2026-10-27", "value": 39.5}, {"time": "2026-10-28", "value": 7.0}, {"time": "2026-10-29", "value": 7.0}, {"time": "2026-10-30", "value": 7.0}, {"time": "2026-11-02", "value": 7.0}, {"time": "2026-11-03", "value": 3.5}, {"time": "2026-11-04", "value": 7.0}, {"time": "2026-11-05", "value": 1.5}, {"time": "2026-11-06", "value": 1.0}, {"time": "2026-11-09", "value": 10.0}, {"time": "2026-11-10", "value": 26.5}, {"time": "2026-11-11", "value": 17.9}, {"time": "2026-11-12", "value": 8.6}, {"time": "2026-11-13", "value": 7.0}, {"time": "2026-11-16", "value": 1.4}, {"time": "2026-11-17", "value": 6.5}, {"time": "2026-11-18", "value": 7.3}, {"time": "2026-11-19", "value": 0.1}, {"time": "2026-11-20", "value": 0.5}, {"time": "2026-11-23", "value": 0.1}, {"time": "2026-11-24", "value": 1.8}, {"time": "2026-11-25", "value": 1.0}, {"time": "2026-11-26", "value": 1.4}, {"time": "2026-11-27", "value": 0.7}, {"time": "2026-11-30", "value": 0.7}, {"time": "2026-12-01", "value": 2.4}, {"time": "2026-12-02", "value": 6.6}, {"time": "2026-12-03", "value": 2.3}, {"time": "2026-12-04", "value": 2.1}, {"time": "2026-12-07", "value": 1.4}, {"time": "2026-12-08", "value": 0.1}, {"time": "2026-12-09", "value": 0.6}, {"time": "2026-12-10", "value": 0.0}, {"time": "2026-12-11", "value": 1.7}, {"time": "2026-12-14", "value": 1.4}, {"time": "2026-12-15", "value": 5.1}, {"time": "2026-12-16", "value": 5.1}, {"time": "2026-12-17", "value": 4.4}, {"time": "2026-12-18", "value": 21.5}, {"time": "2026-12-21", "value": 17.8}, {"time": "2026-12-22", "value": 34.4}];
+            const warrantPutData = [{"time": "2025-04-10", "value": 0}, {"time": "2025-04-11", "value": 0}, {"time": "2025-09-19", "value": 0}, {"time": "2025-09-30", "value": 0.8}, {"time": "2025-10-01", "value": 0}, {"time": "2025-10-27", "value": 0.8}, {"time": "2025-10-28", "value": 0}, {"time": "2025-12-31", "value": 0.8}, {"time": "2026-01-02", "value": 0}, {"time": "2026-05-07", "value": 0.8}, {"time": "2026-05-08", "value": 0}, {"time": "2026-05-20", "value": 0.8}, {"time": "2026-05-21", "value": 0}, {"time": "2026-09-16", "value": 0.8}, {"time": "2026-09-17", "value": 0.0}, {"time": "2026-09-18", "value": 0.0}, {"time": "2026-09-21", "value": 0.0}, {"time": "2026-09-22", "value": 0.0}, {"time": "2026-09-23", "value": 0.0}, {"time": "2026-09-24", "value": 0.0}, {"time": "2026-09-25", "value": 0.0}, {"time": "2026-09-28", "value": 0.0}, {"time": "2026-09-29", "value": 0.0}, {"time": "2026-09-30", "value": 0.0}, {"time": "2026-10-01", "value": 0.0}, {"time": "2026-10-02", "value": 0.0}, {"time": "2026-10-05", "value": 0.0}, {"time": "2026-10-06", "value": 0.0}, {"time": "2026-10-07", "value": 0.0}, {"time": "2026-10-08", "value": 0.0}, {"time": "2026-10-09", "value": 0.0}, {"time": "2026-10-12", "value": 0.0}, {"time": "2026-10-13", "value": 0.0}, {"time": "2026-10-14", "value": 0.0}, {"time": "2026-10-15", "value": 0.0}, {"time": "2026-10-16", "value": 0.0}, {"time": "2026-10-19", "value": 0.0}, {"time": "2026-10-20", "value": 0.1}, {"time": "2026-10-21", "value": 0.1}, {"time": "2026-10-22", "value": 0.0}, {"time": "2026-10-23", "value": 0.0}, {"time": "2026-10-26", "value": 0.0}, {"time": "2026-10-27", "value": 0.0}, {"time": "2026-10-28", "value": 0.0}, {"time": "2026-10-29", "value": 0.0}, {"time": "2026-10-30", "value": 0.0}, {"time": "2026-11-02", "value": 0.0}, {"time": "2026-11-03", "value": 0.0}, {"time": "2026-11-04", "value": 0.0}, {"time": "2026-11-05", "value": 0.0}, {"time": "2026-11-06", "value": 0.0}, {"time": "2026-11-09", "value": 0.0}, {"time": "2026-11-10", "value": 33.5}, {"time": "2026-11-11", "value": 38.2}, {"time": "2026-11-12", "value": 14.5}, {"time": "2026-11-13", "value": 9.6}, {"time": "2026-11-16", "value": 2.7}, {"time": "2026-11-17", "value": 0.0}, {"time": "2026-11-18", "value": 1.1}, {"time": "2026-11-19", "value": 1.3}, {"time": "2026-11-20", "value": 0.3}, {"time": "2026-11-23", "value": 0.0}, {"time": "2026-11-24", "value": 0.4}, {"time": "2026-11-25", "value": 0.0}, {"time": "2026-11-26", "value": 0.0}, {"time": "2026-11-27", "value": 2.0}, {"time": "2026-11-30", "value": 2.0}, {"time": "2026-12-01", "value": 0.0}, {"time": "2026-12-02", "value": 0.0}, {"time": "2026-12-03", "value": 1.7}, {"time": "2026-12-04", "value": 0.0}, {"time": "2026-12-07", "value": 0.2}, {"time": "2026-12-08", "value": 0.0}, {"time": "2026-12-09", "value": 0.0}, {"time": "2026-12-10", "value": 0.0}, {"time": "2026-12-11", "value": 2.5}, {"time": "2026-12-14", "value": 0.0}, {"time": "2026-12-15", "value": 0.0}, {"time": "2026-12-16", "value": 0.0}, {"time": "2026-12-17", "value": 0.0}, {"time": "2026-12-18", "value": 0.2}, {"time": "2026-12-21", "value": 0.0}, {"time": "2026-12-22", "value": 0.6}];
+            const warrantNetData = [{"time": "2025-04-10", "value": 0}, {"time": "2025-04-11", "value": 0}, {"time": "2025-09-19", "value": 0}, {"time": "2025-09-30", "value": -0.6}, {"time": "2025-10-01", "value": 0}, {"time": "2025-10-27", "value": -0.6}, {"time": "2025-10-28", "value": 0}, {"time": "2025-12-31", "value": -0.6}, {"time": "2026-01-02", "value": 0}, {"time": "2026-05-07", "value": -0.6}, {"time": "2026-05-08", "value": 0}, {"time": "2026-05-20", "value": -0.6}, {"time": "2026-05-21", "value": 0}, {"time": "2026-09-16", "value": -0.6}, {"time": "2026-09-17", "value": 29.7}, {"time": "2026-09-18", "value": 29.7}, {"time": "2026-09-21", "value": 18.0}, {"time": "2026-09-22", "value": 29.7}, {"time": "2026-09-23", "value": 21.5}, {"time": "2026-09-24", "value": 11.1}, {"time": "2026-09-25", "value": 1.6}, {"time": "2026-09-28", "value": 1.6}, {"time": "2026-09-29", "value": 1.6}, {"time": "2026-09-30", "value": 1.6}, {"time": "2026-10-01", "value": 12.3}, {"time": "2026-10-02", "value": 39.9}, {"time": "2026-10-05", "value": 31.8}, {"time": "2026-10-06", "value": 10.9}, {"time": "2026-10-07", "value": 10.3}, {"time": "2026-10-08", "value": 9.5}, {"time": "2026-10-09", "value": 9.5}, {"time": "2026-10-12", "value": 0.5}, {"time": "2026-10-13", "value": 1.8}, {"time": "2026-10-14", "value": 6.1}, {"time": "2026-10-15", "value": 3.4}, {"time": "2026-10-16", "value": 2.8}, {"time": "2026-10-19", "value": 1.6}, {"time": "2026-10-20", "value": 0.0}, {"time": "2026-10-21", "value": 1.5}, {"time": "2026-10-22", "value": 4.6}, {"time": "2026-10-23", "value": 4.6}, {"time": "2026-10-26", "value": 4.6}, {"time": "2026-10-27", "value": 39.5}, {"time": "2026-10-28", "value": 7.0}, {"time": "2026-10-29", "value": 7.0}, {"time": "2026-10-30", "value": 7.0}, {"time": "2026-11-02", "value": 7.0}, {"time": "2026-11-03", "value": 3.5}, {"time": "2026-11-04", "value": 7.0}, {"time": "2026-11-05", "value": 1.5}, {"time": "2026-11-06", "value": 1.0}, {"time": "2026-11-09", "value": 10.0}, {"time": "2026-11-10", "value": -7.0}, {"time": "2026-11-11", "value": -20.2}, {"time": "2026-11-12", "value": -5.9}, {"time": "2026-11-13", "value": -2.6}, {"time": "2026-11-16", "value": -1.3}, {"time": "2026-11-17", "value": 6.5}, {"time": "2026-11-18", "value": 6.2}, {"time": "2026-11-19", "value": -1.2}, {"time": "2026-11-20", "value": 0.2}, {"time": "2026-11-23", "value": 0.1}, {"time": "2026-11-24", "value": 1.3}, {"time": "2026-11-25", "value": 1.0}, {"time": "2026-11-26", "value": 1.4}, {"time": "2026-11-27", "value": -1.3}, {"time": "2026-11-30", "value": -1.3}, {"time": "2026-12-01", "value": 2.4}, {"time": "2026-12-02", "value": 6.6}, {"time": "2026-12-03", "value": 0.7}, {"time": "2026-12-04", "value": 2.1}, {"time": "2026-12-07", "value": 1.2}, {"time": "2026-12-08", "value": 0.1}, {"time": "2026-12-09", "value": 0.6}, {"time": "2026-12-10", "value": 0.0}, {"time": "2026-12-11", "value": -0.8}, {"time": "2026-12-14", "value": 1.4}, {"time": "2026-12-15", "value": 5.1}, {"time": "2026-12-16", "value": 5.1}, {"time": "2026-12-17", "value": 4.4}, {"time": "2026-12-18", "value": 21.2}, {"time": "2026-12-21", "value": 17.8}, {"time": "2026-12-22", "value": 33.8}];
+
+            // 通用圖表配置 (統一格式化只顯示日期、消除 00:00:00、鎖定右側軸寬達成精準垂直對齊)
+            const commonChartOptions = {
+                layout: {
+                    background: { color: '#0f172a' },
+                    textColor: '#94a3b8',
+                },
+                grid: {
+                    vertLines: { color: '#1e293b' },
+                    horzLines: { color: '#1e293b' },
+                },
+                crosshair: {
+                    mode: LightweightCharts.CrosshairMode.Normal,
+                },
+                localization: {
+                    locale: 'zh-TW',
+                    dateFormat: 'yyyy-MM-dd',
+                    timeFormatter: function(t) {
+                        if (typeof t === 'string') return t;
+                        if (t && t.year) {
+                            const m = String(t.month).padStart(2, '0');
+                            const d = String(t.day).padStart(2, '0');
+                            return `${t.year}-${m}-${d}`;
+                        }
+                        return String(t);
+                    }
+                },
+                leftPriceScale: {
+                    visible: false,
+                },
+                rightPriceScale: {
+                    borderColor: '#334155',
+                    minimumWidth: 105,
+                },
+                timeScale: {
+                    borderColor: '#334155',
+                    timeVisible: false,
+                    secondsVisible: false,
+                },
+            };
+
+            // 1. 初始化 K 線主圖 (純 K 線 + 九轉標籤)
+            const klineContainer = document.getElementById('kline-chart-container');
+            const klineChart = LightweightCharts.createChart(klineContainer, Object.assign({}, commonChartOptions, {
+                width: klineContainer.clientWidth,
+                height: klineContainer.clientHeight,
+            }));
+
+            const candleSeries = klineChart.addCandlestickSeries({
+                upColor: '#ef4444',
+                downColor: '#10b981',
+                borderUpColor: '#ef4444',
+                borderDownColor: '#10b981',
+                wickUpColor: '#ef4444',
+                wickDownColor: '#10b981',
+                priceFormat: {
+                    type: 'price',
+                    precision: 1,
+                    minMove: 0.1,
+                },
+            });
+            candleSeries.setData(klineData);
+            candleSeries.setMarkers(markersData);
+
+            const pocShort = 309.67;
+            if (pocShort !== null) {
+                candleSeries.createPriceLine({
+                    price: pocShort,
+                    color: '#eab308',
+                    lineWidth: 2,
+                    lineStyle: LightweightCharts.LineStyle.Dotted,
+                    axisLabelVisible: true,
+                    title: 'POC 短期'
+                });
+            }
+            const pocMid = 366.1;
+            if (pocMid !== null) {
+                candleSeries.createPriceLine({
+                    price: pocMid,
+                    color: '#f97316',
+                    lineWidth: 2,
+                    lineStyle: LightweightCharts.LineStyle.Dashed,
+                    axisLabelVisible: true,
+                    title: 'POC 波段'
+                });
+            }
+            const pocLong = 375.7;
+            if (pocLong !== null) {
+                candleSeries.createPriceLine({
+                    price: pocLong,
+                    color: '#ec4899',
+                    lineWidth: 2,
+                    lineStyle: LightweightCharts.LineStyle.LargeDashed,
+                    axisLabelVisible: true,
+                    title: 'POC 宏觀'
+                });
+            }
+
+
+            // 2. 初始化副圖 1：獨立成交量 (解決重疊問題)
+            const volumeContainer = document.getElementById('volume-chart-container');
+            const volumeChart = LightweightCharts.createChart(volumeContainer, Object.assign({}, commonChartOptions, {
+                width: volumeContainer.clientWidth,
+                height: volumeContainer.clientHeight,
+            }));
+
+            const volumeSeries = volumeChart.addHistogramSeries({
+                priceFormat: {
+                    type: 'custom',
+                    formatter: function(val) {
+                        if (Math.abs(val) >= 10000) {
+                            return (val / 10000).toFixed(1) + ' 萬張';
+                        }
+                        return Number(val).toFixed(0) + ' 張';
+                    }
+                },
+                title: '成交量'
+            });
+            volumeSeries.setData(volumeData);
+
+            // 3. 繪製副圖 2
+            const isIndex = (['TAIEX', 'TPEx'].includes('6121'));
+            const unitName = isIndex ? '億' : '萬';
+            const instContainer = document.getElementById('inst-chart-container');
+            const instChart = LightweightCharts.createChart(instContainer, Object.assign({}, commonChartOptions, {
+                width: instContainer.clientWidth,
+                height: instContainer.clientHeight,
+            }));
+
+            const foreignSeries = instChart.addHistogramSeries({
+                priceFormat: {
+                    type: 'custom',
+                    formatter: function(val) {
+                        return Number(val).toFixed(1) + ' ' + (typeof unitName !== 'undefined' ? unitName : '萬');
+                    }
+                },
+                title: '外資多空金額'
+            });
+            foreignSeries.setData(instForeignData);
+
+            const trustSeries = instChart.addLineSeries({
+                color: '#f43f5e',
+                lineWidth: 2,
+                priceFormat: {
+                    type: 'custom',
+                    formatter: function(val) {
+                        return Number(val).toFixed(1) + ' ' + (typeof unitName !== 'undefined' ? unitName : '萬');
+                    }
+                },
+                title: '投信多空淨額'
+            });
+            trustSeries.setData(instTrustData);
+
+            // 4. 初始化副圖 3：權證多空資金流 (嚴格限制 Y 軸頂多 1 位小數)
+            const warrantContainer = document.getElementById('warrant-chart-container');
+            const warrantChart = LightweightCharts.createChart(warrantContainer, Object.assign({}, commonChartOptions, {
+                width: warrantContainer.clientWidth,
+                height: warrantContainer.clientHeight,
+            }));
+
+            const callSeries = warrantChart.addHistogramSeries({
+                color: 'rgba(239, 68, 68, 0.75)',
+                priceFormat: {
+                    type: 'custom',
+                    formatter: function(val) {
+                        return Number(val).toFixed(1) + ' 萬';
+                    }
+                },
+                title: '認購額(萬)',
+            });
+            callSeries.setData(warrantCallData);
+
+            const putSeries = warrantChart.addHistogramSeries({
+                color: 'rgba(16, 185, 129, 0.75)',
+                priceFormat: {
+                    type: 'custom',
+                    formatter: function(val) {
+                        return Number(val).toFixed(1) + ' 萬';
+                    }
+                },
+                title: '認售額(萬)',
+            });
+            putSeries.setData(warrantPutData);
+
+            const netLineSeries = warrantChart.addLineSeries({
+                color: '#38bdf8',
+                lineWidth: 2,
+                priceFormat: {
+                    type: 'custom',
+                    formatter: function(val) {
+                        return Number(val).toFixed(1) + ' 萬';
+                    }
+                },
+                title: '多空淨額(萬)',
+            });
+            netLineSeries.setData(warrantNetData);
+
+            const allCharts = [klineChart, volumeChart, instChart, warrantChart].filter(c => c !== null);
+
+            // 四圖時間軸與邏輯區間連動 (Smooth Logical Range Sync)
+            allCharts.forEach(c1 => {
+                c1.timeScale().subscribeVisibleLogicalRangeChange(range => {
+                    if (!range) return;
+                    allCharts.forEach(c2 => {
+                        if (c1 !== c2) {
+                            c2.timeScale().setVisibleLogicalRange(range);
+                        }
+                    });
+                    syncPriceScaleWidths();
+                });
+            });
+
+            // 四圖十字游標無縫連動 (Crosshair Synchronization)
+            const candleMap = new Map(klineData.map(d => [d.time, d.close]));
+            const volumeMap = new Map(volumeData.map(d => [d.time, d.value]));
+            const instMap = new Map(instForeignData.map(d => [d.time, d.value]));
+            const warrantMap = new Map(warrantNetData.map(d => [d.time, d.value]));
+
+            function syncCrosshair(sourceChart, param) {
+                if (!param || !param.time || !param.point) {
+                    allCharts.forEach(c => {
+                        if (c !== sourceChart) {
+                            try { c.clearCrosshairPosition(); } catch(e) {}
+                        }
+                    });
+                    return;
+                }
+                const t = param.time;
+                if (klineChart !== sourceChart && candleMap.has(t)) {
+                    try { klineChart.setCrosshairPosition(candleMap.get(t), t, candleSeries); } catch(e) {}
+                }
+                if (volumeChart !== sourceChart && volumeMap.has(t)) {
+                    try { volumeChart.setCrosshairPosition(volumeMap.get(t), t, volumeSeries); } catch(e) {}
+                }
+                if (instChart && instChart !== sourceChart && instMap.has(t)) {
+                    try { instChart.setCrosshairPosition(instMap.get(t), t, foreignSeries); } catch(e) {}
+                }
+                if (warrantChart !== sourceChart && warrantMap.has(t)) {
+                    try { warrantChart.setCrosshairPosition(warrantMap.get(t), t, netLineSeries); } catch(e) {}
+                }
+            }
+
+            klineChart.subscribeCrosshairMove(p => syncCrosshair(klineChart, p));
+            volumeChart.subscribeCrosshairMove(p => syncCrosshair(volumeChart, p));
+            if(instChart) instChart.subscribeCrosshairMove(p => syncCrosshair(instChart, p));
+            warrantChart.subscribeCrosshairMove(p => syncCrosshair(warrantChart, p));
+
+            // 精確同步右側價格刻度寬度 (保證四張圖繪圖區與網格線 100% 垂直對齊)
+            let currentSyncedWidth = 105;
+            function syncPriceScaleWidths() {
+                let maxW = 105;
+                allCharts.forEach(c => {
+                    try {
+                        const w = c.priceScale('right').width();
+                        if (w > maxW) maxW = w;
+                    } catch(e) {}
+                });
+                if (maxW !== currentSyncedWidth) {
+                    currentSyncedWidth = maxW;
+                    allCharts.forEach(c => {
+                        try {
+                            c.priceScale('right').applyOptions({ minimumWidth: currentSyncedWidth });
+                        } catch(e) {}
+                    });
+                }
+            }
+            setTimeout(syncPriceScaleWidths, 80);
+
+            // 視窗縮放自適應
+            window.addEventListener('resize', () => {
+                klineChart.applyOptions({ width: klineContainer.clientWidth });
+                volumeChart.applyOptions({ width: volumeContainer.clientWidth });
+                instChart.applyOptions({ width: instContainer.clientWidth });
+                warrantChart.applyOptions({ width: warrantContainer.clientWidth });
+                syncPriceScaleWidths();
+            });
+        });
+    </script>
+</body>
+</html>
