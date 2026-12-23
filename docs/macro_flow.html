@@ -277,6 +277,21 @@
         .status-warm { background: rgba(245,158,11,0.2); color: #fbbf24; }
         .status-stale { background: rgba(148,163,184,0.18); color: #94a3b8; }
         .micro-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+        .cap-headline { font-size: 13px; font-weight: 700; color: #fde047; background: rgba(245,158,11,0.12); border: 1px solid rgba(245,158,11,0.35); border-radius: 8px; padding: 8px 12px; margin-bottom: 10px; }
+        .cap-alloc-track { display: flex; width: 100%; height: 10px; border-radius: 99px; overflow: hidden; background: rgba(255,255,255,0.08); margin-bottom: 8px; }
+        .cap-legend { display: flex; flex-wrap: wrap; gap: 10px 14px; font-size: 11.5px; color: #cbd5e1; margin-bottom: 10px; }
+        .cap-legend-item { display: inline-flex; align-items: center; gap: 5px; }
+        .cap-legend-item i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; }
+        .cap-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+        .cap-btn { background: rgba(30,41,59,0.85); color: #cbd5e1; border: 1px solid rgba(148,163,184,0.28); border-radius: 6px; padding: 4px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+        .cap-btn.active { background: rgba(56,189,248,0.22); color: #7dd3fc; border-color: #38bdf8; }
+        .cap-table td, .cap-table th { vertical-align: middle; }
+        .stance-pill { display: inline-block; padding: 2px 8px; border-radius: 5px; font-size: 11px; font-weight: 800; white-space: nowrap; }
+        .stance-tl { background: rgba(16,185,129,0.2); color: #34d399; border: 1px solid rgba(16,185,129,0.4); }
+        .stance-pl { background: rgba(56,189,248,0.18); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.4); }
+        .stance-sw { background: rgba(245,158,11,0.18); color: #fde68a; border: 1px solid rgba(245,158,11,0.4); }
+        .stance-rs { background: rgba(249,115,22,0.2); color: #fdba74; border: 1px solid rgba(249,115,22,0.4); }
+        .stance-ts { background: rgba(239,68,68,0.2); color: #fca5a5; border: 1px solid rgba(239,68,68,0.4); }
         .footer { text-align: center; color: var(--text-secondary); font-size: 11.5px; padding: 6px 0; }
         @media (max-width: 1100px) {
             .gates-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -298,7 +313,7 @@
         <div>
             <div style="font-size:12px; color:#94a3b8; font-weight:700;">GLOBAL MACRO CAPITAL FLOW & REGIME MONITOR</div>
             <div style="display:flex; align-items:baseline; gap:14px; margin-top:6px; flex-wrap:wrap;">
-                <span class="score-big mono" style="color:#fbbf24;">-7.6</span>
+                <span class="score-big mono" style="color:#fbbf24;">-8.0</span>
                 <div>
                     <div style="font-size:17px; font-weight:800; color:#fbbf24;">謹慎防禦（水閘收緊・降低槓桿）</div>
                     <div style="font-size:12px; color:#94a3b8;">美股基準日：<span class="mono">2026-12-22</span> ｜ 台股籌碼基準：<span class="mono">2026-12-22</span></div>
@@ -317,10 +332,10 @@
         <div class="pillar-row">
             <div class="pillar-meta">
                 <span>美元流動性水閘 <small>(30%)</small></span>
-                <strong style="color:#38bdf8; font-family:monospace;">-9.5</strong>
+                <strong style="color:#38bdf8; font-family:monospace;">-9.8</strong>
             </div>
             <div class="pillar-bar-bg">
-                <div class="pillar-bar-fill" style="width:45.2%; background:#38bdf8;"></div>
+                <div class="pillar-bar-fill" style="width:45.1%; background:#38bdf8;"></div>
             </div>
         </div>
         
@@ -337,10 +352,10 @@
         <div class="pillar-row">
             <div class="pillar-meta">
                 <span>商品比值與通膨脈衝 <small>(20%)</small></span>
-                <strong style="color:#38bdf8; font-family:monospace;">+11.5</strong>
+                <strong style="color:#38bdf8; font-family:monospace;">+9.8</strong>
             </div>
             <div class="pillar-bar-bg">
-                <div class="pillar-bar-fill" style="width:55.8%; background:#38bdf8;"></div>
+                <div class="pillar-bar-fill" style="width:54.9%; background:#38bdf8;"></div>
             </div>
         </div>
         
@@ -366,6 +381,240 @@
         
         </div>
     </div>
+
+    
+    <!-- Cross-Asset 15-Instrument CIO Tactical Playbook -->
+    <div class="card" style="border-color:rgba(56,189,248,0.35);">
+        <div class="section-title">
+            <span>🧭 跨市場 15 標的 30 秒作戰總表（籌碼區間 × 擁擠度 × 風險平準比重）</span>
+            <div class="cap-filters">
+                <button class="cap-btn active" onclick="filterCrossAsset('ALL', this)">全部 (15)</button>
+                <button class="cap-btn" onclick="filterCrossAsset('全球股指', this)">全球股指</button>
+                <button class="cap-btn" onclick="filterCrossAsset('貴金屬與銅', this)">貴金屬與銅</button>
+                <button class="cap-btn" onclick="filterCrossAsset('能源農產', this)">能源農產</button>
+                <button class="cap-btn" onclick="filterCrossAsset('匯率', this)">匯率</button>
+                <button class="cap-btn" onclick="filterCrossAsset('債券', this)">債券</button>
+            </div>
+        </div>
+        <div class="cap-headline">今日定調：謹慎防禦盤（現金保留 45.0%） ｜ 優先關注：美元指數、10年美債期貨 ｜ 防軋空觀望：白銀期貨、WTI 原油 ｜ 處企業庫藏股靜默期</div>
+        <div class="cap-alloc-track"><div style="width:45.0%;background:#64748b;height:100%;" title="美元現金保留 45.0%"></div><div style="width:35.4%;background:#38bdf8;height:100%;" title="匯率 35.4%"></div><div style="width:13.8%;background:#818cf8;height:100%;" title="債券 13.8%"></div><div style="width:2.1%;background:#34d399;height:100%;" title="全球股指 2.1%"></div><div style="width:3.7%;background:#fbbf24;height:100%;" title="貴金屬與銅 3.7%"></div></div>
+        <div class="cap-legend"><span class="cap-legend-item"><i style="background:#64748b;"></i>美元現金保留 <b class="mono">45.0%</b></span><span class="cap-legend-item"><i style="background:#38bdf8;"></i>匯率 <b class="mono">35.4%</b></span><span class="cap-legend-item"><i style="background:#818cf8;"></i>債券 <b class="mono">13.8%</b></span><span class="cap-legend-item"><i style="background:#34d399;"></i>全球股指 <b class="mono">2.1%</b></span><span class="cap-legend-item"><i style="background:#fbbf24;"></i>貴金屬與銅 <b class="mono">3.7%</b></span><span class="cap-legend-item"><i style="background:#fb7185;"></i>能源農產 <b class="mono">0.0%</b></span></div>
+        <div class="cta-table-wrap">
+            <table class="cta-table cap-table">
+                <thead>
+                    <tr>
+                        <th>標的</th>
+                        <th>最新價</th>
+                        <th>籌碼密集區（下緣 ~ <b>中樞</b> ~ 上緣）</th>
+                        <th>大戶籌碼水位</th>
+                        <th>操作思維</th>
+                        <th style="text-align:right;">建議比重</th>
+                        <th>白話操作指令</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+        <tr class="cap-row" data-cat="全球股指">
+            <td><strong>S&P 500 期貨</strong><div style="font-size:10.5px;color:#94a3b8;">全球股指</div></td>
+            <td class="mono"><b>7,362.8</b><div style="font-size:10.5px;color:#fb7185;">5日 +6.72%</div></td>
+            <td class="mono" style="font-size:11px;">
+                <div>7,421.3 ~ <b style="color:#fde047;">7,721.5</b> ~ 7,897.5</div>
+                <div style="font-size:10px;color:#94a3b8;">量能區間・<span style="color:#7dd3fc;">跌破下緣</span></div>
+            </td>
+            <td><span class="mono" style="color:#f87171;font-weight:700;">99%</span> <small style="color:#94a3b8;">多單極擠</small></td>
+            <td><span class="stance-pill stance-sw">🟡 觀望防雙巴</span></td>
+            <td class="mono" style="font-weight:800;color:#64748b;text-align:right;">0.0%</td>
+            <td style="font-size:11.5px;color:#cbd5e1;">弱勢急彈防雙巴，站穩 7,721.5 再評估</td>
+        </tr>
+        
+        <tr class="cap-row" data-cat="全球股指">
+            <td><strong>小那斯達克 (NQ)</strong><div style="font-size:10.5px;color:#94a3b8;">全球股指</div></td>
+            <td class="mono"><b>27,661.0</b><div style="font-size:10.5px;color:#fb7185;">5日 +7.43%</div></td>
+            <td class="mono" style="font-size:11px;">
+                <div>27,234.1 ~ <b style="color:#fde047;">29,425.3</b> ~ 31,350.9</div>
+                <div style="font-size:10px;color:#94a3b8;">量能區間・<span style="color:#7dd3fc;">中樞下方</span></div>
+            </td>
+            <td><span class="mono" style="color:#f87171;font-weight:700;">98%</span> <small style="color:#94a3b8;">多單極擠</small></td>
+            <td><span class="stance-pill stance-sw">🟡 觀望防雙巴</span></td>
+            <td class="mono" style="font-weight:800;color:#64748b;text-align:right;">0.0%</td>
+            <td style="font-size:11.5px;color:#cbd5e1;">弱勢急彈防雙巴，站穩 29,425.3 再評估</td>
+        </tr>
+        
+        <tr class="cap-row" data-cat="全球股指">
+            <td><strong>小道瓊 (YM)</strong><div style="font-size:10.5px;color:#94a3b8;">全球股指</div></td>
+            <td class="mono"><b>50,143.0</b><div style="font-size:10.5px;color:#fb7185;">5日 +5.00%</div></td>
+            <td class="mono" style="font-size:11px;">
+                <div>50,839.6 ~ <b style="color:#fde047;">52,184.2</b> ~ 53,400.8</div>
+                <div style="font-size:10px;color:#94a3b8;">量能區間・<span style="color:#7dd3fc;">跌破下緣</span></div>
+            </td>
+            <td><span class="mono" style="color:#cbd5e1;font-weight:700;">80%</span> <small style="color:#94a3b8;">中性</small></td>
+            <td><span class="stance-pill stance-ts">🔴 偏空／勿接刀</span></td>
+            <td class="mono" style="font-weight:800;color:#e2e8f0;text-align:right;">2.1%</td>
+            <td style="font-size:11.5px;color:#cbd5e1;">跌破下緣 50,839.6 趨勢偏空，忌逆勢接刀</td>
+        </tr>
+        
+        <tr class="cap-row" data-cat="全球股指">
+            <td><strong>費城半導體</strong><div style="font-size:10.5px;color:#94a3b8;">全球股指</div></td>
+            <td class="mono"><b>9,662.6</b><div style="font-size:10.5px;color:#fb7185;">5日 +9.30%</div></td>
+            <td class="mono" style="font-size:11px;">
+                <div>9,695.5 ~ <b style="color:#fde047;">11,522.7</b> ~ 12,827.9</div>
+                <div style="font-size:10px;color:#94a3b8;">價位區間・<span style="color:#7dd3fc;">跌破下緣</span></div>
+            </td>
+            <td><span class="mono" style="color:#f87171;font-weight:700;">98%*</span> <small style="color:#94a3b8;">多單極擠</small></td>
+            <td><span class="stance-pill stance-sw">🟡 觀望防雙巴</span></td>
+            <td class="mono" style="font-weight:800;color:#64748b;text-align:right;">0.0%</td>
+            <td style="font-size:11.5px;color:#cbd5e1;">弱勢急彈防雙巴，站穩 11,522.7 再評估</td>
+        </tr>
+        
+        <tr class="cap-row" data-cat="全球股指">
+            <td><strong>日經 225 期貨</strong><div style="font-size:10.5px;color:#94a3b8;">全球股指</div></td>
+            <td class="mono"><b>60,545</b><div style="font-size:10.5px;color:#fb7185;">5日 +4.76%</div></td>
+            <td class="mono" style="font-size:11px;">
+                <div>57,088 ~ <b style="color:#fde047;">58,980</b> ~ 65,346</div>
+                <div style="font-size:10px;color:#94a3b8;">量能區間・<span style="color:#7dd3fc;">中樞上方</span></div>
+            </td>
+            <td><span class="mono" style="color:#f87171;font-weight:700;">95%</span> <small style="color:#94a3b8;">多單極擠</small></td>
+            <td><span class="stance-pill stance-sw">🟡 觀望防雙巴</span></td>
+            <td class="mono" style="font-weight:800;color:#64748b;text-align:right;">0.0%</td>
+            <td style="font-size:11.5px;color:#cbd5e1;">動能不明落於 57,088~65,346，區間觀望</td>
+        </tr>
+        
+        <tr class="cap-row" data-cat="全球股指">
+            <td><strong>德國 DAX</strong><div style="font-size:10.5px;color:#94a3b8;">全球股指</div></td>
+            <td class="mono"><b>25,787.0</b><div style="font-size:10.5px;color:#fb7185;">5日 +1.69%</div></td>
+            <td class="mono" style="font-size:11px;">
+                <div>25,112.8 ~ <b style="color:#fde047;">25,412.3</b> ~ 26,080.3</div>
+                <div style="font-size:10px;color:#94a3b8;">量能區間・<span style="color:#7dd3fc;">中樞上方</span></div>
+            </td>
+            <td><small style="color:#94a3b8;">無美期籌碼</small></td>
+            <td><span class="stance-pill stance-sw">🟡 觀望防雙巴</span></td>
+            <td class="mono" style="font-weight:800;color:#64748b;text-align:right;">0.0%</td>
+            <td style="font-size:11.5px;color:#cbd5e1;">動能不明落於 25,112.8~26,080.3，區間觀望</td>
+        </tr>
+        
+        <tr class="cap-row" data-cat="貴金屬與銅">
+            <td><strong>黃金期貨</strong><div style="font-size:10.5px;color:#94a3b8;">貴金屬與銅</div></td>
+            <td class="mono"><b>3,613.7</b><div style="font-size:10.5px;color:#34d399;">5日 -0.69%</div></td>
+            <td class="mono" style="font-size:11px;">
+                <div>3,531.6 ~ <b style="color:#fde047;">4,156.6</b> ~ 4,356.1</div>
+                <div style="font-size:10px;color:#94a3b8;">量能區間・<span style="color:#7dd3fc;">中樞下方</span></div>
+            </td>
+            <td><span class="mono" style="color:#cbd5e1;font-weight:700;">27%</span> <small style="color:#94a3b8;">中性</small></td>
+            <td><span class="stance-pill stance-rs">🟠 反彈偏空</span></td>
+            <td class="mono" style="font-weight:800;color:#e2e8f0;text-align:right;">1.4%</td>
+            <td style="font-size:11.5px;color:#cbd5e1;">弱勢整理，反彈測 4,156.6~4,356.1 壓力偏空</td>
+        </tr>
+        
+        <tr class="cap-row" data-cat="貴金屬與銅">
+            <td><strong>白銀期貨</strong><div style="font-size:10.5px;color:#94a3b8;">貴金屬與銅</div></td>
+            <td class="mono"><b>41.40</b><div style="font-size:10.5px;color:#fb7185;">5日 +0.06%</div></td>
+            <td class="mono" style="font-size:11px;">
+                <div>40.05 ~ <b style="color:#fde047;">40.36</b> ~ 63.69</div>
+                <div style="font-size:10px;color:#94a3b8;">量能區間・<span style="color:#7dd3fc;">中樞上方</span></div>
+            </td>
+            <td><span class="mono" style="color:#34d399;font-weight:700;">4%</span> <small style="color:#94a3b8;">空單極擠</small></td>
+            <td><span class="stance-pill stance-sw">🟡 觀望防雙巴</span></td>
+            <td class="mono" style="font-weight:800;color:#64748b;text-align:right;">0.0%</td>
+            <td style="font-size:11.5px;color:#cbd5e1;">空單極擠易軋空，暫停追空先觀望</td>
+        </tr>
+        
+        <tr class="cap-row" data-cat="貴金屬與銅">
+            <td><strong>工業銅期貨</strong><div style="font-size:10.5px;color:#94a3b8;">貴金屬與銅</div></td>
+            <td class="mono"><b>5.443</b><div style="font-size:10.5px;color:#fb7185;">5日 +4.22%</div></td>
+            <td class="mono" style="font-size:11px;">
+                <div>5.552 ~ <b style="color:#fde047;">6.584</b> ~ 6.830</div>
+                <div style="font-size:10px;color:#94a3b8;">量能區間・<span style="color:#7dd3fc;">跌破下緣</span></div>
+            </td>
+            <td><span class="mono" style="color:#cbd5e1;font-weight:700;">31%</span> <small style="color:#94a3b8;">中性</small></td>
+            <td><span class="stance-pill stance-ts">🔴 偏空／勿接刀</span></td>
+            <td class="mono" style="font-weight:800;color:#e2e8f0;text-align:right;">2.3%</td>
+            <td style="font-size:11.5px;color:#cbd5e1;">跌破下緣 5.552 趨勢偏空，忌逆勢接刀</td>
+        </tr>
+        
+        <tr class="cap-row" data-cat="能源農產">
+            <td><strong>WTI 原油</strong><div style="font-size:10.5px;color:#94a3b8;">能源農產</div></td>
+            <td class="mono"><b>83.94</b><div style="font-size:10.5px;color:#fb7185;">5日 +7.15%</div></td>
+            <td class="mono" style="font-size:11px;">
+                <div>80.46 ~ <b style="color:#fde047;">91.28</b> ~ 97.21</div>
+                <div style="font-size:10px;color:#94a3b8;">量能區間・<span style="color:#7dd3fc;">中樞下方</span></div>
+            </td>
+            <td><span class="mono" style="color:#34d399;font-weight:700;">7%</span> <small style="color:#94a3b8;">空單極擠</small></td>
+            <td><span class="stance-pill stance-sw">🟡 觀望防雙巴</span></td>
+            <td class="mono" style="font-weight:800;color:#64748b;text-align:right;">0.0%</td>
+            <td style="font-size:11.5px;color:#cbd5e1;">空單極擠易軋空，暫停追空先觀望</td>
+        </tr>
+        
+        <tr class="cap-row" data-cat="能源農產">
+            <td><strong>黃豆期貨</strong><div style="font-size:10.5px;color:#94a3b8;">能源農產</div></td>
+            <td class="mono"><b>1,272.0</b><div style="font-size:10.5px;color:#fb7185;">5日 +2.54%</div></td>
+            <td class="mono" style="font-size:11px;">
+                <div>1,233.8 ~ <b style="color:#fde047;">1,286.2</b> ~ 1,303.7</div>
+                <div style="font-size:10px;color:#94a3b8;">量能區間・<span style="color:#7dd3fc;">中樞下方</span></div>
+            </td>
+            <td><span class="mono" style="color:#cbd5e1;font-weight:700;">73%</span> <small style="color:#94a3b8;">中性</small></td>
+            <td><span class="stance-pill stance-sw">🟡 觀望防雙巴</span></td>
+            <td class="mono" style="font-weight:800;color:#64748b;text-align:right;">0.0%</td>
+            <td style="font-size:11.5px;color:#cbd5e1;">動能不明落於 1,233.8~1,303.7，區間觀望</td>
+        </tr>
+        
+        <tr class="cap-row" data-cat="匯率">
+            <td><strong>美元指數</strong><div style="font-size:10.5px;color:#94a3b8;">匯率</div></td>
+            <td class="mono"><b>106.20</b><div style="font-size:10.5px;color:#34d399;">5日 -0.39%</div></td>
+            <td class="mono" style="font-size:11px;">
+                <div>100.83 ~ <b style="color:#fde047;">101.88</b> ~ 106.49</div>
+                <div style="font-size:10px;color:#94a3b8;">價位區間・<span style="color:#7dd3fc;">中樞上方</span></div>
+            </td>
+            <td><span class="mono" style="color:#cbd5e1;font-weight:700;">67%</span> <small style="color:#94a3b8;">中性</small></td>
+            <td><span class="stance-pill stance-tl">🟢 順勢偏多</span></td>
+            <td class="mono" style="font-weight:800;color:#fde047;text-align:right;">20.0%</td>
+            <td style="font-size:11.5px;color:#cbd5e1;">穩守中樞 101.88 上方，分批偏多操作</td>
+        </tr>
+        
+        <tr class="cap-row" data-cat="匯率">
+            <td><strong>日圓期貨 (6J)</strong><div style="font-size:10.5px;color:#94a3b8;">匯率</div></td>
+            <td class="mono"><b>0.006229</b><div style="font-size:10.5px;color:#fb7185;">5日 +0.46%</div></td>
+            <td class="mono" style="font-size:11px;">
+                <div>0.006203 ~ <b style="color:#fde047;">0.006281</b> ~ 0.006329</div>
+                <div style="font-size:10px;color:#94a3b8;">量能區間・<span style="color:#7dd3fc;">中樞下方</span></div>
+            </td>
+            <td><span class="mono" style="color:#cbd5e1;font-weight:700;">64%</span> <small style="color:#94a3b8;">中性</small></td>
+            <td><span class="stance-pill stance-rs">🟠 反彈偏空</span></td>
+            <td class="mono" style="font-weight:800;color:#e2e8f0;text-align:right;">6.3%</td>
+            <td style="font-size:11.5px;color:#cbd5e1;">弱勢整理，反彈測 0.006281~0.006329 壓力偏空</td>
+        </tr>
+        
+        <tr class="cap-row" data-cat="匯率">
+            <td><strong>澳幣期貨 (6A)</strong><div style="font-size:10.5px;color:#94a3b8;">匯率</div></td>
+            <td class="mono"><b>0.6489</b><div style="font-size:10.5px;color:#fb7185;">5日 +0.75%</div></td>
+            <td class="mono" style="font-size:11px;">
+                <div>0.6381 ~ <b style="color:#fde047;">0.6612</b> ~ 0.7169</div>
+                <div style="font-size:10px;color:#94a3b8;">量能區間・<span style="color:#7dd3fc;">中樞下方</span></div>
+            </td>
+            <td><span class="mono" style="color:#cbd5e1;font-weight:700;">67%</span> <small style="color:#94a3b8;">中性</small></td>
+            <td><span class="stance-pill stance-rs">🟠 反彈偏空</span></td>
+            <td class="mono" style="font-weight:800;color:#fde047;text-align:right;">9.1%</td>
+            <td style="font-size:11.5px;color:#cbd5e1;">弱勢整理，反彈測 0.6612~0.7169 壓力偏空</td>
+        </tr>
+        
+        <tr class="cap-row" data-cat="債券">
+            <td><strong>10年美債期貨</strong><div style="font-size:10.5px;color:#94a3b8;">債券</div></td>
+            <td class="mono"><b>105.94</b><div style="font-size:10.5px;color:#34d399;">5日 -1.17%</div></td>
+            <td class="mono" style="font-size:11px;">
+                <div>104.09 ~ <b style="color:#fde047;">104.55</b> ~ 106.85</div>
+                <div style="font-size:10px;color:#94a3b8;">量能區間・<span style="color:#7dd3fc;">中樞上方</span></div>
+            </td>
+            <td><span class="mono" style="color:#34d399;font-weight:700;">3%</span> <small style="color:#94a3b8;">空單極擠</small></td>
+            <td><span class="stance-pill stance-tl">🟢 順勢偏多</span></td>
+            <td class="mono" style="font-weight:800;color:#fde047;text-align:right;">13.8%</td>
+            <td style="font-size:11.5px;color:#cbd5e1;">穩守中樞 104.55 上方，分批偏多操作</td>
+        </tr>
+        
+                </tbody>
+            </table>
+        </div>
+        <div style="font-size:10.5px;color:#64748b;margin-top:6px;">註：比重含「美元現金保留」合計 100%，採波動平準分配；* 標記為關聯期貨代理籌碼，德國 DAX 無美期對應籌碼。</div>
+    </div>
+        
 
     <!-- Block 1: Six Water Gates -->
     <div class="card">
@@ -398,8 +647,8 @@
                 <span class="gate-name">🔴 美元指數 </span>
                 <span class="gate-status">RED</span>
             </div>
-            <div class="gate-val">106.16 <small>pt</small></div>
-            <div class="gate-note">區間漲跌 +2.58%</div>
+            <div class="gate-val">106.2 <small>pt</small></div>
+            <div class="gate-note">區間漲跌 +2.62%</div>
         </div>
         
         <div class="gate-card gate-green">
@@ -426,7 +675,7 @@
                 <span class="gate-status">GREEN</span>
             </div>
             <div class="gate-val">0.862 <small>x</small></div>
-            <div class="gate-note">VIX 17.4 / SKEW 150.7</div>
+            <div class="gate-note">VIX 17.4 / SKEW 152.3</div>
         </div>
         
         </div>
@@ -467,48 +716,48 @@
         <div class="ratio-card">
             <div class="ratio-head">
                 <strong>金油比</strong>
-                <span class="mono" style="color:#34d399; font-weight:700;">-4.35%</span>
+                <span class="mono" style="color:#34d399; font-weight:700;">-4.18%</span>
             </div>
-            <div class="ratio-val mono">42.9749</div>
+            <div class="ratio-val mono">43.051</div>
             <div class="ratio-legs">
-                <span>分子: <b style="color:#34d399">-6.39%</b></span>
-                <span>分母: <b style="color:#34d399">-2.14%</b></span>
+                <span>分子: <b style="color:#34d399">-6.48%</b></span>
+                <span>分母: <b style="color:#34d399">-2.41%</b></span>
             </div>
         </div>
         
         <div class="ratio-card">
             <div class="ratio-head">
                 <strong>銅油比</strong>
-                <span class="mono" style="color:#34d399; font-weight:700;">-6.26%</span>
+                <span class="mono" style="color:#34d399; font-weight:700;">-6.67%</span>
             </div>
-            <div class="ratio-val mono">0.0651</div>
+            <div class="ratio-val mono">0.0648</div>
             <div class="ratio-legs">
-                <span>分子: <b style="color:#34d399">-8.27%</b></span>
-                <span>分母: <b style="color:#34d399">-2.14%</b></span>
+                <span>分子: <b style="color:#34d399">-8.92%</b></span>
+                <span>分母: <b style="color:#34d399">-2.41%</b></span>
             </div>
         </div>
         
         <div class="ratio-card">
             <div class="ratio-head">
                 <strong>銅金比</strong>
-                <span class="mono" style="color:#34d399; font-weight:700;">-2.00%</span>
+                <span class="mono" style="color:#34d399; font-weight:700;">-2.61%</span>
             </div>
             <div class="ratio-val mono">0.0015</div>
             <div class="ratio-legs">
-                <span>分子: <b style="color:#34d399">-8.27%</b></span>
-                <span>分母: <b style="color:#34d399">-6.39%</b></span>
+                <span>分子: <b style="color:#34d399">-8.92%</b></span>
+                <span>分母: <b style="color:#34d399">-6.48%</b></span>
             </div>
         </div>
         
         <div class="ratio-card">
             <div class="ratio-head">
                 <strong>金銀比</strong>
-                <span class="mono" style="color:#fb7185; font-weight:700;">+5.94%</span>
+                <span class="mono" style="color:#fb7185; font-weight:700;">+6.80%</span>
             </div>
-            <div class="ratio-val mono">86.5669</div>
+            <div class="ratio-val mono">87.2769</div>
             <div class="ratio-legs">
-                <span>分子: <b style="color:#34d399">-6.39%</b></span>
-                <span>分母: <b style="color:#34d399">-11.64%</b></span>
+                <span>分子: <b style="color:#34d399">-6.48%</b></span>
+                <span>分母: <b style="color:#34d399">-12.44%</b></span>
             </div>
         </div>
         
@@ -566,7 +815,7 @@
                     <div><small>收盤</small><b>11.32</b></div>
                     <div><small>5日</small><b style="color:#34d399;">-4.95%</b></div>
                     <div><small>均量</small><b>1.87 億</b></div>
-                    <div><small>流向分</small><b style="color:#38bdf8;">+26.6</b></div>
+                    <div><small>流向分</small><b style="color:#38bdf8;">+27.7</b></div>
                 </div>
             </div>
             
@@ -666,6 +915,25 @@
             <div class="stock-pick-panel">
                 <div style="font-size:13.5px; font-weight:800; color:#34d399;">🎯 偏好族群達標個股（趨勢 × 法人雙篩）</div>
                 
+            <div class="stock-pick-row" style="border-left: 3px solid #f59e0b;">
+                <div>
+                    <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                        <a href="stock_6472.html" onclick="openParentStock('6472', '保瑞', event)" class="etf-code mono" style="text-decoration:none;">6472</a>
+                        <strong>保瑞</strong>
+                        <span class="mkt-chip">醫療</span>
+                        <span class="ok-chip" style="background:rgba(56,189,248,0.15); color:#7dd3fc;">核心</span>
+                        <span class="mkt-chip" style="background:rgba(245,158,11,0.18); color:#fde047;">⚡ 宏觀 × 強勢儲備共振</span>
+                    </div>
+                    <div class="etf-guidance">
+                        收盤 <b class="mono">355.50</b> ｜ 相對大盤 <b class="mono">+10.03%</b> ｜ 均量 <b class="mono">3.55 億</b>
+                    </div>
+                </div>
+                <div class="etf-metrics mono">
+                    <div><small>5日</small><b style="color:#fb7185;">+17.13%</b></div>
+                    <div><small>5日法人</small><b style="color:#fb7185;">+1,441張 (+5.13億)</b></div>
+                </div>
+            </div>
+            
             <div class="stock-pick-row" style="border-left: 3px solid #10b981;">
                 <div>
                     <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
@@ -701,25 +969,6 @@
                 <div class="etf-metrics mono">
                     <div><small>5日</small><b style="color:#fb7185;">+24.84%</b></div>
                     <div><small>5日法人</small><b style="color:#fb7185;">+1,545張 (+9.33億)</b></div>
-                </div>
-            </div>
-            
-            <div class="stock-pick-row" style="border-left: 3px solid #10b981;">
-                <div>
-                    <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                        <a href="stock_6472.html" onclick="openParentStock('6472', '保瑞', event)" class="etf-code mono" style="text-decoration:none;">6472</a>
-                        <strong>保瑞</strong>
-                        <span class="mkt-chip">醫療</span>
-                        <span class="ok-chip" style="background:rgba(56,189,248,0.15); color:#7dd3fc;">核心</span>
-                        <span class="mkt-chip" style="background:rgba(16,185,129,0.16); color:#34d399;">✅ 趨勢與籌碼達標</span>
-                    </div>
-                    <div class="etf-guidance">
-                        收盤 <b class="mono">355.50</b> ｜ 相對大盤 <b class="mono">+10.03%</b> ｜ 均量 <b class="mono">3.55 億</b>
-                    </div>
-                </div>
-                <div class="etf-metrics mono">
-                    <div><small>5日</small><b style="color:#fb7185;">+17.13%</b></div>
-                    <div><small>5日法人</small><b style="color:#fb7185;">+1,441張 (+5.13億)</b></div>
                 </div>
             </div>
             
@@ -965,41 +1214,41 @@
         
         <tr>
             <td><strong>黃金</strong></td>
-            <td class="mono">3,617.20</td>
+            <td class="mono">3,613.70</td>
             <td>
                 <div style="display:flex;align-items:center;gap:6px;">
-                    <div class="cta-bar-track"><div class="cta-bar-marker" style="left:24.8%;background:#34d399;"></div></div>
-                    <span class="mono" style="color:#34d399;font-size:11px;">-50 (強空)</span>
+                    <div class="cta-bar-track"><div class="cta-bar-marker" style="left:24.6%;background:#34d399;"></div></div>
+                    <span class="mono" style="color:#34d399;font-size:11px;">-51 (強空)</span>
                 </div>
             </td>
-            <td class="mono" style="color:#fb7185;">3,707.63 (+2.5%)</td>
+            <td class="mono" style="color:#fb7185;">3,704.04 (+2.5%)</td>
             <td class="mono" style="color:#34d399;">—</td>
         </tr>
         
         <tr>
             <td><strong>原油</strong></td>
-            <td class="mono">84.17</td>
+            <td class="mono">83.94</td>
             <td>
                 <div style="display:flex;align-items:center;gap:6px;">
-                    <div class="cta-bar-track"><div class="cta-bar-marker" style="left:49.2%;background:#38bdf8;"></div></div>
+                    <div class="cta-bar-track"><div class="cta-bar-marker" style="left:48.9%;background:#38bdf8;"></div></div>
                     <span class="mono" style="color:#38bdf8;font-size:11px;">-2 (中性)</span>
                 </div>
             </td>
-            <td class="mono" style="color:#fb7185;">84.59 (+0.5%)</td>
+            <td class="mono" style="color:#fb7185;">84.36 (+0.5%)</td>
             <td class="mono" style="color:#34d399;">—</td>
         </tr>
         
         <tr>
             <td><strong>美元指數</strong></td>
-            <td class="mono">106.16</td>
+            <td class="mono">106.20</td>
             <td>
                 <div style="display:flex;align-items:center;gap:6px;">
-                    <div class="cta-bar-track"><div class="cta-bar-marker" style="left:90.3%;background:#fb7185;"></div></div>
+                    <div class="cta-bar-track"><div class="cta-bar-marker" style="left:90.5%;background:#fb7185;"></div></div>
                     <span class="mono" style="color:#fb7185;font-size:11px;">+81 (強多)</span>
                 </div>
             </td>
             <td class="mono" style="color:#fb7185;">—</td>
-            <td class="mono" style="color:#34d399;">105.10 (-1.0%)</td>
+            <td class="mono" style="color:#34d399;">105.14 (-1.0%)</td>
         </tr>
         
                 </tbody>
@@ -1298,16 +1547,25 @@
         </div>
     </div>
 
-    <div class="footer">Macro Flow Intelligence • 離線多維度機構資金引擎 • 更新時間：2026-12-23 10:03</div>
+    <div class="footer">Macro Flow Intelligence • 離線多維度機構資金引擎 • 更新時間：2026-12-23 11:53</div>
 </div>
 
 <script>
-window.__MACRO_DATA__ = {"snapshot_date": "2026-12-22", "composite_score": -7.6, "regime": "CAUTIOUS", "regime_zh": "謹慎防禦（水閘收緊・降低槓桿）", "vix_backwardation": false, "move_proxy_used": false, "pillars": [{"id": "P1", "name_zh": "美元流動性水閘", "weight_pct": 30, "score": -9.5}, {"id": "P2", "name_zh": "信用利差與衍生品", "weight_pct": 20, "score": -12.6}, {"id": "P3", "name_zh": "商品比值與通膨脈衝", "weight_pct": 20, "score": 11.5}, {"id": "P4", "name_zh": "CFTC 籌碼擁擠度", "weight_pct": 15, "score": -22.0}, {"id": "P5", "name_zh": "亞洲傳導與相關性體制", "weight_pct": 15, "score": -8.2}], "water_gates": [{"key": "net_liquidity", "name_zh": "美元淨流動性", "value": 5833.2, "unit": "B", "chg_mid": -29.5, "chg_unit": "B", "status": "YELLOW", "proxy_used": false, "note": "區間變動 -29.5B（SOFR 4.17%）"}, {"key": "real_yield", "name_zh": "10Y 實質利率", "value": 2.87, "unit": "%", "chg_mid": -0.05, "chg_unit": "%", "status": "RED", "proxy_used": false, "note": "區間變動 -0.05%"}, {"key": "dxy", "name_zh": "美元指數", "value": 106.16, "unit": "pt", "chg_mid": 2.58, "chg_unit": "%", "status": "RED", "proxy_used": false, "note": "區間漲跌 +2.58%"}, {"key": "move", "name_zh": "債市波動 (MOVE)", "value": 86.89, "unit": "pt", "chg_mid": -14.99, "chg_unit": "pt", "status": "GREEN", "proxy_used": false, "note": "區間變動 -15.0pt"}, {"key": "hy_oas", "name_zh": "高收益債 OAS", "value": 3.57, "unit": "%", "chg_mid": 0.23, "chg_unit": "%", "status": "YELLOW", "proxy_used": false, "note": "信用利差區間變動 +0.23%"}, {"key": "vix_term", "name_zh": "VIX 期限比", "value": 0.862, "unit": "x", "chg_mid": 17.35, "chg_unit": "VIX", "status": "GREEN", "proxy_used": false, "note": "VIX 17.4 / SKEW 150.7"}], "flows": [{"rank": 1, "name_zh": "美元指數", "asset_class": "fx", "latest_price": 106.16, "score_100": 56.4, "ret_5d_pct": 0.42, "direction": "INFLOW"}, {"rank": 2, "name_zh": "長天期美債", "asset_class": "bond", "latest_price": 79.88, "score_100": 23.7, "ret_5d_pct": -2.58, "direction": "INFLOW"}, {"rank": 3, "name_zh": "美股標普", "asset_class": "equity", "latest_price": 728.7, "score_100": -22.3, "ret_5d_pct": 6.17, "direction": "OUTFLOW"}, {"rank": 4, "name_zh": "費城半導體", "asset_class": "equity", "latest_price": 9662.63, "score_100": -22.5, "ret_5d_pct": 9.3, "direction": "OUTFLOW"}, {"rank": 5, "name_zh": "原油", "asset_class": "commodity", "latest_price": 84.17, "score_100": -26.6, "ret_5d_pct": 10.63, "direction": "OUTFLOW"}, {"rank": 6, "name_zh": "黃金", "asset_class": "commodity", "latest_price": 3617.2, "score_100": -36.2, "ret_5d_pct": -3.23, "direction": "OUTFLOW"}, {"rank": 7, "name_zh": "白銀", "asset_class": "commodity", "latest_price": 41.78, "score_100": -37.7, "ret_5d_pct": -2.69, "direction": "OUTFLOW"}, {"rank": 8, "name_zh": "台灣加權", "asset_class": "equity", "latest_price": 39520.69, "score_100": -44.9, "ret_5d_pct": 9.47, "direction": "OUTFLOW"}, {"rank": 9, "name_zh": "工業銅", "asset_class": "commodity", "latest_price": 5.48, "score_100": -51.4, "ret_5d_pct": 4.55, "direction": "OUTFLOW"}, {"rank": 10, "name_zh": "農產品", "asset_class": "commodity", "latest_price": 25.59, "score_100": -57.7, "ret_5d_pct": -1.43, "direction": "OUTFLOW"}], "ratios": {"items": [{"key": "gold_oil", "name_zh": "金油比", "value": 42.9749, "ratio_chg_pct": -4.35, "num_ret_pct": -6.39, "den_ret_pct": -2.14}, {"key": "copper_oil", "name_zh": "銅油比", "value": 0.0651, "ratio_chg_pct": -6.26, "num_ret_pct": -8.27, "den_ret_pct": -2.14}, {"key": "copper_gold", "name_zh": "銅金比", "value": 0.0015, "ratio_chg_pct": -2.0, "num_ret_pct": -8.27, "den_ret_pct": -6.39}, {"key": "gold_silver", "name_zh": "金銀比", "value": 86.5669, "ratio_chg_pct": 5.94, "num_ret_pct": -6.39, "den_ret_pct": -11.64}], "gold_oil_state": "DEFLATION_COOLING", "gold_oil_state_label": "通縮降溫（金跌深於油）", "stagflation_trap": true, "alert_label": "停滯通膨擠壓警報（金油比↓且銅油比↓）"}, "quadrant": {"current": {"date": "2026-12-22", "x": -0.604, "y": -0.41, "quadrant": "DEFLATION_RECESSION", "label_zh": "通縮衰退（成長弱・通膨降）"}, "trail": [{"date": "2026-11-18", "x": -0.953, "y": -1.671, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-11-19", "x": -0.834, "y": -1.58, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-11-20", "x": -1.444, "y": -1.886, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-11-23", "x": -1.276, "y": -1.909, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-11-24", "x": -1.532, "y": -1.986, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-11-25", "x": -1.482, "y": -2.14, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-11-27", "x": -1.24, "y": -1.826, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-11-30", "x": -1.427, "y": -1.696, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-12-01", "x": -1.193, "y": -1.594, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-12-02", "x": -1.156, "y": -1.424, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-12-03", "x": -1.186, "y": -1.801, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-12-04", "x": -1.146, "y": -1.803, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-12-07", "x": -1.286, "y": -1.688, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-12-08", "x": -1.26, "y": -1.33, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-12-09", "x": -1.136, "y": -1.109, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-12-10", "x": -0.981, "y": -1.049, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-12-11", "x": -1.135, "y": -1.015, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-12-14", "x": -1.606, "y": -1.033, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-12-15", "x": -1.949, "y": -1.075, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-12-16", "x": -1.827, "y": -0.988, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-12-17", "x": -1.598, "y": -0.818, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-12-18", "x": -1.399, "y": -0.822, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-12-21", "x": -0.863, "y": -0.697, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-12-22", "x": -0.604, "y": -0.41, "quadrant": "DEFLATION_RECESSION"}]}, "cftc_crowding": [{"contract_key": "GC", "name_zh": "黃金期貨", "level_pct": 26.9, "crowding_flag": "NORMAL", "crowding_label": "中性區間", "as_of_date": "2026-12-16"}, {"contract_key": "SI", "name_zh": "白銀期貨", "level_pct": 3.8, "crowding_flag": "CROWDED_SHORT", "crowding_label": "極度偏空", "as_of_date": "2026-12-16"}, {"contract_key": "HG", "name_zh": "工業銅期貨", "level_pct": 31.4, "crowding_flag": "NORMAL", "crowding_label": "中性區間", "as_of_date": "2026-12-16"}, {"contract_key": "CL", "name_zh": "WTI 原油", "level_pct": 7.1, "crowding_flag": "CROWDED_SHORT", "crowding_label": "極度偏空", "as_of_date": "2026-12-16"}, {"contract_key": "ZC", "name_zh": "玉米期貨", "level_pct": 22.4, "crowding_flag": "NORMAL", "crowding_label": "中性區間", "as_of_date": "2026-12-16"}, {"contract_key": "ZS", "name_zh": "黃豆期貨", "level_pct": 73.1, "crowding_flag": "NORMAL", "crowding_label": "中性區間", "as_of_date": "2026-12-16"}, {"contract_key": "ES", "name_zh": "標普500期貨", "level_pct": 99.4, "crowding_flag": "CROWDED_LONG", "crowding_label": "極度偏多", "as_of_date": "2026-12-16"}, {"contract_key": "ZN", "name_zh": "10年美債期貨", "level_pct": 2.6, "crowding_flag": "CROWDED_SHORT", "crowding_label": "極度偏空", "as_of_date": "2026-12-16"}, {"contract_key": "DX", "name_zh": "美元指數期貨", "level_pct": 66.7, "crowding_flag": "NORMAL", "crowding_label": "中性區間", "as_of_date": "2026-12-16"}, {"contract_key": "6J", "name_zh": "日圓期貨", "level_pct": 63.5, "crowding_flag": "NORMAL", "crowding_label": "中性區間", "as_of_date": "2026-12-16"}], "stock_bond_corr": {"corr_val": -0.223, "positive_corr_alert": false, "status_label": "股債負相關保護有效"}, "tw_chips": {"tw_date": "2026-12-22", "foreign_spot_5d_yi": 504.65, "foreign_fut_oi": -105166, "foreign_fut_oi_5d_chg": -11737}, "action_playbook": {"recommended_etfs": [{"code": "00632R", "name": "元大台灣50反1", "market": "TWSE", "close": 11.27, "turnover_str": "39.47 億", "ret_5d_pct": -6.78, "above_ma20": false, "status": "ACTIONABLE", "premium_warning": false, "crowding_warning": false, "aligned_score_100": 44.9, "guidance": "尚未站上月線，分批或待轉強"}, {"code": "00673R", "name": "期元大S&P原油反1", "market": "TWSE", "close": 11.32, "turnover_str": "1.87 億", "ret_5d_pct": -4.95, "above_ma20": false, "status": "ACTIONABLE", "premium_warning": true, "crowding_warning": true, "aligned_score_100": 26.6, "guidance": "短線溢價提醒，切勿追高；期貨籌碼極端擁擠，控管部位；尚未站上月線，分批或待轉強"}, {"code": "00679B", "name": "元大美債20年", "market": "TPEx", "close": 26.35, "turnover_str": "4.98 億", "ret_5d_pct": -2.15, "above_ma20": false, "status": "ACTIONABLE", "premium_warning": false, "crowding_warning": false, "aligned_score_100": 23.7, "guidance": "尚未站上月線，分批或待轉強"}, {"code": "00687B", "name": "國泰20年美債", "market": "TPEx", "close": 27.34, "turnover_str": "3.05 億", "ret_5d_pct": -2.18, "above_ma20": false, "status": "ACTIONABLE", "premium_warning": false, "crowding_warning": false, "aligned_score_100": 23.7, "guidance": "尚未站上月線，分批或待轉強"}, {"code": "00680L", "name": "元大美債20正2", "market": "TWSE", "close": 6.21, "turnover_str": "5,678 萬", "ret_5d_pct": -4.17, "above_ma20": false, "status": "ACTIONABLE", "premium_warning": false, "crowding_warning": false, "aligned_score_100": 23.7, "guidance": "尚未站上月線，分批或待轉強"}], "blocked_etfs": [{"code": "00682U", "name": "期元大美元指數", "market": "TWSE", "close": 21.99, "turnover_str": "27 萬", "ret_5d_pct": 0.96, "above_ma20": true, "status": "BLOCKED_LIQUIDITY", "premium_warning": false, "crowding_warning": false, "aligned_score_100": 56.4, "guidance": "流動性不足攔截；資金轉向美元時改採拉高現金／美元定存防禦、降低股票水位"}, {"code": "00684R", "name": "期元大美元指反1", "market": "TWSE", "close": 14.17, "turnover_str": "129 萬", "ret_5d_pct": -0.35, "above_ma20": false, "status": "BLOCKED_LIQUIDITY", "premium_warning": false, "crowding_warning": false, "aligned_score_100": -56.4, "guidance": "流動性不足攔截；資金轉向美元時改採拉高現金／美元定存防禦、降低股票水位"}, {"code": "00683L", "name": "期元大美元指正2", "market": "TWSE", "close": 24.66, "turnover_str": "216 萬", "ret_5d_pct": 0.57, "above_ma20": true, "status": "BLOCKED_LIQUIDITY", "premium_warning": false, "crowding_warning": false, "aligned_score_100": 56.4, "guidance": "流動性不足攔截；資金轉向美元時改採拉高現金／美元定存防禦、降低股票水位"}], "standby_etfs": [{"code": "00706L", "name": "期元大S&P日圓正2", "market": "TWSE", "close": 18.12, "turnover_str": "1,448 萬", "ret_5d_pct": 0.11, "above_ma20": false, "status": "STANDBY", "premium_warning": false, "crowding_warning": false, "aligned_score_100": 0.0, "guidance": "尚未站上月線，分批或待轉強"}, {"code": "00662", "name": "富邦NASDAQ", "market": "TWSE", "close": 23.58, "turnover_str": "5.07 億", "ret_5d_pct": 6.22, "above_ma20": true, "status": "STANDBY", "premium_warning": false, "crowding_warning": true, "aligned_score_100": -22.3, "guidance": "期貨籌碼極端擁擠，控管部位"}, {"code": "00646", "name": "元大S&P500", "market": "TWSE", "close": 76.65, "turnover_str": "2.15 億", "ret_5d_pct": 4.43, "above_ma20": true, "status": "STANDBY", "premium_warning": false, "crowding_warning": true, "aligned_score_100": -22.3, "guidance": "期貨籌碼極端擁擠，控管部位"}, {"code": "00830", "name": "國泰費城半導體", "market": "TWSE", "close": 72.4, "turnover_str": "8.78 億", "ret_5d_pct": 10.11, "above_ma20": true, "status": "STANDBY", "premium_warning": false, "crowding_warning": false, "aligned_score_100": -22.5, "guidance": "趨勢與流動性俱佳，可納入配置觀察"}], "tw_strategy": {"suggested_exposure_pct": "10% - 30%", "favored_themes": ["國防", "電力", "醫療", "航運"], "avoid_themes": ["軟體平台", "加密股", "電動車", "記憶體"], "usd_defense_active": true, "stance_note": "總經防禦／停滯通膨警報啟動：嚴控台股總水位，轉向黃金/長債/防禦族群", "v2_override_active": false, "v2_override_status": "GREEN", "v2_override_note": "機構結構正常（無紅燈覆寫）", "exposure_multiplier": 1.0}, "theme_stocks": {"taiex_ret_5d_pct": 7.11, "favored_stock_picks": [{"code": "1795", "name": "美時", "market": "TWSE", "sector": "醫療", "role_tier": "關聯", "close": 180.5, "ret_5d_pct": 28.93, "rs_vs_taiex_5d": 21.82, "turnover_str": "5.94 億", "inst_5d_lots": 7040, "inst_5d_wan": 127104.2, "above_ma20": true, "passed_filter": true, "resonance_tag": "✅ 趨勢與籌碼達標", "resonance_priority": 1}, {"code": "1519", "name": "華城", "market": "TWSE", "sector": "電力", "role_tier": "關聯", "close": 603.0, "ret_5d_pct": 24.84, "rs_vs_taiex_5d": 17.74, "turnover_str": "10.10 億", "inst_5d_lots": 1545, "inst_5d_wan": 93272.4, "above_ma20": true, "passed_filter": true, "resonance_tag": "✅ 趨勢與籌碼達標", "resonance_priority": 1}, {"code": "6472", "name": "保瑞", "market": "TWSE", "sector": "醫療", "role_tier": "核心", "close": 355.5, "ret_5d_pct": 17.13, "rs_vs_taiex_5d": 10.03, "turnover_str": "3.55 億", "inst_5d_lots": 1441, "inst_5d_wan": 51312.0, "above_ma20": true, "passed_filter": true, "resonance_tag": "✅ 趨勢與籌碼達標", "resonance_priority": 1}, {"code": "6829", "name": "千附精密", "market": "TPEx", "sector": "國防", "role_tier": "關聯", "close": 188.0, "ret_5d_pct": 14.29, "rs_vs_taiex_5d": 7.18, "turnover_str": "1.48 億", "inst_5d_lots": 35, "inst_5d_wan": 690.5, "above_ma20": true, "passed_filter": true, "resonance_tag": "✅ 趨勢與籌碼達標", "resonance_priority": 1}, {"code": "6589", "name": "台康生技", "market": "TWSE", "sector": "醫療", "role_tier": "關聯", "close": 47.9, "ret_5d_pct": 12.05, "rs_vs_taiex_5d": 4.94, "turnover_str": "2,288 萬", "inst_5d_lots": 648, "inst_5d_wan": 3112.1, "above_ma20": true, "passed_filter": true, "resonance_tag": "✅ 趨勢與籌碼達標", "resonance_priority": 1}, {"code": "1514", "name": "亞力", "market": "TWSE", "sector": "電力", "role_tier": "關聯", "close": 76.5, "ret_5d_pct": 11.68, "rs_vs_taiex_5d": 4.57, "turnover_str": "5,048 萬", "inst_5d_lots": 588, "inst_5d_wan": 4519.8, "above_ma20": true, "passed_filter": true, "resonance_tag": "✅ 趨勢與籌碼達標", "resonance_priority": 1}, {"code": "6446", "name": "藥華藥", "market": "TWSE", "sector": "醫療", "role_tier": "核心", "close": 1325.0, "ret_5d_pct": 9.5, "rs_vs_taiex_5d": 2.4, "turnover_str": "30.80 億", "inst_5d_lots": 2193, "inst_5d_wan": 290890.0, "above_ma20": true, "passed_filter": true, "resonance_tag": "✅ 趨勢與籌碼達標", "resonance_priority": 1}, {"code": "1503", "name": "士電", "market": "TWSE", "sector": "電力", "role_tier": "關聯", "close": 169.0, "ret_5d_pct": 9.39, "rs_vs_taiex_5d": 2.28, "turnover_str": "1.37 億", "inst_5d_lots": 1119, "inst_5d_wan": 18940.8, "above_ma20": true, "passed_filter": true, "resonance_tag": "✅ 趨勢與籌碼達標", "resonance_priority": 1}, {"code": "1609", "name": "大亞", "market": "TWSE", "sector": "電力", "role_tier": "關聯", "close": 27.6, "ret_5d_pct": 9.09, "rs_vs_taiex_5d": 1.98, "turnover_str": "4,942 萬", "inst_5d_lots": 1234, "inst_5d_wan": 3415.0, "above_ma20": true, "passed_filter": true, "resonance_tag": "✅ 趨勢與籌碼達標", "resonance_priority": 1}, {"code": "2634", "name": "漢翔", "market": "TWSE", "sector": "國防", "role_tier": "關聯", "close": 56.6, "ret_5d_pct": 8.22, "rs_vs_taiex_5d": 1.12, "turnover_str": "4.45 億", "inst_5d_lots": 6226, "inst_5d_wan": 35250.5, "above_ma20": true, "passed_filter": true, "resonance_tag": "✅ 趨勢與籌碼達標", "resonance_priority": 1}], "favored_watchlist": [{"code": "8033", "name": "雷虎", "market": "TWSE", "sector": "國防", "role_tier": "關聯", "close": 144.5, "ret_5d_pct": 13.33, "rs_vs_taiex_5d": 6.23, "turnover_str": "5.87 億", "inst_5d_lots": -4656, "inst_5d_wan": -67247.5, "above_ma20": true, "passed_filter": false, "resonance_tag": "⏸️ 未達標（觀察）", "resonance_priority": 0}], "avoid_stock_alerts": [{"code": "3715", "name": "定穎投控", "market": "TWSE", "sector": "電動車", "role_tier": "關聯", "close": 149.5, "ret_5d_pct": 1.01, "rs_vs_taiex_5d": -6.09, "turnover_str": "41.85 億", "inst_5d_lots": -1425, "inst_5d_wan": -21262.4, "above_ma20": false, "passed_filter": false, "resonance_tag": "⚠️ 破線且法人賣超", "resonance_priority": 1}], "favored_empty_reason": ""}}, "institutional_v2": {"txo_gex": {"status": "OK", "date": "2026-12-22", "spot": 38667.49, "unit_label": "億台幣 / 1%波動", "total_net_gex": 8.773, "short_term_gex": 6.096, "regime": "POSITIVE_GAMMA_STABILIZING", "regime_zh": "正 Gamma（造市商低買高賣・收斂波動）", "gamma_flip_level": 38482.2, "gamma_flip_dist_pct": -0.48, "call_wall": 37900.0, "put_wall": 38500.0, "pc_ratio_oi": 61.35, "call_oi_total": 122204, "put_oi_total": 74973, "profile_by_strike": [{"strike": 35900.0, "call_gex": 1.6155, "put_gex": -0.0625, "net_gex": 1.553, "call_oi": 3609, "put_oi": 252}, {"strike": 36000.0, "call_gex": 0.0389, "put_gex": -1.3274, "net_gex": -1.2885, "call_oi": 80, "put_oi": 3704}, {"strike": 37000.0, "call_gex": 0.1457, "put_gex": -2.8463, "net_gex": -2.7005, "call_oi": 194, "put_oi": 3588}, {"strike": 37100.0, "call_gex": 0.043, "put_gex": -1.2904, "net_gex": -1.2473, "call_oi": 52, "put_oi": 1301}, {"strike": 37500.0, "call_gex": 0.3227, "put_gex": -3.078, "net_gex": -2.7553, "call_oi": 242, "put_oi": 2256}, {"strike": 37600.0, "call_gex": 0.1087, "put_gex": -5.2174, "net_gex": -5.1087, "call_oi": 95, "put_oi": 3523}, {"strike": 37700.0, "call_gex": 12.0752, "put_gex": -1.3994, "net_gex": 10.6758, "call_oi": 7460, "put_oi": 805}, {"strike": 37800.0, "call_gex": 7.7947, "put_gex": -2.0466, "net_gex": 5.7481, "call_oi": 3893, "put_oi": 1049}, {"strike": 37900.0, "call_gex": 13.7576, "put_gex": -1.8502, "net_gex": 11.9074, "call_oi": 7357, "put_oi": 855}, {"strike": 38000.0, "call_gex": 0.9534, "put_gex": -8.8757, "net_gex": -7.9223, "call_oi": 763, "put_oi": 4159}, {"strike": 38100.0, "call_gex": 1.0463, "put_gex": -0.8586, "net_gex": 0.1877, "call_oi": 1083, "put_oi": 361}, {"strike": 38150.0, "call_gex": 0.148, "put_gex": -1.0878, "net_gex": -0.9397, "call_oi": 58, "put_oi": 385}, {"strike": 38200.0, "call_gex": 0.8021, "put_gex": -1.4798, "net_gex": -0.6777, "call_oi": 641, "put_oi": 571}, {"strike": 38300.0, "call_gex": 0.471, "put_gex": -1.4328, "net_gex": -0.9619, "call_oi": 197, "put_oi": 505}, {"strike": 38400.0, "call_gex": 0.3111, "put_gex": -2.2993, "net_gex": -1.9881, "call_oi": 126, "put_oi": 723}, {"strike": 38500.0, "call_gex": 1.3786, "put_gex": -9.667, "net_gex": -8.2884, "call_oi": 478, "put_oi": 3690}, {"strike": 38550.0, "call_gex": 0.3367, "put_gex": -1.1142, "net_gex": -0.7776, "call_oi": 102, "put_oi": 306}, {"strike": 38600.0, "call_gex": 0.805, "put_gex": -3.4315, "net_gex": -2.6265, "call_oi": 265, "put_oi": 1003}, {"strike": 38650.0, "call_gex": 0.4191, "put_gex": -1.1828, "net_gex": -0.7636, "call_oi": 119, "put_oi": 316}, {"strike": 38700.0, "call_gex": 0.9025, "put_gex": -1.3005, "net_gex": -0.398, "call_oi": 287, "put_oi": 360}, {"strike": 38750.0, "call_gex": 0.4694, "put_gex": -0.8238, "net_gex": -0.3544, "call_oi": 137, "put_oi": 218}, {"strike": 38800.0, "call_gex": 1.5925, "put_gex": -3.913, "net_gex": -2.3204, "call_oi": 503, "put_oi": 1068}, {"strike": 38850.0, "call_gex": 0.6732, "put_gex": -1.5201, "net_gex": -0.8468, "call_oi": 199, "put_oi": 405}, {"strike": 38900.0, "call_gex": 1.2917, "put_gex": -2.1329, "net_gex": -0.8412, "call_oi": 431, "put_oi": 649}, {"strike": 38950.0, "call_gex": 0.7751, "put_gex": -1.2346, "net_gex": -0.4595, "call_oi": 227, "put_oi": 331}, {"strike": 39000.0, "call_gex": 6.3933, "put_gex": -6.0572, "net_gex": 0.3361, "call_oi": 2485, "put_oi": 2166}, {"strike": 39050.0, "call_gex": 0.5249, "put_gex": -0.7755, "net_gex": -0.2506, "call_oi": 162, "put_oi": 228}, {"strike": 39100.0, "call_gex": 1.7404, "put_gex": -1.8789, "net_gex": -0.1385, "call_oi": 556, "put_oi": 565}, {"strike": 39150.0, "call_gex": 0.8885, "put_gex": -1.338, "net_gex": -0.4495, "call_oi": 292, "put_oi": 406}, {"strike": 39200.0, "call_gex": 2.4471, "put_gex": -2.0943, "net_gex": 0.3528, "call_oi": 909, "put_oi": 691}, {"strike": 39300.0, "call_gex": 2.4056, "put_gex": -1.0949, "net_gex": 1.3107, "call_oi": 1212, "put_oi": 411}, {"strike": 39400.0, "call_gex": 1.9981, "put_gex": -0.9579, "net_gex": 1.0402, "call_oi": 837, "put_oi": 424}, {"strike": 39500.0, "call_gex": 4.7282, "put_gex": -1.6151, "net_gex": 3.1131, "call_oi": 2286, "put_oi": 970}, {"strike": 39600.0, "call_gex": 2.1725, "put_gex": -0.4492, "net_gex": 1.7233, "call_oi": 1177, "put_oi": 297}, {"strike": 39700.0, "call_gex": 1.1951, "put_gex": -0.2053, "net_gex": 0.9898, "call_oi": 723, "put_oi": 191}, {"strike": 39800.0, "call_gex": 1.533, "put_gex": -0.2748, "net_gex": 1.2582, "call_oi": 1103, "put_oi": 300}, {"strike": 40000.0, "call_gex": 6.7614, "put_gex": -0.7962, "net_gex": 5.9653, "call_oi": 6594, "put_oi": 981}, {"strike": 40500.0, "call_gex": 1.4351, "put_gex": -0.03, "net_gex": 1.4051, "call_oi": 2477, "put_oi": 39}, {"strike": 41000.0, "call_gex": 1.5173, "put_gex": -0.0974, "net_gex": 1.4199, "call_oi": 4676, "put_oi": 141}, {"strike": 42000.0, "call_gex": 1.1736, "put_gex": -0.1443, "net_gex": 1.0292, "call_oi": 5483, "put_oi": 281}], "institutional_net_oi": {"外資及陸資": {"call_lots": 14333, "call_yi": 10.55, "put_lots": -2852, "put_yi": 0.45}, "自營商": {"call_lots": 4073, "call_yi": 6.94, "put_lots": -3788, "put_yi": 0.76}}}, "vol_control": [{"ticker": "SPY", "name_zh": "美股標普", "current_leverage": 0.355, "effective_vol_pct": 28.19, "tomorrow_deleverage_shock_pct": 2.83, "alt_leverage": 0.426, "alt_shock_pct": 2.83}, {"ticker": "^TWII", "name_zh": "台灣加權", "current_leverage": 0.2, "effective_vol_pct": 56.95, "tomorrow_deleverage_shock_pct": null, "alt_leverage": 0.211, "alt_shock_pct": 5.69}], "cta": [{"ticker": "SPY", "name_zh": "美股標普", "spot": 728.7, "signal_100": 1.4, "signal_label": "中性", "buy_price": 732.34, "buy_pct": 0.5, "sell_price": 714.13, "sell_pct": -2.0}, {"ticker": "TLT", "name_zh": "長天期美債", "spot": 79.88, "signal_100": -5.0, "signal_label": "中性", "buy_price": 81.48, "buy_pct": 2.0, "sell_price": 79.48, "sell_pct": -0.5}, {"ticker": "GC=F", "name_zh": "黃金", "spot": 3617.2, "signal_100": -50.5, "signal_label": "強空", "buy_price": 3707.63, "buy_pct": 2.5, "sell_price": null, "sell_pct": null}, {"ticker": "CL=F", "name_zh": "原油", "spot": 84.17, "signal_100": -1.6, "signal_label": "中性", "buy_price": 84.59, "buy_pct": 0.5, "sell_price": null, "sell_pct": null}, {"ticker": "DX-Y.NYB", "name_zh": "美元指數", "spot": 106.16, "signal_100": 80.6, "signal_label": "強多", "buy_price": null, "buy_pct": null, "sell_price": 105.1, "sell_pct": -1.0}], "etf_flows": {"summary": {"flagship_total": 8, "flagship_live": 8, "flagship_warmed_up": 2, "flagship_stale": 0, "flagship_effective_coverage": 6, "peers_warmed_up": 4, "alert_count": 0}, "items": [{"ticker": "SPY", "name_zh": "美股標普 ETF", "issuer": "SSGA", "tier": "flagship", "is_proxy": false, "proxy_for": null, "status": "OK", "latest_date": "2026-12-21", "warmup_days": 1499, "is_warmed_up": true, "nav": 731.6599, "aum_bil": 789.45, "flow_1d_mil": 29559.1, "flow_5d_mil": 26657.6, "flow_5d_pct_aum": 3.377, "price_score_100": -22.3, "divergence_code": "NEUTRAL", "divergence_label": "量價與申贖中性", "using_peer_proxy": false, "effective_source_ticker": "SPY", "effective_divergence_label": "量價與申贖中性", "split_detected_5d": false}, {"ticker": "GLD", "name_zh": "黃金 ETF", "issuer": "SSGA", "tier": "flagship", "is_proxy": false, "proxy_for": null, "status": "OK", "latest_date": "2026-12-22", "warmup_days": 1533, "is_warmed_up": true, "nav": 330.4241, "aum_bil": 120.34, "flow_1d_mil": 0.0, "flow_5d_mil": 1093.6, "flow_5d_pct_aum": 0.909, "price_score_100": -36.2, "divergence_code": "NEUTRAL", "divergence_label": "量價與申贖中性", "using_peer_proxy": false, "effective_source_ticker": "GLD", "effective_divergence_label": "量價與申贖中性", "split_detected_5d": false}, {"ticker": "TLT", "name_zh": "20年期美債 ETF", "issuer": "iShares", "tier": "flagship", "is_proxy": false, "proxy_for": null, "status": "WARMING_UP", "latest_date": "2026-12-22", "warmup_days": 4, "is_warmed_up": false, "nav": 79.86, "aum_bil": 51.96, "flow_1d_mil": -175.7, "flow_5d_mil": null, "flow_5d_pct_aum": null, "price_score_100": 23.6, "divergence_code": "WARMING_UP", "divergence_label": "資料累積暖機中", "using_peer_proxy": true, "effective_source_ticker": "SPTL", "effective_divergence_label": "量價與申贖中性（同業 SPTL 代理）", "split_detected_5d": false}, {"ticker": "HYG", "name_zh": "高收益債 ETF", "issuer": "iShares", "tier": "flagship", "is_proxy": false, "proxy_for": null, "status": "WARMING_UP", "latest_date": "2026-12-22", "warmup_days": 4, "is_warmed_up": false, "nav": 75.97, "aum_bil": 18.73, "flow_1d_mil": 281.1, "flow_5d_mil": null, "flow_5d_pct_aum": null, "price_score_100": 3.3, "divergence_code": "WARMING_UP", "divergence_label": "資料累積暖機中", "using_peer_proxy": true, "effective_source_ticker": "JNK", "effective_divergence_label": "量價與申贖中性（同業 JNK 代理）", "split_detected_5d": false}, {"ticker": "EWT", "name_zh": "MSCI 台灣外資 ETF", "issuer": "iShares", "tier": "flagship", "is_proxy": false, "proxy_for": null, "status": "WARMING_UP", "latest_date": "2026-12-22", "warmup_days": 4, "is_warmed_up": false, "nav": 75.84, "aum_bil": 7.15, "flow_1d_mil": 75.8, "flow_5d_mil": null, "flow_5d_pct_aum": null, "price_score_100": -48.9, "divergence_code": "WARMING_UP", "divergence_label": "資料累積暖機中", "using_peer_proxy": false, "effective_source_ticker": "EWT", "effective_divergence_label": "資料累積暖機中", "split_detected_5d": false}, {"ticker": "QQQ", "name_zh": "那斯達克科技 ETF", "issuer": "Invesco", "tier": "flagship", "is_proxy": false, "proxy_for": null, "status": "WARMING_UP", "latest_date": "2026-12-22", "warmup_days": 1, "is_warmed_up": false, "nav": 669.19, "aum_bil": 469.1, "flow_1d_mil": null, "flow_5d_mil": null, "flow_5d_pct_aum": null, "price_score_100": -22.3, "divergence_code": "WARMING_UP", "divergence_label": "資料累積暖機中", "using_peer_proxy": true, "effective_source_ticker": "XLK", "effective_divergence_label": "量價與申贖中性（同業 XLK 代理）", "split_detected_5d": false}, {"ticker": "DBA", "name_zh": "農產品大宗 ETF", "issuer": "Invesco", "tier": "flagship", "is_proxy": false, "proxy_for": null, "status": "WARMING_UP", "latest_date": "2026-12-22", "warmup_days": 1, "is_warmed_up": false, "nav": 25.59, "aum_bil": 1.2, "flow_1d_mil": null, "flow_5d_mil": null, "flow_5d_pct_aum": null, "price_score_100": -57.7, "divergence_code": "WARMING_UP", "divergence_label": "資料累積暖機中", "using_peer_proxy": false, "effective_source_ticker": "DBA", "effective_divergence_label": "資料累積暖機中", "split_detected_5d": false}, {"ticker": "USO", "name_zh": "原油期貨 ETF", "issuer": "USCF", "tier": "flagship", "is_proxy": false, "proxy_for": null, "status": "WARMING_UP", "latest_date": "2026-12-22", "warmup_days": 1, "is_warmed_up": false, "nav": 142.59, "aum_bil": 1.89, "flow_1d_mil": null, "flow_5d_mil": null, "flow_5d_pct_aum": null, "price_score_100": -26.6, "divergence_code": "WARMING_UP", "divergence_label": "資料累積暖機中", "using_peer_proxy": true, "effective_source_ticker": "XLE", "effective_divergence_label": "量價資金雙確認趨勢（同業 XLE 代理）", "split_detected_5d": false}], "ssga_peers": [{"ticker": "SPTL", "name_zh": "長債同業代理 ETF", "issuer": "SSGA", "tier": "peer", "is_proxy": true, "proxy_for": "TLT", "status": "OK", "latest_date": "2026-12-21", "warmup_days": 1499, "is_warmed_up": true, "nav": 24.5866, "aum_bil": 11.67, "flow_1d_mil": -81.1, "flow_5d_mil": -83.6, "flow_5d_pct_aum": -0.716, "price_score_100": 23.6, "divergence_code": "NEUTRAL", "divergence_label": "量價與申贖中性", "using_peer_proxy": false, "effective_source_ticker": "SPTL", "effective_divergence_label": "量價與申贖中性", "split_detected_5d": false}, {"ticker": "JNK", "name_zh": "高收債同業代理 ETF", "issuer": "SSGA", "tier": "peer", "is_proxy": true, "proxy_for": "HYG", "status": "OK", "latest_date": "2026-12-21", "warmup_days": 1499, "is_warmed_up": true, "nav": 91.5768, "aum_bil": 6.22, "flow_1d_mil": 18.3, "flow_5d_mil": 365.0, "flow_5d_pct_aum": 5.871, "price_score_100": 3.3, "divergence_code": "NEUTRAL", "divergence_label": "量價與申贖中性", "using_peer_proxy": false, "effective_source_ticker": "JNK", "effective_divergence_label": "量價與申贖中性", "split_detected_5d": false}, {"ticker": "XLK", "name_zh": "科技股同業代理 ETF", "issuer": "SSGA", "tier": "peer", "is_proxy": true, "proxy_for": "QQQ", "status": "OK", "latest_date": "2026-12-21", "warmup_days": 1499, "is_warmed_up": true, "nav": 168.5578, "aum_bil": 115.15, "flow_1d_mil": -160.1, "flow_5d_mil": -221.2, "flow_5d_pct_aum": -0.192, "price_score_100": -12.5, "divergence_code": "NEUTRAL", "divergence_label": "量價與申贖中性", "using_peer_proxy": false, "effective_source_ticker": "XLK", "effective_divergence_label": "量價與申贖中性", "split_detected_5d": false}, {"ticker": "XLE", "name_zh": "能源股同業代理 ETF", "issuer": "SSGA", "tier": "peer", "is_proxy": true, "proxy_for": "USO", "status": "OK", "latest_date": "2026-12-21", "warmup_days": 1499, "is_warmed_up": true, "nav": 60.5466, "aum_bil": 37.45, "flow_1d_mil": -102.9, "flow_5d_mil": -698.5, "flow_5d_pct_aum": -1.865, "price_score_100": -26.6, "divergence_code": "CONFIRMED_INSTITUTIONAL_TREND", "divergence_label": "量價資金雙確認趨勢", "using_peer_proxy": false, "effective_source_ticker": "XLE", "effective_divergence_label": "量價資金雙確認趨勢", "split_detected_5d": false}], "alerts": []}, "micro_proxies": {"dix": {"date": "2026-12-22", "pct": 39.73, "avg_5d_pct": 39.46, "signal": "NEUTRAL", "signal_label": "暗池比例中性"}, "funding": {"repo_spread_bps": 3.0, "repo_status": "GREEN", "reserve_spread_bps": 2.0, "reserve_status": "GREEN", "swpt_latest_mil": 114.0, "swpt_wow_chg_bil": -0.007, "alert_code": "NORMAL", "alert_label": "離岸美元互換正常", "offshore_usd_crunch": false}, "oi_matrix": [{"horizon_label": "近1日", "date": "2026-12-22", "close": 38952.0, "price_chg_pct": -2.31, "total_oi": 124748, "oi_chg": -2389, "state": "LONG_LIQUIDATION", "state_label": "價跌量減（多頭停損）"}, {"horizon_label": "近週", "date": "2026-12-22", "close": 38952.0, "price_chg_pct": 8.3, "total_oi": 124748, "oi_chg": -3342, "state": "SHORT_COVERING", "state_label": "價漲量減（空頭回補）"}]}, "leading_indicators": {"carry_unwind": {"status": "GREEN", "label_zh": "套利資金環境平穩", "usdjpy": 161.69, "usdjpy_5d_pct": -0.04, "usdtwd": 33.02, "usdtwd_5d_pct": -0.12, "jpy_cot_pct_3y": 63.5}, "yield_curve": {"state": "BULL_FLATTENER", "state_zh": "牛平（長端走低・有利科技與長債）", "status": "GREEN", "dgs2": 4.86, "dgs10": 5.02, "dgs30": 5.41, "spread_10y2y_bps": 16.0, "fed_pricing_spread_bps": 72.0, "fed_pricing_label": "鷹派定價（延後降息壓力）"}, "leading_pulse": {"vvix": 87.35, "vvix_5d_chg": -18.47, "vix9d_vix_ratio": 0.865, "vol_status": "GREEN", "vol_label": "二階波動溫和", "hyg_lqd_ratio": 0.7392, "hyg_lqd_5d_pct": 1.24, "emb_5d_pct": 0.14, "credit_status": "GREEN", "credit_label": "信用與新興債風險偏好平穩", "tsm_close_usd": 358.04, "tsm_1d_pct": 0.0, "tsm_adr_premium_pct": 10.22, "tw2330_close": 2145.0, "tsm_status": "GREEN", "tsm_label": "ADR 溢價持穩"}}, "global_liquidity": {"tga_source": "日頻財政部", "tga_daily_date": "2026-12-21", "tga_latest_bil": 916.2, "tga_5d_chg_bil": 68.4, "tga_status": "RED", "tga_label_zh": "財政帳戶抽水加速（短線壓抑流動性）", "fed_net_liq_bil": 5833.2, "ecb_assets_usd_bil": 6315.2, "boj_assets_usd_bil": 3881.1, "g3_complete": true, "g3_total_usd_bil": 16029.5, "g3_mid_chg_bil": -262.7, "g3_status": "RED", "g3_label_zh": "全球主要央行流動性顯著收縮", "naaim_exposure": 88.12, "naaim_status": "GREEN", "naaim_label_zh": "主動機構倉位位於中性區間"}, "event_schedule": {"in_buyback_blackout": true, "event_risk_status": "YELLOW", "summary_zh": "企業庫藏股靜默期（買盤支撐偏弱）", "upcoming_events": [{"date": "2027-01-01", "label_zh": "美國非農就業", "days_away": 10, "major": false}]}, "v2_guardrails": {"overall_status": "GREEN", "regime_step_down": 0, "effective_regime": "CAUTIOUS", "effective_regime_zh": "謹慎防禦（水閘收緊・降低槓桿）", "summary_zh": "機構結構正常（無紅燈覆寫）", "trigger_labels": []}}};
+window.__MACRO_DATA__ = {"snapshot_date": "2026-12-22", "composite_score": -8.0, "regime": "CAUTIOUS", "regime_zh": "謹慎防禦（水閘收緊・降低槓桿）", "vix_backwardation": false, "move_proxy_used": false, "pillars": [{"id": "P1", "name_zh": "美元流動性水閘", "weight_pct": 30, "score": -9.8}, {"id": "P2", "name_zh": "信用利差與衍生品", "weight_pct": 20, "score": -12.6}, {"id": "P3", "name_zh": "商品比值與通膨脈衝", "weight_pct": 20, "score": 9.8}, {"id": "P4", "name_zh": "CFTC 籌碼擁擠度", "weight_pct": 15, "score": -22.0}, {"id": "P5", "name_zh": "亞洲傳導與相關性體制", "weight_pct": 15, "score": -8.2}], "water_gates": [{"key": "net_liquidity", "name_zh": "美元淨流動性", "value": 5833.2, "unit": "B", "chg_mid": -29.5, "chg_unit": "B", "status": "YELLOW", "proxy_used": false, "note": "區間變動 -29.5B（SOFR 4.17%）"}, {"key": "real_yield", "name_zh": "10Y 實質利率", "value": 2.87, "unit": "%", "chg_mid": -0.05, "chg_unit": "%", "status": "RED", "proxy_used": false, "note": "區間變動 -0.05%"}, {"key": "dxy", "name_zh": "美元指數", "value": 106.2, "unit": "pt", "chg_mid": 2.62, "chg_unit": "%", "status": "RED", "proxy_used": false, "note": "區間漲跌 +2.62%"}, {"key": "move", "name_zh": "債市波動 (MOVE)", "value": 86.89, "unit": "pt", "chg_mid": -14.99, "chg_unit": "pt", "status": "GREEN", "proxy_used": false, "note": "區間變動 -15.0pt"}, {"key": "hy_oas", "name_zh": "高收益債 OAS", "value": 3.57, "unit": "%", "chg_mid": 0.23, "chg_unit": "%", "status": "YELLOW", "proxy_used": false, "note": "信用利差區間變動 +0.23%"}, {"key": "vix_term", "name_zh": "VIX 期限比", "value": 0.862, "unit": "x", "chg_mid": 17.35, "chg_unit": "VIX", "status": "GREEN", "proxy_used": false, "note": "VIX 17.4 / SKEW 152.3"}], "flows": [{"rank": 1, "name_zh": "美元指數", "asset_class": "fx", "latest_price": 106.2, "score_100": 57.1, "ret_5d_pct": 0.46, "direction": "INFLOW"}, {"rank": 2, "name_zh": "長天期美債", "asset_class": "bond", "latest_price": 79.88, "score_100": 23.7, "ret_5d_pct": -2.58, "direction": "INFLOW"}, {"rank": 3, "name_zh": "美股標普", "asset_class": "equity", "latest_price": 728.7, "score_100": -22.3, "ret_5d_pct": 6.17, "direction": "OUTFLOW"}, {"rank": 4, "name_zh": "費城半導體", "asset_class": "equity", "latest_price": 9662.63, "score_100": -22.5, "ret_5d_pct": 9.3, "direction": "OUTFLOW"}, {"rank": 5, "name_zh": "原油", "asset_class": "commodity", "latest_price": 83.94, "score_100": -27.7, "ret_5d_pct": 10.33, "direction": "OUTFLOW"}, {"rank": 6, "name_zh": "黃金", "asset_class": "commodity", "latest_price": 3613.7, "score_100": -36.7, "ret_5d_pct": -3.33, "direction": "OUTFLOW"}, {"rank": 7, "name_zh": "白銀", "asset_class": "commodity", "latest_price": 41.4, "score_100": -40.3, "ret_5d_pct": -3.57, "direction": "OUTFLOW"}, {"rank": 8, "name_zh": "台灣加權", "asset_class": "equity", "latest_price": 39520.69, "score_100": -44.9, "ret_5d_pct": 9.47, "direction": "OUTFLOW"}, {"rank": 9, "name_zh": "工業銅", "asset_class": "commodity", "latest_price": 5.44, "score_100": -55.1, "ret_5d_pct": 3.8, "direction": "OUTFLOW"}, {"rank": 10, "name_zh": "農產品", "asset_class": "commodity", "latest_price": 25.59, "score_100": -57.7, "ret_5d_pct": -1.43, "direction": "OUTFLOW"}], "ratios": {"items": [{"key": "gold_oil", "name_zh": "金油比", "value": 43.051, "ratio_chg_pct": -4.18, "num_ret_pct": -6.48, "den_ret_pct": -2.41}, {"key": "copper_oil", "name_zh": "銅油比", "value": 0.0648, "ratio_chg_pct": -6.67, "num_ret_pct": -8.92, "den_ret_pct": -2.41}, {"key": "copper_gold", "name_zh": "銅金比", "value": 0.0015, "ratio_chg_pct": -2.61, "num_ret_pct": -8.92, "den_ret_pct": -6.48}, {"key": "gold_silver", "name_zh": "金銀比", "value": 87.2769, "ratio_chg_pct": 6.8, "num_ret_pct": -6.48, "den_ret_pct": -12.44}], "gold_oil_state": "DEFLATION_COOLING", "gold_oil_state_label": "通縮降溫（金跌深於油）", "stagflation_trap": true, "alert_label": "停滯通膨擠壓警報（金油比↓且銅油比↓）"}, "quadrant": {"current": {"date": "2026-12-22", "x": -0.646, "y": -0.416, "quadrant": "DEFLATION_RECESSION", "label_zh": "通縮衰退（成長弱・通膨降）"}, "trail": [{"date": "2026-11-18", "x": -0.953, "y": -1.671, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-11-19", "x": -0.834, "y": -1.58, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-11-20", "x": -1.444, "y": -1.886, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-11-23", "x": -1.276, "y": -1.909, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-11-24", "x": -1.532, "y": -1.986, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-11-25", "x": -1.482, "y": -2.14, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-11-27", "x": -1.24, "y": -1.826, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-11-30", "x": -1.427, "y": -1.696, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-12-01", "x": -1.193, "y": -1.594, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-12-02", "x": -1.156, "y": -1.424, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-12-03", "x": -1.186, "y": -1.801, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-12-04", "x": -1.146, "y": -1.803, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-12-07", "x": -1.286, "y": -1.688, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-12-08", "x": -1.26, "y": -1.33, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-12-09", "x": -1.136, "y": -1.109, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-12-10", "x": -0.981, "y": -1.049, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-12-11", "x": -1.135, "y": -1.015, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-12-14", "x": -1.606, "y": -1.033, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-12-15", "x": -1.949, "y": -1.075, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-12-16", "x": -1.827, "y": -0.988, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-12-17", "x": -1.598, "y": -0.818, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-12-18", "x": -1.399, "y": -0.822, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-12-21", "x": -0.863, "y": -0.697, "quadrant": "DEFLATION_RECESSION"}, {"date": "2026-12-22", "x": -0.646, "y": -0.416, "quadrant": "DEFLATION_RECESSION"}]}, "cftc_crowding": [{"contract_key": "GC", "name_zh": "黃金期貨", "level_pct": 26.9, "crowding_flag": "NORMAL", "crowding_label": "中性區間", "as_of_date": "2026-12-16"}, {"contract_key": "SI", "name_zh": "白銀期貨", "level_pct": 3.8, "crowding_flag": "CROWDED_SHORT", "crowding_label": "極度偏空", "as_of_date": "2026-12-16"}, {"contract_key": "HG", "name_zh": "工業銅期貨", "level_pct": 31.4, "crowding_flag": "NORMAL", "crowding_label": "中性區間", "as_of_date": "2026-12-16"}, {"contract_key": "CL", "name_zh": "WTI 原油", "level_pct": 7.1, "crowding_flag": "CROWDED_SHORT", "crowding_label": "極度偏空", "as_of_date": "2026-12-16"}, {"contract_key": "ZC", "name_zh": "玉米期貨", "level_pct": 22.4, "crowding_flag": "NORMAL", "crowding_label": "中性區間", "as_of_date": "2026-12-16"}, {"contract_key": "ZS", "name_zh": "黃豆期貨", "level_pct": 73.1, "crowding_flag": "NORMAL", "crowding_label": "中性區間", "as_of_date": "2026-12-16"}, {"contract_key": "ES", "name_zh": "標普500期貨", "level_pct": 99.4, "crowding_flag": "CROWDED_LONG", "crowding_label": "極度偏多", "as_of_date": "2026-12-16"}, {"contract_key": "ZN", "name_zh": "10年美債期貨", "level_pct": 2.6, "crowding_flag": "CROWDED_SHORT", "crowding_label": "極度偏空", "as_of_date": "2026-12-16"}, {"contract_key": "DX", "name_zh": "美元指數期貨", "level_pct": 66.7, "crowding_flag": "NORMAL", "crowding_label": "中性區間", "as_of_date": "2026-12-16"}, {"contract_key": "6J", "name_zh": "日圓期貨", "level_pct": 63.5, "crowding_flag": "NORMAL", "crowding_label": "中性區間", "as_of_date": "2026-12-16"}, {"contract_key": "6A", "name_zh": "澳幣期貨", "level_pct": 67.3, "crowding_flag": "NORMAL", "crowding_label": "中性區間", "as_of_date": "2026-12-16"}, {"contract_key": "NQ", "name_zh": "小那斯達克", "level_pct": 98.1, "crowding_flag": "CROWDED_LONG", "crowding_label": "極度偏多", "as_of_date": "2026-12-16"}, {"contract_key": "YM", "name_zh": "小道瓊期貨", "level_pct": 80.1, "crowding_flag": "NORMAL", "crowding_label": "中性區間", "as_of_date": "2026-12-16"}, {"contract_key": "NKD", "name_zh": "日經225期貨", "level_pct": 95.1, "crowding_flag": "CROWDED_LONG", "crowding_label": "極度偏多", "as_of_date": "2026-12-08"}], "stock_bond_corr": {"corr_val": -0.223, "positive_corr_alert": false, "status_label": "股債負相關保護有效"}, "tw_chips": {"tw_date": "2026-12-22", "foreign_spot_5d_yi": 504.65, "foreign_fut_oi": -105166, "foreign_fut_oi_5d_chg": -11737}, "action_playbook": {"recommended_etfs": [{"code": "00632R", "name": "元大台灣50反1", "market": "TWSE", "close": 11.27, "turnover_str": "39.47 億", "ret_5d_pct": -6.78, "above_ma20": false, "status": "ACTIONABLE", "premium_warning": false, "crowding_warning": false, "aligned_score_100": 44.9, "guidance": "尚未站上月線，分批或待轉強"}, {"code": "00673R", "name": "期元大S&P原油反1", "market": "TWSE", "close": 11.32, "turnover_str": "1.87 億", "ret_5d_pct": -4.95, "above_ma20": false, "status": "ACTIONABLE", "premium_warning": true, "crowding_warning": true, "aligned_score_100": 27.7, "guidance": "短線溢價提醒，切勿追高；期貨籌碼極端擁擠，控管部位；尚未站上月線，分批或待轉強"}, {"code": "00679B", "name": "元大美債20年", "market": "TPEx", "close": 26.35, "turnover_str": "4.98 億", "ret_5d_pct": -2.15, "above_ma20": false, "status": "ACTIONABLE", "premium_warning": false, "crowding_warning": false, "aligned_score_100": 23.7, "guidance": "尚未站上月線，分批或待轉強"}, {"code": "00687B", "name": "國泰20年美債", "market": "TPEx", "close": 27.34, "turnover_str": "3.05 億", "ret_5d_pct": -2.18, "above_ma20": false, "status": "ACTIONABLE", "premium_warning": false, "crowding_warning": false, "aligned_score_100": 23.7, "guidance": "尚未站上月線，分批或待轉強"}, {"code": "00680L", "name": "元大美債20正2", "market": "TWSE", "close": 6.21, "turnover_str": "5,678 萬", "ret_5d_pct": -4.17, "above_ma20": false, "status": "ACTIONABLE", "premium_warning": false, "crowding_warning": false, "aligned_score_100": 23.7, "guidance": "尚未站上月線，分批或待轉強"}], "blocked_etfs": [{"code": "00682U", "name": "期元大美元指數", "market": "TWSE", "close": 21.99, "turnover_str": "27 萬", "ret_5d_pct": 0.96, "above_ma20": true, "status": "BLOCKED_LIQUIDITY", "premium_warning": false, "crowding_warning": false, "aligned_score_100": 57.1, "guidance": "流動性不足攔截；資金轉向美元時改採拉高現金／美元定存防禦、降低股票水位"}, {"code": "00684R", "name": "期元大美元指反1", "market": "TWSE", "close": 14.17, "turnover_str": "129 萬", "ret_5d_pct": -0.35, "above_ma20": false, "status": "BLOCKED_LIQUIDITY", "premium_warning": false, "crowding_warning": false, "aligned_score_100": -57.1, "guidance": "流動性不足攔截；資金轉向美元時改採拉高現金／美元定存防禦、降低股票水位"}, {"code": "00683L", "name": "期元大美元指正2", "market": "TWSE", "close": 24.66, "turnover_str": "216 萬", "ret_5d_pct": 0.57, "above_ma20": true, "status": "BLOCKED_LIQUIDITY", "premium_warning": false, "crowding_warning": false, "aligned_score_100": 57.1, "guidance": "流動性不足攔截；資金轉向美元時改採拉高現金／美元定存防禦、降低股票水位"}], "standby_etfs": [{"code": "00706L", "name": "期元大S&P日圓正2", "market": "TWSE", "close": 18.12, "turnover_str": "1,448 萬", "ret_5d_pct": 0.11, "above_ma20": false, "status": "STANDBY", "premium_warning": false, "crowding_warning": false, "aligned_score_100": 0.0, "guidance": "尚未站上月線，分批或待轉強"}, {"code": "00662", "name": "富邦NASDAQ", "market": "TWSE", "close": 23.58, "turnover_str": "5.07 億", "ret_5d_pct": 6.22, "above_ma20": true, "status": "STANDBY", "premium_warning": false, "crowding_warning": true, "aligned_score_100": -22.3, "guidance": "期貨籌碼極端擁擠，控管部位"}, {"code": "00646", "name": "元大S&P500", "market": "TWSE", "close": 76.65, "turnover_str": "2.15 億", "ret_5d_pct": 4.43, "above_ma20": true, "status": "STANDBY", "premium_warning": false, "crowding_warning": true, "aligned_score_100": -22.3, "guidance": "期貨籌碼極端擁擠，控管部位"}, {"code": "00830", "name": "國泰費城半導體", "market": "TWSE", "close": 72.4, "turnover_str": "8.78 億", "ret_5d_pct": 10.11, "above_ma20": true, "status": "STANDBY", "premium_warning": false, "crowding_warning": false, "aligned_score_100": -22.5, "guidance": "趨勢與流動性俱佳，可納入配置觀察"}], "tw_strategy": {"suggested_exposure_pct": "10% - 30%", "favored_themes": ["國防", "電力", "醫療", "航運"], "avoid_themes": ["軟體平台", "加密股", "電動車", "記憶體"], "usd_defense_active": true, "stance_note": "總經防禦／停滯通膨警報啟動：嚴控台股總水位，轉向黃金/長債/防禦族群", "v2_override_active": false, "v2_override_status": "GREEN", "v2_override_note": "機構結構正常（無紅燈覆寫）", "exposure_multiplier": 1.0}, "theme_stocks": {"taiex_ret_5d_pct": 7.11, "favored_stock_picks": [{"code": "6472", "name": "保瑞", "market": "TWSE", "sector": "醫療", "role_tier": "核心", "close": 355.5, "ret_5d_pct": 17.13, "rs_vs_taiex_5d": 10.03, "turnover_str": "3.55 億", "inst_5d_lots": 1441, "inst_5d_wan": 51312.0, "above_ma20": true, "passed_filter": true, "resonance_tag": "⚡ 宏觀 × 強勢儲備共振", "resonance_priority": 2}, {"code": "1795", "name": "美時", "market": "TWSE", "sector": "醫療", "role_tier": "關聯", "close": 180.5, "ret_5d_pct": 28.93, "rs_vs_taiex_5d": 21.82, "turnover_str": "5.94 億", "inst_5d_lots": 7040, "inst_5d_wan": 127104.2, "above_ma20": true, "passed_filter": true, "resonance_tag": "✅ 趨勢與籌碼達標", "resonance_priority": 1}, {"code": "1519", "name": "華城", "market": "TWSE", "sector": "電力", "role_tier": "關聯", "close": 603.0, "ret_5d_pct": 24.84, "rs_vs_taiex_5d": 17.74, "turnover_str": "10.10 億", "inst_5d_lots": 1545, "inst_5d_wan": 93272.4, "above_ma20": true, "passed_filter": true, "resonance_tag": "✅ 趨勢與籌碼達標", "resonance_priority": 1}, {"code": "6829", "name": "千附精密", "market": "TPEx", "sector": "國防", "role_tier": "關聯", "close": 188.0, "ret_5d_pct": 14.29, "rs_vs_taiex_5d": 7.18, "turnover_str": "1.48 億", "inst_5d_lots": 35, "inst_5d_wan": 690.5, "above_ma20": true, "passed_filter": true, "resonance_tag": "✅ 趨勢與籌碼達標", "resonance_priority": 1}, {"code": "6589", "name": "台康生技", "market": "TWSE", "sector": "醫療", "role_tier": "關聯", "close": 47.9, "ret_5d_pct": 12.05, "rs_vs_taiex_5d": 4.94, "turnover_str": "2,288 萬", "inst_5d_lots": 648, "inst_5d_wan": 3112.1, "above_ma20": true, "passed_filter": true, "resonance_tag": "✅ 趨勢與籌碼達標", "resonance_priority": 1}, {"code": "1514", "name": "亞力", "market": "TWSE", "sector": "電力", "role_tier": "關聯", "close": 76.5, "ret_5d_pct": 11.68, "rs_vs_taiex_5d": 4.57, "turnover_str": "5,048 萬", "inst_5d_lots": 588, "inst_5d_wan": 4519.8, "above_ma20": true, "passed_filter": true, "resonance_tag": "✅ 趨勢與籌碼達標", "resonance_priority": 1}, {"code": "6446", "name": "藥華藥", "market": "TWSE", "sector": "醫療", "role_tier": "核心", "close": 1325.0, "ret_5d_pct": 9.5, "rs_vs_taiex_5d": 2.4, "turnover_str": "30.80 億", "inst_5d_lots": 2193, "inst_5d_wan": 290890.0, "above_ma20": true, "passed_filter": true, "resonance_tag": "✅ 趨勢與籌碼達標", "resonance_priority": 1}, {"code": "1503", "name": "士電", "market": "TWSE", "sector": "電力", "role_tier": "關聯", "close": 169.0, "ret_5d_pct": 9.39, "rs_vs_taiex_5d": 2.28, "turnover_str": "1.37 億", "inst_5d_lots": 1119, "inst_5d_wan": 18940.8, "above_ma20": true, "passed_filter": true, "resonance_tag": "✅ 趨勢與籌碼達標", "resonance_priority": 1}, {"code": "1609", "name": "大亞", "market": "TWSE", "sector": "電力", "role_tier": "關聯", "close": 27.6, "ret_5d_pct": 9.09, "rs_vs_taiex_5d": 1.98, "turnover_str": "4,942 萬", "inst_5d_lots": 1234, "inst_5d_wan": 3415.0, "above_ma20": true, "passed_filter": true, "resonance_tag": "✅ 趨勢與籌碼達標", "resonance_priority": 1}, {"code": "2634", "name": "漢翔", "market": "TWSE", "sector": "國防", "role_tier": "關聯", "close": 56.6, "ret_5d_pct": 8.22, "rs_vs_taiex_5d": 1.12, "turnover_str": "4.45 億", "inst_5d_lots": 6226, "inst_5d_wan": 35250.5, "above_ma20": true, "passed_filter": true, "resonance_tag": "✅ 趨勢與籌碼達標", "resonance_priority": 1}], "favored_watchlist": [{"code": "8033", "name": "雷虎", "market": "TWSE", "sector": "國防", "role_tier": "關聯", "close": 144.5, "ret_5d_pct": 13.33, "rs_vs_taiex_5d": 6.23, "turnover_str": "5.87 億", "inst_5d_lots": -4656, "inst_5d_wan": -67247.5, "above_ma20": true, "passed_filter": false, "resonance_tag": "⏸️ 未達標（觀察）", "resonance_priority": 0}], "avoid_stock_alerts": [{"code": "3715", "name": "定穎投控", "market": "TWSE", "sector": "電動車", "role_tier": "關聯", "close": 149.5, "ret_5d_pct": 1.01, "rs_vs_taiex_5d": -6.09, "turnover_str": "41.85 億", "inst_5d_lots": -1425, "inst_5d_wan": -21262.4, "above_ma20": false, "passed_filter": false, "resonance_tag": "⚠️ 破線且法人賣超", "resonance_priority": 1}], "favored_empty_reason": ""}}, "institutional_v2": {"txo_gex": {"status": "OK", "date": "2026-12-22", "spot": 38667.49, "unit_label": "億台幣 / 1%波動", "total_net_gex": 8.773, "short_term_gex": 6.096, "regime": "POSITIVE_GAMMA_STABILIZING", "regime_zh": "正 Gamma（造市商低買高賣・收斂波動）", "gamma_flip_level": 38482.2, "gamma_flip_dist_pct": -0.48, "call_wall": 37900.0, "put_wall": 38500.0, "pc_ratio_oi": 61.35, "call_oi_total": 122204, "put_oi_total": 74973, "profile_by_strike": [{"strike": 35900.0, "call_gex": 1.6155, "put_gex": -0.0625, "net_gex": 1.553, "call_oi": 3609, "put_oi": 252}, {"strike": 36000.0, "call_gex": 0.0389, "put_gex": -1.3274, "net_gex": -1.2885, "call_oi": 80, "put_oi": 3704}, {"strike": 37000.0, "call_gex": 0.1457, "put_gex": -2.8463, "net_gex": -2.7005, "call_oi": 194, "put_oi": 3588}, {"strike": 37100.0, "call_gex": 0.043, "put_gex": -1.2904, "net_gex": -1.2473, "call_oi": 52, "put_oi": 1301}, {"strike": 37500.0, "call_gex": 0.3227, "put_gex": -3.078, "net_gex": -2.7553, "call_oi": 242, "put_oi": 2256}, {"strike": 37600.0, "call_gex": 0.1087, "put_gex": -5.2174, "net_gex": -5.1087, "call_oi": 95, "put_oi": 3523}, {"strike": 37700.0, "call_gex": 12.0752, "put_gex": -1.3994, "net_gex": 10.6758, "call_oi": 7460, "put_oi": 805}, {"strike": 37800.0, "call_gex": 7.7947, "put_gex": -2.0466, "net_gex": 5.7481, "call_oi": 3893, "put_oi": 1049}, {"strike": 37900.0, "call_gex": 13.7576, "put_gex": -1.8502, "net_gex": 11.9074, "call_oi": 7357, "put_oi": 855}, {"strike": 38000.0, "call_gex": 0.9534, "put_gex": -8.8757, "net_gex": -7.9223, "call_oi": 763, "put_oi": 4159}, {"strike": 38100.0, "call_gex": 1.0463, "put_gex": -0.8586, "net_gex": 0.1877, "call_oi": 1083, "put_oi": 361}, {"strike": 38150.0, "call_gex": 0.148, "put_gex": -1.0878, "net_gex": -0.9397, "call_oi": 58, "put_oi": 385}, {"strike": 38200.0, "call_gex": 0.8021, "put_gex": -1.4798, "net_gex": -0.6777, "call_oi": 641, "put_oi": 571}, {"strike": 38300.0, "call_gex": 0.471, "put_gex": -1.4328, "net_gex": -0.9619, "call_oi": 197, "put_oi": 505}, {"strike": 38400.0, "call_gex": 0.3111, "put_gex": -2.2993, "net_gex": -1.9881, "call_oi": 126, "put_oi": 723}, {"strike": 38500.0, "call_gex": 1.3786, "put_gex": -9.667, "net_gex": -8.2884, "call_oi": 478, "put_oi": 3690}, {"strike": 38550.0, "call_gex": 0.3367, "put_gex": -1.1142, "net_gex": -0.7776, "call_oi": 102, "put_oi": 306}, {"strike": 38600.0, "call_gex": 0.805, "put_gex": -3.4315, "net_gex": -2.6265, "call_oi": 265, "put_oi": 1003}, {"strike": 38650.0, "call_gex": 0.4191, "put_gex": -1.1828, "net_gex": -0.7636, "call_oi": 119, "put_oi": 316}, {"strike": 38700.0, "call_gex": 0.9025, "put_gex": -1.3005, "net_gex": -0.398, "call_oi": 287, "put_oi": 360}, {"strike": 38750.0, "call_gex": 0.4694, "put_gex": -0.8238, "net_gex": -0.3544, "call_oi": 137, "put_oi": 218}, {"strike": 38800.0, "call_gex": 1.5925, "put_gex": -3.913, "net_gex": -2.3204, "call_oi": 503, "put_oi": 1068}, {"strike": 38850.0, "call_gex": 0.6732, "put_gex": -1.5201, "net_gex": -0.8468, "call_oi": 199, "put_oi": 405}, {"strike": 38900.0, "call_gex": 1.2917, "put_gex": -2.1329, "net_gex": -0.8412, "call_oi": 431, "put_oi": 649}, {"strike": 38950.0, "call_gex": 0.7751, "put_gex": -1.2346, "net_gex": -0.4595, "call_oi": 227, "put_oi": 331}, {"strike": 39000.0, "call_gex": 6.3933, "put_gex": -6.0572, "net_gex": 0.3361, "call_oi": 2485, "put_oi": 2166}, {"strike": 39050.0, "call_gex": 0.5249, "put_gex": -0.7755, "net_gex": -0.2506, "call_oi": 162, "put_oi": 228}, {"strike": 39100.0, "call_gex": 1.7404, "put_gex": -1.8789, "net_gex": -0.1385, "call_oi": 556, "put_oi": 565}, {"strike": 39150.0, "call_gex": 0.8885, "put_gex": -1.338, "net_gex": -0.4495, "call_oi": 292, "put_oi": 406}, {"strike": 39200.0, "call_gex": 2.4471, "put_gex": -2.0943, "net_gex": 0.3528, "call_oi": 909, "put_oi": 691}, {"strike": 39300.0, "call_gex": 2.4056, "put_gex": -1.0949, "net_gex": 1.3107, "call_oi": 1212, "put_oi": 411}, {"strike": 39400.0, "call_gex": 1.9981, "put_gex": -0.9579, "net_gex": 1.0402, "call_oi": 837, "put_oi": 424}, {"strike": 39500.0, "call_gex": 4.7282, "put_gex": -1.6151, "net_gex": 3.1131, "call_oi": 2286, "put_oi": 970}, {"strike": 39600.0, "call_gex": 2.1725, "put_gex": -0.4492, "net_gex": 1.7233, "call_oi": 1177, "put_oi": 297}, {"strike": 39700.0, "call_gex": 1.1951, "put_gex": -0.2053, "net_gex": 0.9898, "call_oi": 723, "put_oi": 191}, {"strike": 39800.0, "call_gex": 1.533, "put_gex": -0.2748, "net_gex": 1.2582, "call_oi": 1103, "put_oi": 300}, {"strike": 40000.0, "call_gex": 6.7614, "put_gex": -0.7962, "net_gex": 5.9653, "call_oi": 6594, "put_oi": 981}, {"strike": 40500.0, "call_gex": 1.4351, "put_gex": -0.03, "net_gex": 1.4051, "call_oi": 2477, "put_oi": 39}, {"strike": 41000.0, "call_gex": 1.5173, "put_gex": -0.0974, "net_gex": 1.4199, "call_oi": 4676, "put_oi": 141}, {"strike": 42000.0, "call_gex": 1.1736, "put_gex": -0.1443, "net_gex": 1.0292, "call_oi": 5483, "put_oi": 281}], "institutional_net_oi": {"外資及陸資": {"call_lots": 14333, "call_yi": 10.55, "put_lots": -2852, "put_yi": 0.45}, "自營商": {"call_lots": 4073, "call_yi": 6.94, "put_lots": -3788, "put_yi": 0.76}}}, "vol_control": [{"ticker": "SPY", "name_zh": "美股標普", "current_leverage": 0.355, "effective_vol_pct": 28.19, "tomorrow_deleverage_shock_pct": 2.83, "alt_leverage": 0.426, "alt_shock_pct": 2.83}, {"ticker": "^TWII", "name_zh": "台灣加權", "current_leverage": 0.2, "effective_vol_pct": 56.95, "tomorrow_deleverage_shock_pct": null, "alt_leverage": 0.211, "alt_shock_pct": 5.69}], "cta": [{"ticker": "SPY", "name_zh": "美股標普", "spot": 728.7, "signal_100": 1.4, "signal_label": "中性", "buy_price": 732.34, "buy_pct": 0.5, "sell_price": 714.13, "sell_pct": -2.0}, {"ticker": "TLT", "name_zh": "長天期美債", "spot": 79.88, "signal_100": -5.0, "signal_label": "中性", "buy_price": 81.48, "buy_pct": 2.0, "sell_price": 79.48, "sell_pct": -0.5}, {"ticker": "GC=F", "name_zh": "黃金", "spot": 3613.7, "signal_100": -50.9, "signal_label": "強空", "buy_price": 3704.04, "buy_pct": 2.5, "sell_price": null, "sell_pct": null}, {"ticker": "CL=F", "name_zh": "原油", "spot": 83.94, "signal_100": -2.3, "signal_label": "中性", "buy_price": 84.36, "buy_pct": 0.5, "sell_price": null, "sell_pct": null}, {"ticker": "DX-Y.NYB", "name_zh": "美元指數", "spot": 106.2, "signal_100": 81.0, "signal_label": "強多", "buy_price": null, "buy_pct": null, "sell_price": 105.14, "sell_pct": -1.0}], "etf_flows": {"summary": {"flagship_total": 8, "flagship_live": 8, "flagship_warmed_up": 2, "flagship_stale": 0, "flagship_effective_coverage": 6, "peers_warmed_up": 4, "alert_count": 0}, "items": [{"ticker": "SPY", "name_zh": "美股標普 ETF", "issuer": "SSGA", "tier": "flagship", "is_proxy": false, "proxy_for": null, "status": "OK", "latest_date": "2026-12-21", "warmup_days": 1499, "is_warmed_up": true, "nav": 731.6599, "aum_bil": 789.45, "flow_1d_mil": 29559.1, "flow_5d_mil": 26657.6, "flow_5d_pct_aum": 3.377, "price_score_100": -22.3, "divergence_code": "NEUTRAL", "divergence_label": "量價與申贖中性", "using_peer_proxy": false, "effective_source_ticker": "SPY", "effective_divergence_label": "量價與申贖中性", "split_detected_5d": false}, {"ticker": "GLD", "name_zh": "黃金 ETF", "issuer": "SSGA", "tier": "flagship", "is_proxy": false, "proxy_for": null, "status": "OK", "latest_date": "2026-12-22", "warmup_days": 1533, "is_warmed_up": true, "nav": 330.4241, "aum_bil": 120.34, "flow_1d_mil": 0.0, "flow_5d_mil": 1093.6, "flow_5d_pct_aum": 0.909, "price_score_100": -36.7, "divergence_code": "NEUTRAL", "divergence_label": "量價與申贖中性", "using_peer_proxy": false, "effective_source_ticker": "GLD", "effective_divergence_label": "量價與申贖中性", "split_detected_5d": false}, {"ticker": "TLT", "name_zh": "20年期美債 ETF", "issuer": "iShares", "tier": "flagship", "is_proxy": false, "proxy_for": null, "status": "WARMING_UP", "latest_date": "2026-12-22", "warmup_days": 4, "is_warmed_up": false, "nav": 79.86, "aum_bil": 51.96, "flow_1d_mil": -175.7, "flow_5d_mil": null, "flow_5d_pct_aum": null, "price_score_100": 23.6, "divergence_code": "WARMING_UP", "divergence_label": "資料累積暖機中", "using_peer_proxy": true, "effective_source_ticker": "SPTL", "effective_divergence_label": "量價與申贖中性（同業 SPTL 代理）", "split_detected_5d": false}, {"ticker": "HYG", "name_zh": "高收益債 ETF", "issuer": "iShares", "tier": "flagship", "is_proxy": false, "proxy_for": null, "status": "WARMING_UP", "latest_date": "2026-12-22", "warmup_days": 4, "is_warmed_up": false, "nav": 75.97, "aum_bil": 18.73, "flow_1d_mil": 281.1, "flow_5d_mil": null, "flow_5d_pct_aum": null, "price_score_100": 3.3, "divergence_code": "WARMING_UP", "divergence_label": "資料累積暖機中", "using_peer_proxy": true, "effective_source_ticker": "JNK", "effective_divergence_label": "量價與申贖中性（同業 JNK 代理）", "split_detected_5d": false}, {"ticker": "EWT", "name_zh": "MSCI 台灣外資 ETF", "issuer": "iShares", "tier": "flagship", "is_proxy": false, "proxy_for": null, "status": "WARMING_UP", "latest_date": "2026-12-22", "warmup_days": 4, "is_warmed_up": false, "nav": 75.84, "aum_bil": 7.15, "flow_1d_mil": 75.8, "flow_5d_mil": null, "flow_5d_pct_aum": null, "price_score_100": -48.9, "divergence_code": "WARMING_UP", "divergence_label": "資料累積暖機中", "using_peer_proxy": false, "effective_source_ticker": "EWT", "effective_divergence_label": "資料累積暖機中", "split_detected_5d": false}, {"ticker": "QQQ", "name_zh": "那斯達克科技 ETF", "issuer": "Invesco", "tier": "flagship", "is_proxy": false, "proxy_for": null, "status": "WARMING_UP", "latest_date": "2026-12-22", "warmup_days": 1, "is_warmed_up": false, "nav": 669.19, "aum_bil": 469.1, "flow_1d_mil": null, "flow_5d_mil": null, "flow_5d_pct_aum": null, "price_score_100": -22.3, "divergence_code": "WARMING_UP", "divergence_label": "資料累積暖機中", "using_peer_proxy": true, "effective_source_ticker": "XLK", "effective_divergence_label": "量價與申贖中性（同業 XLK 代理）", "split_detected_5d": false}, {"ticker": "DBA", "name_zh": "農產品大宗 ETF", "issuer": "Invesco", "tier": "flagship", "is_proxy": false, "proxy_for": null, "status": "WARMING_UP", "latest_date": "2026-12-22", "warmup_days": 1, "is_warmed_up": false, "nav": 25.59, "aum_bil": 1.2, "flow_1d_mil": null, "flow_5d_mil": null, "flow_5d_pct_aum": null, "price_score_100": -57.7, "divergence_code": "WARMING_UP", "divergence_label": "資料累積暖機中", "using_peer_proxy": false, "effective_source_ticker": "DBA", "effective_divergence_label": "資料累積暖機中", "split_detected_5d": false}, {"ticker": "USO", "name_zh": "原油期貨 ETF", "issuer": "USCF", "tier": "flagship", "is_proxy": false, "proxy_for": null, "status": "WARMING_UP", "latest_date": "2026-12-22", "warmup_days": 1, "is_warmed_up": false, "nav": 142.59, "aum_bil": 1.89, "flow_1d_mil": null, "flow_5d_mil": null, "flow_5d_pct_aum": null, "price_score_100": -27.7, "divergence_code": "WARMING_UP", "divergence_label": "資料累積暖機中", "using_peer_proxy": true, "effective_source_ticker": "XLE", "effective_divergence_label": "量價資金雙確認趨勢（同業 XLE 代理）", "split_detected_5d": false}], "ssga_peers": [{"ticker": "SPTL", "name_zh": "長債同業代理 ETF", "issuer": "SSGA", "tier": "peer", "is_proxy": true, "proxy_for": "TLT", "status": "OK", "latest_date": "2026-12-21", "warmup_days": 1499, "is_warmed_up": true, "nav": 24.5866, "aum_bil": 11.67, "flow_1d_mil": -81.1, "flow_5d_mil": -83.6, "flow_5d_pct_aum": -0.716, "price_score_100": 23.6, "divergence_code": "NEUTRAL", "divergence_label": "量價與申贖中性", "using_peer_proxy": false, "effective_source_ticker": "SPTL", "effective_divergence_label": "量價與申贖中性", "split_detected_5d": false}, {"ticker": "JNK", "name_zh": "高收債同業代理 ETF", "issuer": "SSGA", "tier": "peer", "is_proxy": true, "proxy_for": "HYG", "status": "OK", "latest_date": "2026-12-21", "warmup_days": 1499, "is_warmed_up": true, "nav": 91.5768, "aum_bil": 6.22, "flow_1d_mil": 18.3, "flow_5d_mil": 365.0, "flow_5d_pct_aum": 5.871, "price_score_100": 3.3, "divergence_code": "NEUTRAL", "divergence_label": "量價與申贖中性", "using_peer_proxy": false, "effective_source_ticker": "JNK", "effective_divergence_label": "量價與申贖中性", "split_detected_5d": false}, {"ticker": "XLK", "name_zh": "科技股同業代理 ETF", "issuer": "SSGA", "tier": "peer", "is_proxy": true, "proxy_for": "QQQ", "status": "OK", "latest_date": "2026-12-21", "warmup_days": 1499, "is_warmed_up": true, "nav": 168.5578, "aum_bil": 115.15, "flow_1d_mil": -160.1, "flow_5d_mil": -221.2, "flow_5d_pct_aum": -0.192, "price_score_100": -12.5, "divergence_code": "NEUTRAL", "divergence_label": "量價與申贖中性", "using_peer_proxy": false, "effective_source_ticker": "XLK", "effective_divergence_label": "量價與申贖中性", "split_detected_5d": false}, {"ticker": "XLE", "name_zh": "能源股同業代理 ETF", "issuer": "SSGA", "tier": "peer", "is_proxy": true, "proxy_for": "USO", "status": "OK", "latest_date": "2026-12-21", "warmup_days": 1499, "is_warmed_up": true, "nav": 60.5466, "aum_bil": 37.45, "flow_1d_mil": -102.9, "flow_5d_mil": -698.5, "flow_5d_pct_aum": -1.865, "price_score_100": -27.7, "divergence_code": "CONFIRMED_INSTITUTIONAL_TREND", "divergence_label": "量價資金雙確認趨勢", "using_peer_proxy": false, "effective_source_ticker": "XLE", "effective_divergence_label": "量價資金雙確認趨勢", "split_detected_5d": false}], "alerts": []}, "micro_proxies": {"dix": {"date": "2026-12-22", "pct": 39.73, "avg_5d_pct": 39.46, "signal": "NEUTRAL", "signal_label": "暗池比例中性"}, "funding": {"repo_spread_bps": 3.0, "repo_status": "GREEN", "reserve_spread_bps": 2.0, "reserve_status": "GREEN", "swpt_latest_mil": 114.0, "swpt_wow_chg_bil": -0.007, "alert_code": "NORMAL", "alert_label": "離岸美元互換正常", "offshore_usd_crunch": false}, "oi_matrix": [{"horizon_label": "近1日", "date": "2026-12-22", "close": 38952.0, "price_chg_pct": -2.31, "total_oi": 124748, "oi_chg": -2389, "state": "LONG_LIQUIDATION", "state_label": "價跌量減（多頭停損）"}, {"horizon_label": "近週", "date": "2026-12-22", "close": 38952.0, "price_chg_pct": 8.3, "total_oi": 124748, "oi_chg": -3342, "state": "SHORT_COVERING", "state_label": "價漲量減（空頭回補）"}]}, "leading_indicators": {"carry_unwind": {"status": "GREEN", "label_zh": "套利資金環境平穩", "usdjpy": 161.69, "usdjpy_5d_pct": -0.04, "usdtwd": 33.02, "usdtwd_5d_pct": -0.12, "jpy_cot_pct_3y": 63.5}, "yield_curve": {"state": "BULL_FLATTENER", "state_zh": "牛平（長端走低・有利科技與長債）", "status": "GREEN", "dgs2": 4.86, "dgs10": 5.02, "dgs30": 5.41, "spread_10y2y_bps": 16.0, "fed_pricing_spread_bps": 72.0, "fed_pricing_label": "鷹派定價（延後降息壓力）"}, "leading_pulse": {"vvix": 87.35, "vvix_5d_chg": -18.47, "vix9d_vix_ratio": 0.865, "vol_status": "GREEN", "vol_label": "二階波動溫和", "hyg_lqd_ratio": 0.7392, "hyg_lqd_5d_pct": 1.24, "emb_5d_pct": 0.14, "credit_status": "GREEN", "credit_label": "信用與新興債風險偏好平穩", "tsm_close_usd": 358.04, "tsm_1d_pct": 0.0, "tsm_adr_premium_pct": 10.22, "tw2330_close": 2145.0, "tsm_status": "GREEN", "tsm_label": "ADR 溢價持穩"}}, "global_liquidity": {"tga_source": "日頻財政部", "tga_daily_date": "2026-12-21", "tga_latest_bil": 916.2, "tga_5d_chg_bil": 68.4, "tga_status": "RED", "tga_label_zh": "財政帳戶抽水加速（短線壓抑流動性）", "fed_net_liq_bil": 5833.2, "ecb_assets_usd_bil": 6315.2, "boj_assets_usd_bil": 3881.1, "g3_complete": true, "g3_total_usd_bil": 16029.5, "g3_mid_chg_bil": -262.7, "g3_status": "RED", "g3_label_zh": "全球主要央行流動性顯著收縮", "naaim_exposure": 88.12, "naaim_status": "GREEN", "naaim_label_zh": "主動機構倉位位於中性區間"}, "event_schedule": {"in_buyback_blackout": true, "event_risk_status": "YELLOW", "summary_zh": "企業庫藏股靜默期（買盤支撐偏弱）", "upcoming_events": [{"date": "2027-01-01", "label_zh": "美國非農就業", "days_away": 10, "major": false}]}, "cross_asset_playbook": {"cio_headline_zh": "今日定調：謹慎防禦盤（現金保留 45.0%） ｜ 優先關注：美元指數、10年美債期貨 ｜ 防軋空觀望：白銀期貨、WTI 原油 ｜ 處企業庫藏股靜默期", "cash_reserve_pct": 45.0, "category_weights": [{"category": "美元現金保留", "weight_pct": 45.0}, {"category": "匯率", "weight_pct": 35.4}, {"category": "債券", "weight_pct": 13.8}, {"category": "全球股指", "weight_pct": 2.1}, {"category": "貴金屬與銅", "weight_pct": 3.7}, {"category": "能源農產", "weight_pct": 0.0}], "items": [{"ticker": "ES=F", "name_zh": "S&P 500 期貨", "category": "全球股指", "price": 7362.8, "decimals": 1, "ret_5d_pct": 6.72, "val": 7421.3, "poc": 7721.5, "vah": 7897.5, "vp_zone": "BELOW_VAL", "vp_zone_zh": "跌破下緣", "vp_method": "volume", "cot_pct": 99.4, "cot_flag": "CROWDED_LONG", "cot_label": "多單極擠", "cot_is_proxy": false, "stance_code": "SQUEEZE_WAIT", "stance_zh": "🟡 觀望防雙巴", "direction_zh": "中性觀望", "weight_pct": 0.0, "guidance_zh": "弱勢急彈防雙巴，站穩 7,721.5 再評估"}, {"ticker": "NQ=F", "name_zh": "小那斯達克 (NQ)", "category": "全球股指", "price": 27661.0, "decimals": 1, "ret_5d_pct": 7.43, "val": 27234.1, "poc": 29425.3, "vah": 31350.9, "vp_zone": "IN_VALUE_LOWER", "vp_zone_zh": "中樞下方", "vp_method": "volume", "cot_pct": 98.1, "cot_flag": "CROWDED_LONG", "cot_label": "多單極擠", "cot_is_proxy": false, "stance_code": "SQUEEZE_WAIT", "stance_zh": "🟡 觀望防雙巴", "direction_zh": "中性觀望", "weight_pct": 0.0, "guidance_zh": "弱勢急彈防雙巴，站穩 29,425.3 再評估"}, {"ticker": "YM=F", "name_zh": "小道瓊 (YM)", "category": "全球股指", "price": 50143.0, "decimals": 1, "ret_5d_pct": 5.0, "val": 50839.6, "poc": 52184.2, "vah": 53400.8, "vp_zone": "BELOW_VAL", "vp_zone_zh": "跌破下緣", "vp_method": "volume", "cot_pct": 80.1, "cot_flag": "NORMAL", "cot_label": "中性", "cot_is_proxy": false, "stance_code": "TREND_SHORT", "stance_zh": "🔴 偏空／勿接刀", "direction_zh": "偏空", "weight_pct": 2.1, "guidance_zh": "跌破下緣 50,839.6 趨勢偏空，忌逆勢接刀"}, {"ticker": "^SOX", "name_zh": "費城半導體", "category": "全球股指", "price": 9662.6, "decimals": 1, "ret_5d_pct": 9.3, "val": 9695.5, "poc": 11522.7, "vah": 12827.9, "vp_zone": "BELOW_VAL", "vp_zone_zh": "跌破下緣", "vp_method": "tpo", "cot_pct": 98.1, "cot_flag": "CROWDED_LONG", "cot_label": "多單極擠", "cot_is_proxy": true, "stance_code": "SQUEEZE_WAIT", "stance_zh": "🟡 觀望防雙巴", "direction_zh": "中性觀望", "weight_pct": 0.0, "guidance_zh": "弱勢急彈防雙巴，站穩 11,522.7 再評估"}, {"ticker": "NKD=F", "name_zh": "日經 225 期貨", "category": "全球股指", "price": 60545.0, "decimals": 0, "ret_5d_pct": 4.76, "val": 57088.0, "poc": 58980.0, "vah": 65346.0, "vp_zone": "IN_VALUE_UPPER", "vp_zone_zh": "中樞上方", "vp_method": "volume", "cot_pct": 95.1, "cot_flag": "CROWDED_LONG", "cot_label": "多單極擠", "cot_is_proxy": false, "stance_code": "SQUEEZE_WAIT", "stance_zh": "🟡 觀望防雙巴", "direction_zh": "中性觀望", "weight_pct": 0.0, "guidance_zh": "動能不明落於 57,088~65,346，區間觀望"}, {"ticker": "^GDAXI", "name_zh": "德國 DAX", "category": "全球股指", "price": 25787.0, "decimals": 1, "ret_5d_pct": 1.69, "val": 25112.8, "poc": 25412.3, "vah": 26080.3, "vp_zone": "IN_VALUE_UPPER", "vp_zone_zh": "中樞上方", "vp_method": "volume", "cot_pct": null, "cot_flag": "NO_COT", "cot_label": "無美期籌碼", "cot_is_proxy": false, "stance_code": "SQUEEZE_WAIT", "stance_zh": "🟡 觀望防雙巴", "direction_zh": "中性觀望", "weight_pct": 0.0, "guidance_zh": "動能不明落於 25,112.8~26,080.3，區間觀望"}, {"ticker": "GC=F", "name_zh": "黃金期貨", "category": "貴金屬與銅", "price": 3613.7, "decimals": 1, "ret_5d_pct": -0.69, "val": 3531.6, "poc": 4156.6, "vah": 4356.1, "vp_zone": "IN_VALUE_LOWER", "vp_zone_zh": "中樞下方", "vp_method": "volume", "cot_pct": 26.9, "cot_flag": "NORMAL", "cot_label": "中性", "cot_is_proxy": false, "stance_code": "RALLY_SHORT", "stance_zh": "🟠 反彈偏空", "direction_zh": "反彈空", "weight_pct": 1.4, "guidance_zh": "弱勢整理，反彈測 4,156.6~4,356.1 壓力偏空"}, {"ticker": "SI=F", "name_zh": "白銀期貨", "category": "貴金屬與銅", "price": 41.4, "decimals": 2, "ret_5d_pct": 0.06, "val": 40.05, "poc": 40.36, "vah": 63.69, "vp_zone": "IN_VALUE_UPPER", "vp_zone_zh": "中樞上方", "vp_method": "volume", "cot_pct": 3.8, "cot_flag": "CROWDED_SHORT", "cot_label": "空單極擠", "cot_is_proxy": false, "stance_code": "SQUEEZE_WAIT", "stance_zh": "🟡 觀望防雙巴", "direction_zh": "中性觀望", "weight_pct": 0.0, "guidance_zh": "空單極擠易軋空，暫停追空先觀望"}, {"ticker": "HG=F", "name_zh": "工業銅期貨", "category": "貴金屬與銅", "price": 5.443, "decimals": 3, "ret_5d_pct": 4.22, "val": 5.552, "poc": 6.584, "vah": 6.83, "vp_zone": "BELOW_VAL", "vp_zone_zh": "跌破下緣", "vp_method": "volume", "cot_pct": 31.4, "cot_flag": "NORMAL", "cot_label": "中性", "cot_is_proxy": false, "stance_code": "TREND_SHORT", "stance_zh": "🔴 偏空／勿接刀", "direction_zh": "偏空", "weight_pct": 2.3, "guidance_zh": "跌破下緣 5.552 趨勢偏空，忌逆勢接刀"}, {"ticker": "CL=F", "name_zh": "WTI 原油", "category": "能源農產", "price": 83.94, "decimals": 2, "ret_5d_pct": 7.15, "val": 80.46, "poc": 91.28, "vah": 97.21, "vp_zone": "IN_VALUE_LOWER", "vp_zone_zh": "中樞下方", "vp_method": "volume", "cot_pct": 7.1, "cot_flag": "CROWDED_SHORT", "cot_label": "空單極擠", "cot_is_proxy": false, "stance_code": "SQUEEZE_WAIT", "stance_zh": "🟡 觀望防雙巴", "direction_zh": "中性觀望", "weight_pct": 0.0, "guidance_zh": "空單極擠易軋空，暫停追空先觀望"}, {"ticker": "ZS=F", "name_zh": "黃豆期貨", "category": "能源農產", "price": 1272.0, "decimals": 1, "ret_5d_pct": 2.54, "val": 1233.8, "poc": 1286.2, "vah": 1303.7, "vp_zone": "IN_VALUE_LOWER", "vp_zone_zh": "中樞下方", "vp_method": "volume", "cot_pct": 73.1, "cot_flag": "NORMAL", "cot_label": "中性", "cot_is_proxy": false, "stance_code": "SQUEEZE_WAIT", "stance_zh": "🟡 觀望防雙巴", "direction_zh": "中性觀望", "weight_pct": 0.0, "guidance_zh": "動能不明落於 1,233.8~1,303.7，區間觀望"}, {"ticker": "DX-Y.NYB", "name_zh": "美元指數", "category": "匯率", "price": 106.2, "decimals": 2, "ret_5d_pct": -0.39, "val": 100.83, "poc": 101.88, "vah": 106.49, "vp_zone": "IN_VALUE_UPPER", "vp_zone_zh": "中樞上方", "vp_method": "tpo", "cot_pct": 66.7, "cot_flag": "NORMAL", "cot_label": "中性", "cot_is_proxy": false, "stance_code": "TREND_LONG", "stance_zh": "🟢 順勢偏多", "direction_zh": "偏多", "weight_pct": 20.0, "guidance_zh": "穩守中樞 101.88 上方，分批偏多操作"}, {"ticker": "6J=F", "name_zh": "日圓期貨 (6J)", "category": "匯率", "price": 0.006229, "decimals": 6, "ret_5d_pct": 0.46, "val": 0.006203, "poc": 0.006281, "vah": 0.006329, "vp_zone": "IN_VALUE_LOWER", "vp_zone_zh": "中樞下方", "vp_method": "volume", "cot_pct": 63.5, "cot_flag": "NORMAL", "cot_label": "中性", "cot_is_proxy": false, "stance_code": "RALLY_SHORT", "stance_zh": "🟠 反彈偏空", "direction_zh": "反彈空", "weight_pct": 6.3, "guidance_zh": "弱勢整理，反彈測 0.006281~0.006329 壓力偏空"}, {"ticker": "6A=F", "name_zh": "澳幣期貨 (6A)", "category": "匯率", "price": 0.6489, "decimals": 4, "ret_5d_pct": 0.75, "val": 0.6381, "poc": 0.6612, "vah": 0.7169, "vp_zone": "IN_VALUE_LOWER", "vp_zone_zh": "中樞下方", "vp_method": "volume", "cot_pct": 67.3, "cot_flag": "NORMAL", "cot_label": "中性", "cot_is_proxy": false, "stance_code": "RALLY_SHORT", "stance_zh": "🟠 反彈偏空", "direction_zh": "反彈空", "weight_pct": 9.1, "guidance_zh": "弱勢整理，反彈測 0.6612~0.7169 壓力偏空"}, {"ticker": "ZN=F", "name_zh": "10年美債期貨", "category": "債券", "price": 105.94, "decimals": 2, "ret_5d_pct": -1.17, "val": 104.09, "poc": 104.55, "vah": 106.85, "vp_zone": "IN_VALUE_UPPER", "vp_zone_zh": "中樞上方", "vp_method": "volume", "cot_pct": 2.6, "cot_flag": "CROWDED_SHORT", "cot_label": "空單極擠", "cot_is_proxy": false, "stance_code": "TREND_LONG", "stance_zh": "🟢 順勢偏多", "direction_zh": "偏多", "weight_pct": 13.8, "guidance_zh": "穩守中樞 104.55 上方，分批偏多操作"}]}, "v2_guardrails": {"overall_status": "GREEN", "regime_step_down": 0, "effective_regime": "CAUTIOUS", "effective_regime_zh": "謹慎防禦（水閘收緊・降低槓桿）", "summary_zh": "機構結構正常（無紅燈覆寫）", "trigger_labels": []}}};
 
 function jumpToThemes() {
     if (window.parent && typeof window.parent.switchTabById === 'function') {
         window.parent.switchTabById('tab-themes');
     }
+}
+
+function filterCrossAsset(cat, btn) {
+    document.querySelectorAll('.cap-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    document.querySelectorAll('.cap-row').forEach(tr => {
+        tr.style.display = (cat === 'ALL' || tr.getAttribute('data-cat') === cat) ? '' : 'none';
+    });
+    setTimeout(() => notifyHeight(false), 60);
 }
 
 function openParentStock(code, name, evt) {
