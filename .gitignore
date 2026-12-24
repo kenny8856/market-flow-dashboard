@@ -35,9 +35,6 @@ data/
 # Local-only TradingView viewer (never deploy to GitHub)
 local_tv_viewer/
 
-# Local-only mirror of compact stock JS data (docs/assets/stock_data/ IS deployed to GitHub Pages)
-/assets/stock_data/
-
 # Scratch & debug files
 scratch/
 *.bin
