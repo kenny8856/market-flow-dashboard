@@ -11,7 +11,7 @@
         // 🚀 自動版本同步與瀏覽器快取自癒機制 (Auto Cache-Busting & Hot-Reload)
         (function() {
             var CURRENT_DATE = "2026-12-30";
-            var CURRENT_TS = 1798685593;
+            var CURRENT_TS = 1798686831;
             function checkVersion() {
                 var s = document.createElement('script');
                 s.src = 'version.js?_t=' + Date.now();
@@ -1657,7 +1657,7 @@
 
         <div id="tab-global-macro" class="tab-content active">
             <div class="iframe-container macro-iframe-container">
-                <iframe id="macroFlowIframe" src="macro_flow.html?v=1798685593" scrolling="no" style="width:100%; height:100%; border:none; display:block; border-radius:12px;"></iframe>
+                <iframe id="macroFlowIframe" src="macro_flow.html?v=1798686831" scrolling="no" style="width:100%; height:100%; border:none; display:block; border-radius:12px;"></iframe>
             </div>
         </div>
 
@@ -2310,31 +2310,31 @@
         <div class="tracker-stats-grid">
             <div class="t-stat-card">
                 <span class="t-stat-label">🎯 累積追蹤樣本</span>
-                <span class="t-stat-val" style="color: var(--text-primary);">33 <span style="font-size: 13px; font-weight: normal; color: var(--text-muted);">筆 (監控 6 檔)</span></span>
+                <span class="t-stat-val" style="color: var(--text-primary);">33 <span style="font-size: 13px; font-weight: normal; color: var(--text-muted);">筆 (監控 16 檔)</span></span>
             </div>
             <div class="t-stat-card">
                 <span class="t-stat-label">🌟 核心重壓勝率 (Tier 1)</span>
-                <span class="t-stat-val" style="color: #f59e0b;">30.0% <span style="font-size: 12px; font-weight: normal; color: var(--text-muted);">(3勝/10結案)</span></span>
+                <span class="t-stat-val" style="color: #f59e0b;">12.5% <span style="font-size: 12px; font-weight: normal; color: var(--text-muted);">(1勝/8結案)</span></span>
             </div>
             <div class="t-stat-card">
                 <span class="t-stat-label">🏆 全策略已結案勝率</span>
-                <span class="t-stat-val" style="color: #38bdf8;">51.9% <span style="font-size: 11px; font-weight: normal; color: var(--text-muted);">(14勝/27結案 ｜ 防禦不敗率 70.4%)</span></span>
+                <span class="t-stat-val" style="color: #38bdf8;">29.4% <span style="font-size: 11px; font-weight: normal; color: var(--text-muted);">(5勝/17結案 ｜ 防禦不敗率 29.4%)</span></span>
             </div>
             <div class="t-stat-card">
                 <span class="t-stat-label">⚖️ 實質平均賺賠比</span>
-                <span class="t-stat-val" style="color: #ec4899;">1.71 : 1 <span style="font-size: 12px; font-weight: normal; color: var(--text-muted);">(+4.3% / -2.5%)</span></span>
+                <span class="t-stat-val" style="color: #ec4899;">0.96 : 1 <span style="font-size: 12px; font-weight: normal; color: var(--text-muted);">(+5.8% / -6.1%)</span></span>
             </div>
             <div class="t-stat-card">
                 <span class="t-stat-label">💼 實質投組淨值貢獻 (NAV)</span>
-                <span class="t-stat-val" style="color: #ef4444;">+2.14% <span style="font-size: 12px; font-weight: normal; color: var(--text-muted);">(實現 +1.38%)</span></span>
+                <span class="t-stat-val" style="color: #10b981;">-1.64% <span style="font-size: 12px; font-weight: normal; color: var(--text-muted);">(實現 -5.87%)</span></span>
             </div>
             <div class="t-stat-card">
                 <span class="t-stat-label">🛡️ 投組回撤防禦水線</span>
-                <span class="t-stat-val" style="color: #10b981;">-1.23% <span style="font-size: 12px; font-weight: normal; color: var(--text-muted);">(🟢 正常推進模式)</span></span>
+                <span class="t-stat-val" style="color: #f59e0b;">-4.75% <span style="font-size: 12px; font-weight: normal; color: var(--text-muted);">(🟡 一級降槓桿 (倉位減半))</span></span>
             </div>
             <div class="t-stat-card">
                 <span class="t-stat-label">📈 策略標的總報酬</span>
-                <span class="t-stat-val" style="color: #ef4444;">+27.74% <span style="font-size: 12px; font-weight: normal; color: var(--text-muted);">(未實現均 +0.8%)</span></span>
+                <span class="t-stat-val" style="color: #10b981;">-43.88% <span style="font-size: 12px; font-weight: normal; color: var(--text-muted);">(未實現均 +2.6%)</span></span>
             </div>
         </div>
 
@@ -2342,11 +2342,11 @@
         <div class="tracker-filter-bar">
             <span style="font-size: 13px; color: var(--text-secondary); margin-right: 4px;">🏷️ 生命狀態快篩：</span>
             <button class="t-filter-btn active" data-status="ALL" onclick="filterTrackerStatus('ALL', this)">全部紀錄 (33)</button>
-            <button class="t-filter-btn" data-status="HOLDING" onclick="filterTrackerStatus('HOLDING', this)">🔵 持倉監控中 (6)</button>
-            <button class="t-filter-btn" data-status="TRAILING_TP" onclick="filterTrackerStatus('TRAILING_TP', this)">🚀 移動停利 (14)</button>
+            <button class="t-filter-btn" data-status="HOLDING" onclick="filterTrackerStatus('HOLDING', this)">🔵 持倉監控中 (16)</button>
+            <button class="t-filter-btn" data-status="TRAILING_TP" onclick="filterTrackerStatus('TRAILING_TP', this)">🚀 移動停利 (5)</button>
             <button class="t-filter-btn" data-status="TAKE_PROFIT" onclick="filterTrackerStatus('TAKE_PROFIT', this)">🟢 達標停利 (0)</button>
-            <button class="t-filter-btn" data-status="BREAK_EVEN" onclick="filterTrackerStatus('BREAK_EVEN', this)">⚪ 保本出場 (5)</button>
-            <button class="t-filter-btn" data-status="STOP_LOSS" onclick="filterTrackerStatus('STOP_LOSS', this)">🔴 觸及停損 (8)</button>
+            <button class="t-filter-btn" data-status="BREAK_EVEN" onclick="filterTrackerStatus('BREAK_EVEN', this)">⚪ 保本出場 (0)</button>
+            <button class="t-filter-btn" data-status="STOP_LOSS" onclick="filterTrackerStatus('STOP_LOSS', this)">🔴 觸及停損 (12)</button>
             <button class="t-filter-btn" data-status="TIME_STOP" onclick="filterTrackerStatus('TIME_STOP', this)">⏱️ 時間停損 (0)</button>
         </div>
 
@@ -2393,25 +2393,25 @@
 
         <div id="tab-taiex" class="tab-content">
             <div class="iframe-container">
-                <iframe src="stock_TAIEX.html?v=1798685593" style="width:100%; height:100%; border:none;"></iframe>
+                <iframe src="stock_TAIEX.html?v=1798686831" style="width:100%; height:100%; border:none;"></iframe>
             </div>
         </div>
 
         <div id="tab-tpex" class="tab-content">
             <div class="iframe-container">
-                <iframe src="stock_TPEx.html?v=1798685593" style="width:100%; height:100%; border:none;"></iframe>
+                <iframe src="stock_TPEx.html?v=1798686831" style="width:100%; height:100%; border:none;"></iframe>
             </div>
         </div>
 
         <div id="tab-cb" class="tab-content">
             <div class="iframe-container cb-iframe-container">
-                <iframe id="cbIndexIframe" src="cb_index.html?v=1798685593" scrolling="no" style="width:100%; height:100%; border:none; display:block; border-radius:12px;"></iframe>
+                <iframe id="cbIndexIframe" src="cb_index.html?v=1798686831" scrolling="no" style="width:100%; height:100%; border:none; display:block; border-radius:12px;"></iframe>
             </div>
         </div>
 
         <div id="tab-tx" class="tab-content">
             <div class="iframe-container">
-                <iframe src="stock_TX.html?v=1798685593" style="width:100%; height:100%; border:none;"></iframe>
+                <iframe src="stock_TX.html?v=1798686831" style="width:100%; height:100%; border:none;"></iframe>
             </div>
         </div>
 
@@ -2449,7 +2449,7 @@
             <div class="card-header">
                 <div class="stock-title-group">
                     <span class="rank-tag rank-tag-long">LONG #1</span>
-                    <span style="font-size: 11px; padding: 3px 8px; border-radius: 4px; font-weight: 700; background: rgba(239, 68, 68, 0.2); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.4);">📈 機構戰術進攻 [防禦減權 90%]</span>
+                    <span style="font-size: 11px; padding: 3px 8px; border-radius: 4px; font-weight: 700; background: rgba(239, 68, 68, 0.2); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.4);">📈 機構戰術進攻 [防禦減權 50%]</span>
                     <span style="font-size: 11px; padding: 3px 8px; border-radius: 4px; font-weight: 700; background: rgba(129, 140, 248, 0.18); color: #818cf8; border: 1px solid rgba(129, 140, 248, 0.45);" title="日震幅 5.2% 兼具動能空間與法人鎖碼；早盤帶量可當沖套現，亦可留底倉達 +1.2R 轉保本抱波段">💎 雙軌兼備 (日震幅 5.2%)</span>
                     
                     <span style="font-size: 11px; padding: 3px 8px; border-radius: 4px; font-weight: 700; background: rgba(168, 85, 247, 0.2); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.45);" title="供應鏈角色：單一板塊 (AI伺服器與代工)｜🔥 強勢吸金共振｜">🌐 同步共振集群 #5 (同步共振)</span>
@@ -2457,7 +2457,7 @@
                     <span style="font-size: 11px; padding: 3px 8px; border-radius: 4px; font-weight: 700; background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4);">🔥 機構加碼</span>
                     
                     <span style="font-size: 11px; padding: 3px 8px; border-radius: 4px; font-weight: 700; background: rgba(16, 185, 129, 0.2); color: #818cf8; border: 1px solid rgba(16, 185, 129, 0.4);" title="同板塊獲法人資金同步鎖碼 (-29.6億)，具備板塊集群攻防優勢！">🏛️ 族群共振 (AI伺服器與代工 5檔)</span>
-                    <span style="font-size: 11px; padding: 3px 8px; border-radius: 4px; font-weight: 700; background: rgba(16, 185, 129, 0.2); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.4);">🎯 建議配置權重: 8.1%</span>
+                    <span style="font-size: 11px; padding: 3px 8px; border-radius: 4px; font-weight: 700; background: rgba(16, 185, 129, 0.2); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.4);">🎯 建議配置權重: 4.5%</span>
                     <span style="font-size: 11px; padding: 3px 8px; border-radius: 4px; font-weight: 700; background: rgba(16, 185, 129, 0.25); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.5);">🟢 法人當日進場 +8.0張 (+0.8%)</span>
                     <span style="font-size: 11px; padding: 3px 8px; border-radius: 4px; font-weight: 700; background: rgba(56, 189, 248, 0.2); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.4);" title="八大官股5日累計: -41.4張">🏛️ 官股護盤 +9.9張</span>
                     <span style="font-size: 11px; padding: 3px 8px; border-radius: 4px; font-weight: 700; background: rgba(59, 130, 246, 0.2); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.4);">營收YoY +30.0%</span>
@@ -2538,31 +2538,31 @@
             <div class="execution-box box-long">
                 <div class="exec-title">
                     <span>⚡ 模組 3：籌碼密集區精準定價與風控指示 (避免追高雙巴)</span>
-                    <span class="rr-tag">風報比 1 : 3.5</span>
+                    <span class="rr-tag">風報比 1 : 3.21</span>
                 </div>
                 <div style="font-size: 12px; margin-bottom: 10px; color: #cbd5e1; background: rgba(16, 185, 129, 0.08); padding: 8px 12px; border-radius: 6px; border-left: 3px solid #10b981; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;">
-                    <div><strong>💼 投行部位指引：</strong>建議進攻配置 8.1% (波動平準 0.75) ｜ 主題戰術衛星 ｜ 🏛️ 法人波段底倉: <strong style="color: #38bdf8;">+693.0張</strong> ｜ 🎯 當日實質敲進: <strong style="color: #10b981;">+8.0張</strong> ｜ 產業: <span style="background: rgba(99,102,241,0.15); color: #818cf8; padding: 1px 6px; border-radius: 4px;">電腦週邊</span></div>
+                    <div><strong>💼 投行部位指引：</strong>建議進攻配置 4.5% (波動平準 0.75) ｜ 主題戰術衛星 ｜ 🏛️ 法人波段底倉: <strong style="color: #38bdf8;">+693.0張</strong> ｜ 🎯 當日實質敲進: <strong style="color: #10b981;">+8.0張</strong> ｜ 產業: <span style="background: rgba(99,102,241,0.15); color: #818cf8; padding: 1px 6px; border-radius: 4px;">電腦週邊</span></div>
                     <div style="color: #94a3b8; font-family: monospace;">建議安全容量: <strong style="color: #38bdf8;">555萬元</strong> (24日均量: 1.1億)</div>
                 </div>
                 <div class="exec-grid">
                     <div class="exec-col">
                         <span class="exec-label">🎯 密集區進場點 (避免雙巴)</span>
                         <span class="exec-val text-bull">130.00 元</span>
-                        <span class="exec-sub">次日建議限價掛單: 129.23元 (現價 130.00元) ｜ 守關鍵防守位 126.65元</span>
+                        <span class="exec-sub">次日建議限價掛單: 129.23元 (現價 130.00元) ｜ 守關鍵防守位 125.15元</span>
                     </div>
                     <div class="exec-col">
                         <span class="exec-label">🛑 密集區防守停損</span>
-                        <span class="exec-val text-bear">126.65 元</span>
-                        <span class="exec-sub">最大回撤 -2.6%</span>
+                        <span class="exec-val text-bear">125.15 元</span>
+                        <span class="exec-sub">最大回撤 -3.7%</span>
                     </div>
                     <div class="exec-col">
                         <span class="exec-label">🏆 波段停利目標</span>
-                        <span class="exec-val text-bull">141.72 元</span>
-                        <span class="exec-sub">預期利潤 +9.0%</span>
+                        <span class="exec-val text-bull">145.56 元</span>
+                        <span class="exec-sub">預期利潤 +12.0%</span>
                     </div>
                 </div>
                 <div class="exec-warning">
-                    ⚠️ <strong>離場警示：</strong>收盤失守關鍵防守位 (126.65元) 或 法人連續調節且波段籌碼翻空即刻紀律出場
+                    ⚠️ <strong>離場警示：</strong>跌破初始防守 (125.15元) 停損；突破目標 (145.56元) 啟動移動停利（沿後續 K 棒低點上移，不低於進場 K 低點）
                 </div>
             </div>
 
@@ -2733,31 +2733,31 @@
         <div class="tracker-stats-grid">
             <div class="t-stat-card">
                 <span class="t-stat-label">🎯 累積追蹤樣本</span>
-                <span class="t-stat-val" style="color: var(--text-primary);">33 <span style="font-size: 13px; font-weight: normal; color: var(--text-muted);">筆 (監控 6 檔)</span></span>
+                <span class="t-stat-val" style="color: var(--text-primary);">33 <span style="font-size: 13px; font-weight: normal; color: var(--text-muted);">筆 (監控 16 檔)</span></span>
             </div>
             <div class="t-stat-card">
                 <span class="t-stat-label">🌟 核心重壓勝率 (Tier 1)</span>
-                <span class="t-stat-val" style="color: #f59e0b;">30.0% <span style="font-size: 12px; font-weight: normal; color: var(--text-muted);">(3勝/10結案)</span></span>
+                <span class="t-stat-val" style="color: #f59e0b;">12.5% <span style="font-size: 12px; font-weight: normal; color: var(--text-muted);">(1勝/8結案)</span></span>
             </div>
             <div class="t-stat-card">
                 <span class="t-stat-label">🏆 全策略已結案勝率</span>
-                <span class="t-stat-val" style="color: #38bdf8;">51.9% <span style="font-size: 11px; font-weight: normal; color: var(--text-muted);">(14勝/27結案 ｜ 防禦不敗率 70.4%)</span></span>
+                <span class="t-stat-val" style="color: #38bdf8;">29.4% <span style="font-size: 11px; font-weight: normal; color: var(--text-muted);">(5勝/17結案 ｜ 防禦不敗率 29.4%)</span></span>
             </div>
             <div class="t-stat-card">
                 <span class="t-stat-label">⚖️ 實質平均賺賠比</span>
-                <span class="t-stat-val" style="color: #ec4899;">1.71 : 1 <span style="font-size: 12px; font-weight: normal; color: var(--text-muted);">(+4.3% / -2.5%)</span></span>
+                <span class="t-stat-val" style="color: #ec4899;">0.96 : 1 <span style="font-size: 12px; font-weight: normal; color: var(--text-muted);">(+5.8% / -6.1%)</span></span>
             </div>
             <div class="t-stat-card">
                 <span class="t-stat-label">💼 實質投組淨值貢獻 (NAV)</span>
-                <span class="t-stat-val" style="color: #ef4444;">+2.14% <span style="font-size: 12px; font-weight: normal; color: var(--text-muted);">(實現 +1.38%)</span></span>
+                <span class="t-stat-val" style="color: #10b981;">-1.64% <span style="font-size: 12px; font-weight: normal; color: var(--text-muted);">(實現 -5.87%)</span></span>
             </div>
             <div class="t-stat-card">
                 <span class="t-stat-label">🛡️ 投組回撤防禦水線</span>
-                <span class="t-stat-val" style="color: #10b981;">-1.23% <span style="font-size: 12px; font-weight: normal; color: var(--text-muted);">(🟢 正常推進模式)</span></span>
+                <span class="t-stat-val" style="color: #f59e0b;">-4.75% <span style="font-size: 12px; font-weight: normal; color: var(--text-muted);">(🟡 一級降槓桿 (倉位減半))</span></span>
             </div>
             <div class="t-stat-card">
                 <span class="t-stat-label">📈 策略標的總報酬</span>
-                <span class="t-stat-val" style="color: #ef4444;">+27.74% <span style="font-size: 12px; font-weight: normal; color: var(--text-muted);">(未實現均 +0.8%)</span></span>
+                <span class="t-stat-val" style="color: #10b981;">-43.88% <span style="font-size: 12px; font-weight: normal; color: var(--text-muted);">(未實現均 +2.6%)</span></span>
             </div>
         </div>
 
@@ -2765,11 +2765,11 @@
         <div class="tracker-filter-bar">
             <span style="font-size: 13px; color: var(--text-secondary); margin-right: 4px;">🏷️ 生命狀態快篩：</span>
             <button class="t-filter-btn active" data-status="ALL" onclick="filterTrackerStatus('ALL', this)">全部紀錄 (33)</button>
-            <button class="t-filter-btn" data-status="HOLDING" onclick="filterTrackerStatus('HOLDING', this)">🔵 持倉監控中 (6)</button>
-            <button class="t-filter-btn" data-status="TRAILING_TP" onclick="filterTrackerStatus('TRAILING_TP', this)">🚀 移動停利 (14)</button>
+            <button class="t-filter-btn" data-status="HOLDING" onclick="filterTrackerStatus('HOLDING', this)">🔵 持倉監控中 (16)</button>
+            <button class="t-filter-btn" data-status="TRAILING_TP" onclick="filterTrackerStatus('TRAILING_TP', this)">🚀 移動停利 (5)</button>
             <button class="t-filter-btn" data-status="TAKE_PROFIT" onclick="filterTrackerStatus('TAKE_PROFIT', this)">🟢 達標停利 (0)</button>
-            <button class="t-filter-btn" data-status="BREAK_EVEN" onclick="filterTrackerStatus('BREAK_EVEN', this)">⚪ 保本出場 (5)</button>
-            <button class="t-filter-btn" data-status="STOP_LOSS" onclick="filterTrackerStatus('STOP_LOSS', this)">🔴 觸及停損 (8)</button>
+            <button class="t-filter-btn" data-status="BREAK_EVEN" onclick="filterTrackerStatus('BREAK_EVEN', this)">⚪ 保本出場 (0)</button>
+            <button class="t-filter-btn" data-status="STOP_LOSS" onclick="filterTrackerStatus('STOP_LOSS', this)">🔴 觸及停損 (12)</button>
             <button class="t-filter-btn" data-status="TIME_STOP" onclick="filterTrackerStatus('TIME_STOP', this)">⏱️ 時間停損 (0)</button>
         </div>
 
@@ -2880,7 +2880,7 @@
             <td style="font-family:monospace; color:#38bdf8; font-weight:700;">+8,721.0張</td>
             <td style="font-family:monospace; color:#10b981; font-weight:700;">+993.0張</td>
             <td style="font-family:monospace; color:var(--accent-cyan); font-weight:700;">1786.19 元</td>
-            <td style="font-family:monospace; color:#f87171;">1723.77 元</td>
+            <td style="font-family:monospace; color:#f87171;">1683.12 元</td>
             <td><span style="font-size: 11px; padding: 2px 6px; border-radius: 4px; font-weight: 700; background: rgba(129, 140, 248, 0.18); color: #818cf8; border: 1px solid rgba(129, 140, 248, 0.45);" title="日震幅 6.9% 兼具動能空間與法人鎖碼；早盤帶量可當沖套現，亦可留底倉達 +1.2R 轉保本抱波段">💎 雙軌兼備</span></td>
             <td><span class="pos-tier-badge pos-tier-low">🟢 主題蓄勢</span><span class='badge-sweep' style='font-size:10px; margin-left:4px;'>⚡破底翻</span></td>
             <td>
@@ -2908,7 +2908,7 @@
             <td style="font-family:monospace; color:#38bdf8; font-weight:700;">+44,666.0張</td>
             <td style="font-family:monospace; color:#10b981; font-weight:700;">-2,577.0張</td>
             <td style="font-family:monospace; color:var(--accent-cyan); font-weight:700;">256.87 元</td>
-            <td style="font-family:monospace; color:#f87171;">259.28 元</td>
+            <td style="font-family:monospace; color:#f87171;">247.81 元</td>
             <td><span style="font-size: 11px; padding: 2px 6px; border-radius: 4px; font-weight: 700; background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.45);" title="日震幅 7.9% 動能活絡且量能充足；建議於 11:30 前或達標 +1.2R 時獲利了結，不建議隔夜留倉">⚡ 當沖首選</span></td>
             <td><span class="pos-tier-badge pos-tier-low">🟢 主題蓄勢</span></td>
             <td>
@@ -2936,7 +2936,7 @@
             <td style="font-family:monospace; color:#38bdf8; font-weight:700;">+3,322.0張</td>
             <td style="font-family:monospace; color:#10b981; font-weight:700;">-11.0張</td>
             <td style="font-family:monospace; color:var(--accent-cyan); font-weight:700;">3902.50 元</td>
-            <td style="font-family:monospace; color:#f87171;">3822.00 元</td>
+            <td style="font-family:monospace; color:#f87171;">3570.83 元</td>
             <td><span style="font-size: 11px; padding: 2px 6px; border-radius: 4px; font-weight: 700; background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.45);" title="日震幅 8.1% 動能活絡且量能充足；建議於 11:30 前或達標 +1.2R 時獲利了結，不建議隔夜留倉">⚡ 當沖首選</span></td>
             <td><span class="pos-tier-badge pos-tier-low">🟢 主題蓄勢</span><span class='badge-sweep' style='font-size:10px; margin-left:4px;'>⚡破底翻</span></td>
             <td>
@@ -2964,7 +2964,7 @@
             <td style="font-family:monospace; color:#38bdf8; font-weight:700;">+7,442.0張</td>
             <td style="font-family:monospace; color:#10b981; font-weight:700;">-204.0張</td>
             <td style="font-family:monospace; color:var(--accent-cyan); font-weight:700;">157.98 元</td>
-            <td style="font-family:monospace; color:#f87171;">152.32 元</td>
+            <td style="font-family:monospace; color:#f87171;">153.02 元</td>
             <td><span style="font-size: 11px; padding: 2px 6px; border-radius: 4px; font-weight: 700; background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.45);" title="日震幅 7.5% 動能活絡且量能充足；建議於 11:30 前或達標 +1.2R 時獲利了結，不建議隔夜留倉">⚡ 當沖首選</span></td>
             <td><span class="pos-tier-badge pos-tier-low">🟢 主題蓄勢</span><span class='badge-sweep' style='font-size:10px; margin-left:4px;'>⚡破底翻</span></td>
             <td>
@@ -2992,7 +2992,7 @@
             <td style="font-family:monospace; color:#38bdf8; font-weight:700;">+32,826.0張</td>
             <td style="font-family:monospace; color:#10b981; font-weight:700;">+1,035.0張</td>
             <td style="font-family:monospace; color:var(--accent-cyan); font-weight:700;">298.19 元</td>
-            <td style="font-family:monospace; color:#f87171;">287.45 元</td>
+            <td style="font-family:monospace; color:#f87171;">284.15 元</td>
             <td><span style="font-size: 11px; padding: 2px 6px; border-radius: 4px; font-weight: 700; background: rgba(129, 140, 248, 0.18); color: #818cf8; border: 1px solid rgba(129, 140, 248, 0.45);" title="日震幅 5.2% 兼具動能空間與法人鎖碼；早盤帶量可當沖套現，亦可留底倉達 +1.2R 轉保本抱波段">💎 雙軌兼備</span></td>
             <td><span class="pos-tier-badge pos-tier-low">🟢 主題蓄勢</span><span class='badge-sweep' style='font-size:10px; margin-left:4px;'>⚡破底翻</span></td>
             <td>
@@ -3020,7 +3020,7 @@
             <td style="font-family:monospace; color:#38bdf8; font-weight:700;">+2,826.0張</td>
             <td style="font-family:monospace; color:#10b981; font-weight:700;">+461.0張</td>
             <td style="font-family:monospace; color:var(--accent-cyan); font-weight:700;">81.74 元</td>
-            <td style="font-family:monospace; color:#f87171;">80.06 元</td>
+            <td style="font-family:monospace; color:#f87171;">76.01 元</td>
             <td><span style="font-size: 11px; padding: 2px 6px; border-radius: 4px; font-weight: 700; background: rgba(129, 140, 248, 0.18); color: #818cf8; border: 1px solid rgba(129, 140, 248, 0.45);" title="日震幅 4.8% 兼具動能空間與法人鎖碼；早盤帶量可當沖套現，亦可留底倉達 +1.2R 轉保本抱波段">💎 雙軌兼備</span></td>
             <td><span class="pos-tier-badge pos-tier-low">🟢 主題蓄勢</span><span class='badge-sweep' style='font-size:10px; margin-left:4px;'>⚡破底翻</span></td>
             <td>
@@ -3048,7 +3048,7 @@
             <td style="font-family:monospace; color:#38bdf8; font-weight:700;">+7,044.0張</td>
             <td style="font-family:monospace; color:#10b981; font-weight:700;">-985.0張</td>
             <td style="font-family:monospace; color:var(--accent-cyan); font-weight:700;">365.32 元</td>
-            <td style="font-family:monospace; color:#f87171;">368.63 元</td>
+            <td style="font-family:monospace; color:#f87171;">363.94 元</td>
             <td><span style="font-size: 11px; padding: 2px 6px; border-radius: 4px; font-weight: 700; background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.45);" title="日震幅 7.8% 動能活絡且量能充足；建議於 11:30 前或達標 +1.2R 時獲利了結，不建議隔夜留倉">⚡ 當沖首選</span></td>
             <td><span class="pos-tier-badge pos-tier-low">🟢 主題蓄勢</span></td>
             <td>
@@ -3076,7 +3076,7 @@
             <td style="font-family:monospace; color:#38bdf8; font-weight:700;">+1,788.0張</td>
             <td style="font-family:monospace; color:#10b981; font-weight:700;">+41.0張</td>
             <td style="font-family:monospace; color:var(--accent-cyan); font-weight:700;">1478.08 元</td>
-            <td style="font-family:monospace; color:#f87171;">1430.52 元</td>
+            <td style="font-family:monospace; color:#f87171;">1385.21 元</td>
             <td><span style="font-size: 11px; padding: 2px 6px; border-radius: 4px; font-weight: 700; background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.45);" title="日震幅 8.7% 動能活絡且量能充足；建議於 11:30 前或達標 +1.2R 時獲利了結，不建議隔夜留倉">⚡ 當沖首選</span></td>
             <td><span class="pos-tier-badge pos-tier-low">🟢 主題蓄勢</span></td>
             <td>
@@ -3104,7 +3104,7 @@
             <td style="font-family:monospace; color:#38bdf8; font-weight:700;">+262.0張</td>
             <td style="font-family:monospace; color:#10b981; font-weight:700;">-24.0張</td>
             <td style="font-family:monospace; color:var(--accent-cyan); font-weight:700;">366.28 元</td>
-            <td style="font-family:monospace; color:#f87171;">358.95 元</td>
+            <td style="font-family:monospace; color:#f87171;">356.71 元</td>
             <td><span style="font-size: 11px; padding: 2px 6px; border-radius: 4px; font-weight: 700; background: rgba(129, 140, 248, 0.18); color: #818cf8; border: 1px solid rgba(129, 140, 248, 0.45);" title="日震幅 5.3% 兼具動能空間與法人鎖碼；早盤帶量可當沖套現，亦可留底倉達 +1.2R 轉保本抱波段">💎 雙軌兼備</span></td>
             <td><span class="pos-tier-badge pos-tier-low">🟢 主題蓄勢</span></td>
             <td>
@@ -3132,7 +3132,7 @@
             <td style="font-family:monospace; color:#38bdf8; font-weight:700;">+2,652.0張</td>
             <td style="font-family:monospace; color:#10b981; font-weight:700;">+192.0張</td>
             <td style="font-family:monospace; color:var(--accent-cyan); font-weight:700;">223.90 元</td>
-            <td style="font-family:monospace; color:#f87171;">227.54 元</td>
+            <td style="font-family:monospace; color:#f87171;">218.52 元</td>
             <td><span style="font-size: 11px; padding: 2px 6px; border-radius: 4px; font-weight: 700; background: rgba(129, 140, 248, 0.18); color: #818cf8; border: 1px solid rgba(129, 140, 248, 0.45);" title="日震幅 3.8% 兼具動能空間與法人鎖碼；早盤帶量可當沖套現，亦可留底倉達 +1.2R 轉保本抱波段">💎 雙軌兼備</span></td>
             <td><span class="pos-tier-badge pos-tier-low">🟢 主題蓄勢</span><span class='badge-sweep' style='font-size:10px; margin-left:4px;'>⚡破底翻</span></td>
             <td>
@@ -3160,7 +3160,7 @@
             <td style="font-family:monospace; color:#38bdf8; font-weight:700;">+3,820.0張</td>
             <td style="font-family:monospace; color:#10b981; font-weight:700;">-282.0張</td>
             <td style="font-family:monospace; color:var(--accent-cyan); font-weight:700;">759.55 元</td>
-            <td style="font-family:monospace; color:#f87171;">768.77 元</td>
+            <td style="font-family:monospace; color:#f87171;">771.71 元</td>
             <td><span style="font-size: 11px; padding: 2px 6px; border-radius: 4px; font-weight: 700; background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.45);" title="日震幅 6.5% 動能活絡且量能充足；建議於 11:30 前或達標 +1.2R 時獲利了結，不建議隔夜留倉">⚡ 當沖首選</span></td>
             <td><span class="pos-tier-badge pos-tier-low">🟢 主題蓄勢</span></td>
             <td>
@@ -3188,7 +3188,7 @@
             <td style="font-family:monospace; color:#38bdf8; font-weight:700;">+3,486.0張</td>
             <td style="font-family:monospace; color:#10b981; font-weight:700;">+73.0張</td>
             <td style="font-family:monospace; color:var(--accent-cyan); font-weight:700;">199.09 元</td>
-            <td style="font-family:monospace; color:#f87171;">195.12 元</td>
+            <td style="font-family:monospace; color:#f87171;">195.81 元</td>
             <td><span style="font-size: 11px; padding: 2px 6px; border-radius: 4px; font-weight: 700; background: rgba(129, 140, 248, 0.18); color: #818cf8; border: 1px solid rgba(129, 140, 248, 0.45);" title="日震幅 4.1% 兼具動能空間與法人鎖碼；早盤帶量可當沖套現，亦可留底倉達 +1.2R 轉保本抱波段">💎 雙軌兼備</span></td>
             <td><span class="pos-tier-badge pos-tier-low">🟢 主題蓄勢</span><span class='badge-sweep' style='font-size:10px; margin-left:4px;'>⚡破底翻</span></td>
             <td>
@@ -3216,7 +3216,7 @@
             <td style="font-family:monospace; color:#38bdf8; font-weight:700;">+2,638.0張</td>
             <td style="font-family:monospace; color:#10b981; font-weight:700;">-71.0張</td>
             <td style="font-family:monospace; color:var(--accent-cyan); font-weight:700;">6795.79 元</td>
-            <td style="font-family:monospace; color:#f87171;">6546.52 元</td>
+            <td style="font-family:monospace; color:#f87171;">6150.00 元</td>
             <td><span style="font-size: 11px; padding: 2px 6px; border-radius: 4px; font-weight: 700; background: rgba(129, 140, 248, 0.18); color: #818cf8; border: 1px solid rgba(129, 140, 248, 0.45);" title="日震幅 8.5% 兼具動能空間與法人鎖碼；早盤帶量可當沖套現，亦可留底倉達 +1.2R 轉保本抱波段">💎 雙軌兼備</span></td>
             <td><span class="pos-tier-badge pos-tier-low">🟢 主題蓄勢</span></td>
             <td>
@@ -3244,7 +3244,7 @@
             <td style="font-family:monospace; color:#38bdf8; font-weight:700;">+51,145.0張</td>
             <td style="font-family:monospace; color:#10b981; font-weight:700;">+8,623.0張</td>
             <td style="font-family:monospace; color:var(--accent-cyan); font-weight:700;">61.49 元</td>
-            <td style="font-family:monospace; color:#f87171;">60.31 元</td>
+            <td style="font-family:monospace; color:#f87171;">59.85 元</td>
             <td><span style="font-size: 11px; padding: 2px 6px; border-radius: 4px; font-weight: 700; background: rgba(16, 185, 129, 0.18); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.45);" title="日震幅 2.7% 走勢穩健、上方無重大籌碼阻力；不宜短線當沖，建議沿短期均線抱 3~10 天波段">🌊 波段波濤</span></td>
             <td><span class="pos-tier-badge pos-tier-low">🟢 主題蓄勢</span><span class='badge-sweep' style='font-size:10px; margin-left:4px;'>⚡破底翻</span></td>
             <td>
@@ -3272,7 +3272,7 @@
             <td style="font-family:monospace; color:#38bdf8; font-weight:700;">+2,824.0張</td>
             <td style="font-family:monospace; color:#10b981; font-weight:700;">-68.0張</td>
             <td style="font-family:monospace; color:var(--accent-cyan); font-weight:700;">175.42 元</td>
-            <td style="font-family:monospace; color:#f87171;">170.58 元</td>
+            <td style="font-family:monospace; color:#f87171;">172.04 元</td>
             <td><span style="font-size: 11px; padding: 2px 6px; border-radius: 4px; font-weight: 700; background: rgba(129, 140, 248, 0.18); color: #818cf8; border: 1px solid rgba(129, 140, 248, 0.45);" title="日震幅 3.9% 兼具動能空間與法人鎖碼；早盤帶量可當沖套現，亦可留底倉達 +1.2R 轉保本抱波段">💎 雙軌兼備</span></td>
             <td><span class="pos-tier-badge pos-tier-low">🟢 主題蓄勢</span></td>
             <td>
@@ -3300,7 +3300,7 @@
             <td style="font-family:monospace; color:#38bdf8; font-weight:700;">+336.0張</td>
             <td style="font-family:monospace; color:#10b981; font-weight:700;">+1,079.0張</td>
             <td style="font-family:monospace; color:var(--accent-cyan); font-weight:700;">91.36 元</td>
-            <td style="font-family:monospace; color:#f87171;">89.36 元</td>
+            <td style="font-family:monospace; color:#f87171;">86.32 元</td>
             <td><span style="font-size: 11px; padding: 2px 6px; border-radius: 4px; font-weight: 700; background: rgba(129, 140, 248, 0.18); color: #818cf8; border: 1px solid rgba(129, 140, 248, 0.45);" title="日震幅 3.4% 兼具動能空間與法人鎖碼；早盤帶量可當沖套現，亦可留底倉達 +1.2R 轉保本抱波段">💎 雙軌兼備</span></td>
             <td><span class="pos-tier-badge pos-tier-low">🟢 主題蓄勢</span><span class='badge-sweep' style='font-size:10px; margin-left:4px;'>⚡破底翻</span></td>
             <td>
@@ -3328,7 +3328,7 @@
             <td style="font-family:monospace; color:#38bdf8; font-weight:700;">+6,773.0張</td>
             <td style="font-family:monospace; color:#10b981; font-weight:700;">-23.0張</td>
             <td style="font-family:monospace; color:var(--accent-cyan); font-weight:700;">1369.43 元</td>
-            <td style="font-family:monospace; color:#f87171;">1360.88 元</td>
+            <td style="font-family:monospace; color:#f87171;">1359.58 元</td>
             <td><span style="font-size: 11px; padding: 2px 6px; border-radius: 4px; font-weight: 700; background: rgba(129, 140, 248, 0.18); color: #818cf8; border: 1px solid rgba(129, 140, 248, 0.45);" title="日震幅 5.7% 兼具動能空間與法人鎖碼；早盤帶量可當沖套現，亦可留底倉達 +1.2R 轉保本抱波段">💎 雙軌兼備</span></td>
             <td><span class="pos-tier-badge pos-tier-low">🟢 主題蓄勢</span></td>
             <td>
@@ -3356,7 +3356,7 @@
             <td style="font-family:monospace; color:#38bdf8; font-weight:700;">+3,982.0張</td>
             <td style="font-family:monospace; color:#10b981; font-weight:700;">+201.0張</td>
             <td style="font-family:monospace; color:var(--accent-cyan); font-weight:700;">95.14 元</td>
-            <td style="font-family:monospace; color:#f87171;">96.45 元</td>
+            <td style="font-family:monospace; color:#f87171;">96.69 元</td>
             <td><span style="font-size: 11px; padding: 2px 6px; border-radius: 4px; font-weight: 700; background: rgba(129, 140, 248, 0.18); color: #818cf8; border: 1px solid rgba(129, 140, 248, 0.45);" title="日震幅 6.2% 兼具動能空間與法人鎖碼；早盤帶量可當沖套現，亦可留底倉達 +1.2R 轉保本抱波段">💎 雙軌兼備</span></td>
             <td><span class="pos-tier-badge pos-tier-low">🟢 主題蓄勢</span><span class='badge-sweep' style='font-size:10px; margin-left:4px;'>⚡破底翻</span></td>
             <td>
@@ -3384,7 +3384,7 @@
             <td style="font-family:monospace; color:#38bdf8; font-weight:700;">+2,515.0張</td>
             <td style="font-family:monospace; color:#10b981; font-weight:700;">+137.0張</td>
             <td style="font-family:monospace; color:var(--accent-cyan); font-weight:700;">371.02 元</td>
-            <td style="font-family:monospace; color:#f87171;">360.03 元</td>
+            <td style="font-family:monospace; color:#f87171;">341.83 元</td>
             <td><span style="font-size: 11px; padding: 2px 6px; border-radius: 4px; font-weight: 700; background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.45);" title="日震幅 6.5% 動能活絡且量能充足；建議於 11:30 前或達標 +1.2R 時獲利了結，不建議隔夜留倉">⚡ 當沖首選</span></td>
             <td><span class="pos-tier-badge pos-tier-low">🟢 主題蓄勢</span><span class='badge-sweep' style='font-size:10px; margin-left:4px;'>⚡破底翻</span></td>
             <td>
@@ -3412,7 +3412,7 @@
             <td style="font-family:monospace; color:#38bdf8; font-weight:700;">+4,139.0張</td>
             <td style="font-family:monospace; color:#10b981; font-weight:700;">-195.0張</td>
             <td style="font-family:monospace; color:var(--accent-cyan); font-weight:700;">628.90 元</td>
-            <td style="font-family:monospace; color:#f87171;">620.75 元</td>
+            <td style="font-family:monospace; color:#f87171;">626.42 元</td>
             <td><span style="font-size: 11px; padding: 2px 6px; border-radius: 4px; font-weight: 700; background: rgba(129, 140, 248, 0.18); color: #818cf8; border: 1px solid rgba(129, 140, 248, 0.45);" title="日震幅 5.7% 兼具動能空間與法人鎖碼；早盤帶量可當沖套現，亦可留底倉達 +1.2R 轉保本抱波段">💎 雙軌兼備</span></td>
             <td><span class="pos-tier-badge pos-tier-low">🟢 主題蓄勢</span></td>
             <td>
@@ -3535,7 +3535,7 @@
             <div class="execution-box box-short">
                 <div class="exec-title">
                     <span>⚡ 模組 3：籌碼密集區遇阻放空與風控指示</span>
-                    <span class="rr-tag">風報比 1 : 3.5</span>
+                    <span class="rr-tag">風報比 1 : 3.27</span>
                 </div>
                 <div style="font-size: 12px; margin-bottom: 10px; color: #cbd5e1; background: rgba(239, 68, 68, 0.08); padding: 8px 12px; border-radius: 6px; border-left: 3px solid #ef4444; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;">
                     <div><strong>🛡️ 券源閘門：</strong><strong style="color: #10b981;">🟢 券源充裕</strong> <small style="color: #94a3b8;">(券資比: 0.8%)</small> ｜ 🏛️ 當日法人出脫: <strong style="color: #ef4444;">-824.0張</strong> ｜ 回補天數: <strong style="color: #38bdf8;">1.6日</strong> ｜ 產業: <span style="background: rgba(99,102,241,0.15); color: #818cf8; padding: 1px 6px; border-radius: 4px;">半導體業</span></div>
@@ -3549,17 +3549,17 @@
                     </div>
                     <div class="exec-col">
                         <span class="exec-label">🛑 密集區防守停損</span>
-                        <span class="exec-val text-bear">532.12 元</span>
+                        <span class="exec-val text-bear">532.19 元</span>
                         <span class="exec-sub">停損空間 +3.5%</span>
                     </div>
                     <div class="exec-col">
                         <span class="exec-label">🏆 空單回補目標</span>
-                        <span class="exec-val text-bull">450.58 元</span>
-                        <span class="exec-sub">回補利潤 -12.3%</span>
+                        <span class="exec-val text-bull">454.44 元</span>
+                        <span class="exec-sub">回補利潤 -11.6%</span>
                     </div>
                 </div>
                 <div class="exec-warning">
-                    ⚠️ <strong>空單出場警示：</strong>盤中強勢站回關鍵防守位 (532.12元) 即無條件空單停損
+                    ⚠️ <strong>空單出場警示：</strong>漲破初始防守 (532.19元) 停損；跌破目標 (454.44元) 啟動移動停利（沿後續 K 棒高點下移，不高於進場 K 高點）
                 </div>
             </div>
 
@@ -4890,7 +4890,7 @@
         
         <!-- Footer -->
         <div class="footer">
-            TW-Stock Quantitative Research System • 100% 離線純自給自足 (純 SVG 向量圖形) • 產出時間: 2026-12-31 10:53:13
+            TW-Stock Quantitative Research System • 100% 離線純自給自足 (純 SVG 向量圖形) • 產出時間: 2026-12-31 11:13:51
         </div>
     </div>
 
@@ -5016,7 +5016,7 @@
             });
         }
         function copyPlan() {
-            const text = "【台股投行機構 3 模組實戰計畫】基準日: 2026-12-30\n============================================================\n[模組 1: 市場狀態] 做空狀態 (Risk-Off / Short Regime) | 總曝險上限: 0% (全面防禦避險 / 啟動放空)\n市場季線寬度: 25.26% | 加權維持率: 159.36% | 櫃買維持率: 156.75%\n大盤融資金額: 加權 4,202.69億 (+17.46億) | 櫃買 1,334.33億 (+20.06億)\nTX 特法結構: 前五大 +25,981口 (近月 +26,398 / 遠月 -417)\n外資期貨淨空單: -104,552口 (-8,195.19億元)\n[溫度計與聯動配置] 評分: 42.9分 (空方主導 (Bearish)) | 聯動: 機構核心/衛星部位配置模式 (核心 48% ｜ 衛星 36% ｜ 避險 16%) | 認購佔比: 76.9%\n\n🟢【做多標的池 (共 1 檔 ｜ Volume Profile 密集區定價 + 權證嚴選推薦)】\n#1 6206 飛捷 [📈 機構戰術進攻 [防禦減權 90%] 權重 8%] | [🟡 中位階 (50%)] 現價: 130.00 | 密集區進場: 130.00 | 停損: 126.65 (-2.6%) | 目標: 141.72 (+9.0%) | POC: 129.23 | 首選權證: 048832 飛捷永豐66購01(差槓比0.378%, 槓桿3.07x, 天數180天)\n\n🔴【反向做空標的池 (共 1 檔 ｜ Volume Profile 破位定價 + 權證嚴選推薦)】\n#1 3711 日月光投控 | [🟢 低位階 (21%)] 現價: 514.00 | 密集區放空: 514.00 | 停損: 532.12 (+3.5%) | 回補: 450.58 (-12.3%) | POC: 521.76 | 首選權證: 05393T 日月光台新65售06(差槓比0.142%, 槓桿1.9x, 天數138天)\n=============================================================";
+            const text = "【台股投行機構 3 模組實戰計畫】基準日: 2026-12-30\n============================================================\n[模組 1: 市場狀態] 做空狀態 (Risk-Off / Short Regime) | 總曝險上限: 0% (全面防禦避險 / 啟動放空)\n市場季線寬度: 25.26% | 加權維持率: 159.36% | 櫃買維持率: 156.75%\n大盤融資金額: 加權 4,202.69億 (+17.46億) | 櫃買 1,334.33億 (+20.06億)\nTX 特法結構: 前五大 +25,981口 (近月 +26,398 / 遠月 -417)\n外資期貨淨空單: -104,552口 (-8,195.19億元)\n[溫度計與聯動配置] 評分: 42.9分 (空方主導 (Bearish)) | 聯動: 機構核心/衛星部位配置模式 (核心 48% ｜ 衛星 36% ｜ 避險 16%) | 認購佔比: 76.9%\n\n🟢【做多標的池 (共 1 檔 ｜ Volume Profile 密集區定價 + 權證嚴選推薦)】\n#1 6206 飛捷 [📈 機構戰術進攻 [防禦減權 50%] 權重 4%] | [🟡 中位階 (50%)] 現價: 130.00 | 密集區進場: 130.00 | 停損: 125.15 (-3.7%) | 目標: 145.56 (+12.0%) | POC: 129.23 | 首選權證: 048832 飛捷永豐66購01(差槓比0.378%, 槓桿3.07x, 天數180天)\n\n🔴【反向做空標的池 (共 1 檔 ｜ Volume Profile 破位定價 + 權證嚴選推薦)】\n#1 3711 日月光投控 | [🟢 低位階 (21%)] 現價: 514.00 | 密集區放空: 514.00 | 停損: 532.19 (+3.5%) | 回補: 454.44 (-11.6%) | POC: 521.76 | 首選權證: 05393T 日月光台新65售06(差槓比0.142%, 槓桿1.9x, 天數138天)\n=============================================================";
             if (navigator.clipboard && window.isSecureContext) {
                 navigator.clipboard.writeText(text).then(function() {
                     alert("✓ 今日多空作戰計畫 (含權證分析) 已成功複製至剪貼簿！可直接貼至 Line 或 筆記本。");
@@ -5119,7 +5119,7 @@
 
     <!-- Portfolio Lifecycle Client-Side Virtual Pagination Engine -->
     <script>
-        const RAW_TRACKER_DATA = [{"id": 33, "stock_id": "3711", "stock_name": "日月光投控", "market": "TWSE", "action": "SHORT", "entry_date": "2026-12-30", "entry_price": 514.0, "stop_loss": 532.12, "take_profit": 450.58, "rr_ratio": 3.5, "tier_badge": "📉 機構破位對沖 (Tier 1)", "status": "HOLDING", "close_date": null, "close_price": null, "realized_pnl_pct": 0.0, "holding_days": 0, "current_price": 514.0, "unrealized_pnl_pct": 0.0, "stage1_locked": false, "allocation_weight_pct": 12.0, "nav_contrib": 0.0, "trailing_locked": false, "trailing_stop_price": 0.0}, {"id": 32, "stock_id": "6206", "stock_name": "飛捷", "market": "TWSE", "action": "LONG", "entry_date": "2026-12-30", "entry_price": 130.0, "stop_loss": 126.65, "take_profit": 141.72, "rr_ratio": 3.5, "tier_badge": "📈 機構戰術進攻 [防禦減權 90%]", "status": "HOLDING", "close_date": null, "close_price": null, "realized_pnl_pct": 0.0, "holding_days": 0, "current_price": 130.0, "unrealized_pnl_pct": 0.0, "stage1_locked": false, "allocation_weight_pct": 8.1, "nav_contrib": 0.0, "trailing_locked": false, "trailing_stop_price": 0.0}, {"id": 31, "stock_id": "4977", "stock_name": "眾達-KY", "market": "TWSE", "action": "SHORT", "entry_date": "2026-12-29", "entry_price": 141.5, "stop_loss": 148.29, "take_profit": 117.74, "rr_ratio": 3.5, "tier_badge": "📉 機構破位對沖 (Tier 1)", "status": "HOLDING", "close_date": null, "close_price": null, "realized_pnl_pct": 0.0, "holding_days": 1, "current_price": 139.0, "unrealized_pnl_pct": 1.77, "stage1_locked": false, "allocation_weight_pct": 12.0, "nav_contrib": 0.21, "trailing_locked": false, "trailing_stop_price": 0.0}, {"id": 18, "stock_id": "4743", "stock_name": "合一", "market": "TPEX", "action": "LONG", "entry_date": "2026-12-24", "entry_price": 46.9, "stop_loss": 44.79, "take_profit": 54.28, "rr_ratio": 3.5, "tier_badge": "📈 機構戰術進攻 [防禦減權 90%]", "status": "HOLDING", "close_date": null, "close_price": null, "realized_pnl_pct": 0.0, "holding_days": 3, "current_price": 46.15, "unrealized_pnl_pct": -1.6, "stage1_locked": false, "allocation_weight_pct": 8.1, "nav_contrib": -0.13, "trailing_locked": false, "trailing_stop_price": 0.0}, {"id": 9, "stock_id": "6199", "stock_name": "天品", "market": "TPEX", "action": "LONG", "entry_date": "2026-12-23", "entry_price": 187.5, "stop_loss": 180.94, "take_profit": 210.46, "rr_ratio": 3.5, "tier_badge": "📈 機構戰術進攻 [防禦減權 64%]", "status": "HOLDING", "close_date": null, "close_price": null, "realized_pnl_pct": 0.0, "holding_days": 4, "current_price": 191.0, "unrealized_pnl_pct": 1.87, "stage1_locked": false, "allocation_weight_pct": 9.6, "nav_contrib": 0.18, "trailing_locked": false, "trailing_stop_price": 0.0}, {"id": 1, "stock_id": "2609", "stock_name": "陽明", "market": "TWSE", "action": "LONG", "entry_date": "2026-12-22", "entry_price": 60.8, "stop_loss": 58.67, "take_profit": 68.25, "rr_ratio": 3.5, "tier_badge": "🌟 機構核心重壓 [防禦減權 64%]", "status": "HOLDING", "close_date": null, "close_price": null, "realized_pnl_pct": 0.0, "holding_days": 5, "current_price": 62.5, "unrealized_pnl_pct": 2.8, "stage1_locked": false, "allocation_weight_pct": 18.0, "nav_contrib": 0.5, "trailing_locked": false, "trailing_stop_price": 0.0}, {"id": 30, "stock_id": "6206", "stock_name": "飛捷", "market": "TWSE", "action": "LONG", "entry_date": "2026-12-29", "entry_price": 130.5, "stop_loss": 126.65, "take_profit": 143.97, "rr_ratio": 3.5, "tier_badge": "📈 機構戰術進攻 [防禦減權 77%]", "status": "BREAK_EVEN", "close_date": "2026-12-30", "close_price": 130.5, "realized_pnl_pct": 0.0, "holding_days": 1, "current_price": 130.0, "unrealized_pnl_pct": -0.38, "stage1_locked": true, "allocation_weight_pct": 6.9, "nav_contrib": 0.0, "trailing_locked": false, "trailing_stop_price": 130.5}, {"id": 29, "stock_id": "6414", "stock_name": "樺漢", "market": "TWSE", "action": "LONG", "entry_date": "2026-12-29", "entry_price": 375.5, "stop_loss": 366.11, "take_profit": 408.36, "rr_ratio": 3.5, "tier_badge": "📈 機構戰術進攻 [防禦減權 77%]", "status": "TRAILING_TP", "close_date": "2026-12-30", "close_price": 395.49, "realized_pnl_pct": 5.32, "holding_days": 1, "current_price": 368.5, "unrealized_pnl_pct": -1.86, "stage1_locked": true, "allocation_weight_pct": 6.9, "nav_contrib": 0.37, "trailing_locked": true, "trailing_stop_price": 395.49}, {"id": 28, "stock_id": "6697", "stock_name": "東捷資訊", "market": "TPEX", "action": "LONG", "entry_date": "2026-12-28", "entry_price": 67.4, "stop_loss": 64.37, "take_profit": 78.01, "rr_ratio": 3.5, "tier_badge": "📈 機構戰術進攻 [防禦減權 90%]", "status": "TRAILING_TP", "close_date": "2026-12-29", "close_price": 69.88, "realized_pnl_pct": 3.68, "holding_days": 1, "current_price": 71.6, "unrealized_pnl_pct": 6.23, "stage1_locked": true, "allocation_weight_pct": 8.1, "nav_contrib": 0.3, "trailing_locked": true, "trailing_stop_price": 69.88}, {"id": 27, "stock_id": "5243", "stock_name": "乙盛-KY", "market": "TWSE", "action": "SHORT", "entry_date": "2026-12-28", "entry_price": 71.5, "stop_loss": 74.93, "take_profit": 59.49, "rr_ratio": 3.5, "tier_badge": "📉 機構破位對沖 (Tier 1)", "status": "STOP_LOSS", "close_date": "2026-12-29", "close_price": 74.93, "realized_pnl_pct": -4.8, "holding_days": 1, "current_price": 78.6, "unrealized_pnl_pct": -9.93, "stage1_locked": false, "allocation_weight_pct": 12.0, "nav_contrib": -0.58, "trailing_locked": false, "trailing_stop_price": 0.0}, {"id": 26, "stock_id": "2454", "stock_name": "聯發科", "market": "TWSE", "action": "SHORT", "entry_date": "2026-12-28", "entry_price": 3475.0, "stop_loss": 3641.8, "take_profit": 2891.2, "rr_ratio": 3.5, "tier_badge": "📉 機構破位對沖 (Tier 1)", "status": "STOP_LOSS", "close_date": "2026-12-29", "close_price": 3641.8, "realized_pnl_pct": -4.8, "holding_days": 1, "current_price": 3675.0, "unrealized_pnl_pct": -5.76, "stage1_locked": false, "allocation_weight_pct": 12.0, "nav_contrib": -0.58, "trailing_locked": false, "trailing_stop_price": 0.0}, {"id": 25, "stock_id": "2059", "stock_name": "川湖", "market": "TWSE", "action": "SHORT", "entry_date": "2026-12-28", "entry_price": 5870.0, "stop_loss": 6057.27, "take_profit": 5214.55, "rr_ratio": 3.5, "tier_badge": "📉 機構破位對沖 (Tier 1)", "status": "STOP_LOSS", "close_date": "2026-12-29", "close_price": 6057.27, "realized_pnl_pct": -3.19, "holding_days": 1, "current_price": 6455.0, "unrealized_pnl_pct": -9.97, "stage1_locked": false, "allocation_weight_pct": 12.0, "nav_contrib": -0.38, "trailing_locked": false, "trailing_stop_price": 0.0}, {"id": 24, "stock_id": "2449", "stock_name": "京元電子", "market": "TWSE", "action": "SHORT", "entry_date": "2026-12-28", "entry_price": 160.5, "stop_loss": 168.2, "take_profit": 133.55, "rr_ratio": 3.5, "tier_badge": "📉 機構破位對沖 (Tier 1)", "status": "STOP_LOSS", "close_date": "2026-12-29", "close_price": 168.2, "realized_pnl_pct": -4.8, "holding_days": 1, "current_price": 171.0, "unrealized_pnl_pct": -6.54, "stage1_locked": false, "allocation_weight_pct": 12.0, "nav_contrib": -0.58, "trailing_locked": false, "trailing_stop_price": 0.0}, {"id": 23, "stock_id": "2453", "stock_name": "凌群", "market": "TWSE", "action": "LONG", "entry_date": "2026-12-28", "entry_price": 60.2, "stop_loss": 57.49, "take_profit": 69.69, "rr_ratio": 3.5, "tier_badge": "📈 機構戰術進攻 [防禦減權 90%]", "status": "TRAILING_TP", "close_date": "2026-12-29", "close_price": 65.83, "realized_pnl_pct": 9.35, "holding_days": 1, "current_price": 62.2, "unrealized_pnl_pct": 3.32, "stage1_locked": true, "allocation_weight_pct": 8.1, "nav_contrib": 0.76, "trailing_locked": true, "trailing_stop_price": 65.83}, {"id": 22, "stock_id": "6285", "stock_name": "啟碁", "market": "TWSE", "action": "LONG", "entry_date": "2026-12-28", "entry_price": 262.0, "stop_loss": 252.83, "take_profit": 294.09, "rr_ratio": 3.5, "tier_badge": "🌟 機構核心重壓 [防禦減權 90%]", "status": "BREAK_EVEN", "close_date": "2026-12-29", "close_price": 262.0, "realized_pnl_pct": 0.0, "holding_days": 1, "current_price": 265.0, "unrealized_pnl_pct": 1.15, "stage1_locked": true, "allocation_weight_pct": 16.2, "nav_contrib": 0.0, "trailing_locked": false, "trailing_stop_price": 262.0}, {"id": 21, "stock_id": "2464", "stock_name": "盟立", "market": "TWSE", "action": "LONG", "entry_date": "2026-12-28", "entry_price": 193.0, "stop_loss": 187.68, "take_profit": 211.62, "rr_ratio": 3.5, "tier_badge": "📈 機構戰術進攻 [防禦減權 90%]", "status": "TRAILING_TP", "close_date": "2026-12-29", "close_price": 201.24, "realized_pnl_pct": 4.27, "holding_days": 1, "current_price": 201.0, "unrealized_pnl_pct": 4.15, "stage1_locked": true, "allocation_weight_pct": 8.1, "nav_contrib": 0.35, "trailing_locked": true, "trailing_stop_price": 201.24}, {"id": 20, "stock_id": "4977", "stock_name": "眾達-KY", "market": "TWSE", "action": "SHORT", "entry_date": "2026-12-24", "entry_price": 127.5, "stop_loss": 133.62, "take_profit": 106.08, "rr_ratio": 3.5, "tier_badge": "📉 機構破位對沖 (Tier 1)", "status": "STOP_LOSS", "close_date": "2026-12-29", "close_price": 133.62, "realized_pnl_pct": -4.8, "holding_days": 2, "current_price": 141.5, "unrealized_pnl_pct": -10.98, "stage1_locked": false, "allocation_weight_pct": 12.0, "nav_contrib": -0.58, "trailing_locked": false, "trailing_stop_price": 0.0}, {"id": 19, "stock_id": "3163", "stock_name": "波若威", "market": "TPEX", "action": "SHORT", "entry_date": "2026-12-24", "entry_price": 337.5, "stop_loss": 353.7, "take_profit": 280.8, "rr_ratio": 3.5, "tier_badge": "📉 機構破位對沖 (Tier 1)", "status": "TRAILING_TP", "close_date": "2026-12-25", "close_price": 330.94, "realized_pnl_pct": 1.94, "holding_days": 1, "current_price": 323.0, "unrealized_pnl_pct": 4.3, "stage1_locked": true, "allocation_weight_pct": 12.0, "nav_contrib": 0.23, "trailing_locked": true, "trailing_stop_price": 330.94}, {"id": 17, "stock_id": "3491", "stock_name": "昇達科", "market": "TPEX", "action": "LONG", "entry_date": "2026-12-24", "entry_price": 1550.0, "stop_loss": 1492.79, "take_profit": 1750.24, "rr_ratio": 3.5, "tier_badge": "🌟 機構核心重壓 [防禦減權 90%]", "status": "BREAK_EVEN", "close_date": "2026-12-25", "close_price": 1550.0, "realized_pnl_pct": 0.0, "holding_days": 1, "current_price": 1505.0, "unrealized_pnl_pct": -2.9, "stage1_locked": true, "allocation_weight_pct": 16.2, "nav_contrib": 0.0, "trailing_locked": false, "trailing_stop_price": 1550.0}, {"id": 16, "stock_id": "6221", "stock_name": "晉泰", "market": "TPEX", "action": "LONG", "entry_date": "2026-12-24", "entry_price": 41.7, "stop_loss": 39.82, "take_profit": 48.28, "rr_ratio": 3.5, "tier_badge": "📈 機構戰術進攻 [防禦減權 90%]", "status": "TRAILING_TP", "close_date": "2026-12-25", "close_price": 43.5, "realized_pnl_pct": 4.32, "holding_days": 1, "current_price": 38.4, "unrealized_pnl_pct": -7.91, "stage1_locked": true, "allocation_weight_pct": 8.1, "nav_contrib": 0.35, "trailing_locked": true, "trailing_stop_price": 43.5}, {"id": 15, "stock_id": "3035", "stock_name": "智原", "market": "TWSE", "action": "LONG", "entry_date": "2026-12-24", "entry_price": 185.5, "stop_loss": 180.86, "take_profit": 201.74, "rr_ratio": 3.5, "tier_badge": "📈 機構戰術進攻 [防禦減權 90%]", "status": "TRAILING_TP", "close_date": "2026-12-28", "close_price": 188.79, "realized_pnl_pct": 1.77, "holding_days": 1, "current_price": 180.0, "unrealized_pnl_pct": -2.96, "stage1_locked": true, "allocation_weight_pct": 8.1, "nav_contrib": 0.14, "trailing_locked": true, "trailing_stop_price": 188.79}, {"id": 14, "stock_id": "3036", "stock_name": "文曄", "market": "TWSE", "action": "LONG", "entry_date": "2026-12-23", "entry_price": 198.0, "stop_loss": 190.36, "take_profit": 224.74, "rr_ratio": 3.5, "tier_badge": "📈 機構戰術進攻 [防禦減權 64%]", "status": "TRAILING_TP", "close_date": "2026-12-24", "close_price": 205.33, "realized_pnl_pct": 3.7, "holding_days": 1, "current_price": 214.5, "unrealized_pnl_pct": 8.33, "stage1_locked": true, "allocation_weight_pct": 6.2, "nav_contrib": 0.23, "trailing_locked": true, "trailing_stop_price": 205.33}, {"id": 13, "stock_id": "2449", "stock_name": "京元電子", "market": "TWSE", "action": "SHORT", "entry_date": "2026-12-23", "entry_price": 162.5, "stop_loss": 170.3, "take_profit": 135.2, "rr_ratio": 3.5, "tier_badge": "📉 機構破位對沖 (Tier 1)", "status": "BREAK_EVEN", "close_date": "2026-12-24", "close_price": 162.5, "realized_pnl_pct": 0.0, "holding_days": 1, "current_price": 162.0, "unrealized_pnl_pct": 0.31, "stage1_locked": true, "allocation_weight_pct": 12.0, "nav_contrib": 0.0, "trailing_locked": false, "trailing_stop_price": 162.5}, {"id": 12, "stock_id": "3711", "stock_name": "日月光投控", "market": "TWSE", "action": "SHORT", "entry_date": "2026-12-23", "entry_price": 496.5, "stop_loss": 520.33, "take_profit": 413.09, "rr_ratio": 3.5, "tier_badge": "📉 機構破位對沖 (Tier 1)", "status": "STOP_LOSS", "close_date": "2026-12-24", "close_price": 520.33, "realized_pnl_pct": -4.8, "holding_days": 1, "current_price": 508.0, "unrealized_pnl_pct": -2.32, "stage1_locked": false, "allocation_weight_pct": 12.0, "nav_contrib": -0.58, "trailing_locked": false, "trailing_stop_price": 0.0}, {"id": 11, "stock_id": "6472", "stock_name": "保瑞", "market": "TWSE", "action": "LONG", "entry_date": "2026-12-23", "entry_price": 372.0, "stop_loss": 355.26, "take_profit": 430.59, "rr_ratio": 3.5, "tier_badge": "📈 機構戰術進攻 [防禦減權 64%]", "status": "TRAILING_TP", "close_date": "2026-12-24", "close_price": 393.61, "realized_pnl_pct": 5.81, "holding_days": 1, "current_price": 380.5, "unrealized_pnl_pct": 2.28, "stage1_locked": true, "allocation_weight_pct": 5.8, "nav_contrib": 0.34, "trailing_locked": true, "trailing_stop_price": 393.61}, {"id": 10, "stock_id": "3005", "stock_name": "神基", "market": "TWSE", "action": "LONG", "entry_date": "2026-12-23", "entry_price": 123.0, "stop_loss": 118.38, "take_profit": 139.17, "rr_ratio": 3.5, "tier_badge": "📈 機構戰術進攻 [防禦減權 64%]", "status": "BREAK_EVEN", "close_date": "2026-12-24", "close_price": 123.0, "realized_pnl_pct": 0.0, "holding_days": 1, "current_price": 122.5, "unrealized_pnl_pct": -0.41, "stage1_locked": true, "allocation_weight_pct": 7.4, "nav_contrib": 0.0, "trailing_locked": false, "trailing_stop_price": 123.0}, {"id": 8, "stock_id": "2603", "stock_name": "長榮", "market": "TWSE", "action": "LONG", "entry_date": "2026-12-23", "entry_price": 256.5, "stop_loss": 249.81, "take_profit": 279.91, "rr_ratio": 3.5, "tier_badge": "🌟 機構核心重壓 [防禦減權 64%]", "status": "TRAILING_TP", "close_date": "2026-12-24", "close_price": 265.15, "realized_pnl_pct": 3.37, "holding_days": 1, "current_price": 256.0, "unrealized_pnl_pct": -0.19, "stage1_locked": true, "allocation_weight_pct": 17.5, "nav_contrib": 0.59, "trailing_locked": true, "trailing_stop_price": 265.15}, {"id": 7, "stock_id": "3324", "stock_name": "雙鴻", "market": "TPEX", "action": "SHORT", "entry_date": "2026-12-22", "entry_price": 842.0, "stop_loss": 882.42, "take_profit": 700.53, "rr_ratio": 3.5, "tier_badge": "📉 機構破位對沖 (Tier 1)", "status": "TRAILING_TP", "close_date": "2026-12-23", "close_price": 806.5, "realized_pnl_pct": 4.22, "holding_days": 1, "current_price": 759.0, "unrealized_pnl_pct": 9.86, "stage1_locked": true, "allocation_weight_pct": 12.0, "nav_contrib": 0.51, "trailing_locked": true, "trailing_stop_price": 806.5}, {"id": 6, "stock_id": "3081", "stock_name": "聯亞", "market": "TPEX", "action": "SHORT", "entry_date": "2026-12-22", "entry_price": 1490.0, "stop_loss": 1561.52, "take_profit": 1239.68, "rr_ratio": 3.5, "tier_badge": "📉 機構破位對沖 (Tier 1)", "status": "TRAILING_TP", "close_date": "2026-12-23", "close_price": 1430.82, "realized_pnl_pct": 3.97, "holding_days": 1, "current_price": 1345.0, "unrealized_pnl_pct": 9.73, "stage1_locked": true, "allocation_weight_pct": 12.0, "nav_contrib": 0.48, "trailing_locked": true, "trailing_stop_price": 1430.82}, {"id": 5, "stock_id": "6472", "stock_name": "保瑞", "market": "TWSE", "action": "LONG", "entry_date": "2026-12-22", "entry_price": 355.5, "stop_loss": 346.61, "take_profit": 386.61, "rr_ratio": 3.5, "tier_badge": "📈 機構戰術進攻 [防禦減權 64%]", "status": "TRAILING_TP", "close_date": "2026-12-23", "close_price": 371.33, "realized_pnl_pct": 4.45, "holding_days": 1, "current_price": 372.0, "unrealized_pnl_pct": 4.64, "stage1_locked": true, "allocation_weight_pct": 5.8, "nav_contrib": 0.26, "trailing_locked": true, "trailing_stop_price": 371.33}, {"id": 4, "stock_id": "6446", "stock_name": "藥華藥", "market": "TWSE", "action": "LONG", "entry_date": "2026-12-22", "entry_price": 1325.0, "stop_loss": 1265.38, "take_profit": 1533.67, "rr_ratio": 3.5, "tier_badge": "📈 機構戰術進攻 [防禦減權 64%]", "status": "TRAILING_TP", "close_date": "2026-12-23", "close_price": 1383.46, "realized_pnl_pct": 4.41, "holding_days": 1, "current_price": 1445.0, "unrealized_pnl_pct": 9.06, "stage1_locked": true, "allocation_weight_pct": 5.8, "nav_contrib": 0.26, "trailing_locked": true, "trailing_stop_price": 1383.46}, {"id": 3, "stock_id": "3443", "stock_name": "創意", "market": "TWSE", "action": "LONG", "entry_date": "2026-12-22", "entry_price": 6700.0, "stop_loss": 6532.5, "take_profit": 7286.25, "rr_ratio": 3.5, "tier_badge": "📈 機構戰術進攻 [防禦減權 64%]", "status": "STOP_LOSS", "close_date": "2026-12-23", "close_price": 6532.5, "realized_pnl_pct": -2.5, "holding_days": 1, "current_price": 6030.0, "unrealized_pnl_pct": -10.0, "stage1_locked": false, "allocation_weight_pct": 5.8, "nav_contrib": -0.14, "trailing_locked": false, "trailing_stop_price": 0.0}, {"id": 2, "stock_id": "3533", "stock_name": "嘉澤", "market": "TWSE", "action": "LONG", "entry_date": "2026-12-22", "entry_price": 1815.0, "stop_loss": 1757.82, "take_profit": 2015.13, "rr_ratio": 3.5, "tier_badge": "🌟 機構核心重壓 [防禦減權 64%]", "status": "STOP_LOSS", "close_date": "2026-12-23", "close_price": 1757.82, "realized_pnl_pct": -3.15, "holding_days": 1, "current_price": 1775.0, "unrealized_pnl_pct": -2.2, "stage1_locked": false, "allocation_weight_pct": 11.5, "nav_contrib": -0.36, "trailing_locked": false, "trailing_stop_price": 0.0}];
+        const RAW_TRACKER_DATA = [{"id": 33, "stock_id": "3711", "stock_name": "日月光投控", "market": "TWSE", "action": "SHORT", "entry_date": "2026-12-30", "entry_price": 514.0, "stop_loss": 532.19, "take_profit": 454.44, "rr_ratio": 3.27, "tier_badge": "📉 機構破位對沖 (Tier 1)", "status": "HOLDING", "close_date": null, "close_price": null, "realized_pnl_pct": 0.0, "holding_days": 0, "current_price": 514.0, "unrealized_pnl_pct": 0.0, "stage1_locked": false, "allocation_weight_pct": 12.0, "nav_contrib": 0.0, "trailing_locked": false, "trailing_stop_price": 0.0}, {"id": 32, "stock_id": "6206", "stock_name": "飛捷", "market": "TWSE", "action": "LONG", "entry_date": "2026-12-30", "entry_price": 130.0, "stop_loss": 125.15, "take_profit": 145.56, "rr_ratio": 3.21, "tier_badge": "📈 機構戰術進攻 [防禦減權 50%]", "status": "HOLDING", "close_date": null, "close_price": null, "realized_pnl_pct": 0.0, "holding_days": 0, "current_price": 130.0, "unrealized_pnl_pct": 0.0, "stage1_locked": false, "allocation_weight_pct": 4.5, "nav_contrib": 0.0, "trailing_locked": false, "trailing_stop_price": 0.0}, {"id": 30, "stock_id": "6206", "stock_name": "飛捷", "market": "TWSE", "action": "LONG", "entry_date": "2026-12-29", "entry_price": 130.5, "stop_loss": 121.73, "take_profit": 142.81, "rr_ratio": 1.4, "tier_badge": "📈 機構戰術進攻 [防禦減權 50%]", "status": "HOLDING", "close_date": null, "close_price": null, "realized_pnl_pct": 0.0, "holding_days": 1, "current_price": 130.0, "unrealized_pnl_pct": -0.38, "stage1_locked": false, "allocation_weight_pct": 4.5, "nav_contrib": -0.02, "trailing_locked": false, "trailing_stop_price": 0.0}, {"id": 29, "stock_id": "6414", "stock_name": "樺漢", "market": "TWSE", "action": "LONG", "entry_date": "2026-12-29", "entry_price": 375.5, "stop_loss": 348.23, "take_profit": 407.81, "rr_ratio": 1.18, "tier_badge": "📈 機構戰術進攻 [防禦減權 77%]", "status": "HOLDING", "close_date": null, "close_price": null, "realized_pnl_pct": 0.0, "holding_days": 1, "current_price": 368.5, "unrealized_pnl_pct": -1.86, "stage1_locked": false, "allocation_weight_pct": 6.9, "nav_contrib": -0.13, "trailing_locked": false, "trailing_stop_price": 0.0}, {"id": 28, "stock_id": "6697", "stock_name": "東捷資訊", "market": "TPEX", "action": "LONG", "entry_date": "2026-12-28", "entry_price": 67.4, "stop_loss": 60.83, "take_profit": 81.5, "rr_ratio": 2.15, "tier_badge": "📈 機構戰術進攻 [防禦減權 90%]", "status": "HOLDING", "close_date": null, "close_price": null, "realized_pnl_pct": 0.0, "holding_days": 2, "current_price": 78.7, "unrealized_pnl_pct": 16.77, "stage1_locked": false, "allocation_weight_pct": 8.1, "nav_contrib": 1.36, "trailing_locked": false, "trailing_stop_price": 0.0}, {"id": 23, "stock_id": "2453", "stock_name": "凌群", "market": "TWSE", "action": "LONG", "entry_date": "2026-12-28", "entry_price": 60.2, "stop_loss": 55.39, "take_profit": 69.24, "rr_ratio": 1.88, "tier_badge": "📈 機構戰術進攻 [防禦減權 90%]", "status": "HOLDING", "close_date": null, "close_price": null, "realized_pnl_pct": 0.0, "holding_days": 2, "current_price": 66.8, "unrealized_pnl_pct": 10.96, "stage1_locked": false, "allocation_weight_pct": 8.1, "nav_contrib": 0.89, "trailing_locked": false, "trailing_stop_price": 0.0}, {"id": 22, "stock_id": "6285", "stock_name": "啟碁", "market": "TWSE", "action": "LONG", "entry_date": "2026-12-28", "entry_price": 262.0, "stop_loss": 245.1, "take_profit": 308.69, "rr_ratio": 2.76, "tier_badge": "🌟 機構核心重壓 [防禦減權 90%]", "status": "HOLDING", "close_date": null, "close_price": null, "realized_pnl_pct": 0.0, "holding_days": 2, "current_price": 271.5, "unrealized_pnl_pct": 3.63, "stage1_locked": false, "allocation_weight_pct": 16.2, "nav_contrib": 0.59, "trailing_locked": false, "trailing_stop_price": 0.0}, {"id": 21, "stock_id": "2464", "stock_name": "盟立", "market": "TWSE", "action": "LONG", "entry_date": "2026-12-28", "entry_price": 193.0, "stop_loss": 178.94, "take_profit": 234.19, "rr_ratio": 2.93, "tier_badge": "📈 機構戰術進攻 [防禦減權 90%]", "status": "HOLDING", "close_date": null, "close_price": null, "realized_pnl_pct": 0.0, "holding_days": 2, "current_price": 203.5, "unrealized_pnl_pct": 5.44, "stage1_locked": false, "allocation_weight_pct": 8.1, "nav_contrib": 0.44, "trailing_locked": false, "trailing_stop_price": 0.0}, {"id": 18, "stock_id": "4743", "stock_name": "合一", "market": "TPEX", "action": "LONG", "entry_date": "2026-12-24", "entry_price": 46.9, "stop_loss": 44.17, "take_profit": 52.73, "rr_ratio": 2.14, "tier_badge": "📈 機構戰術進攻 [防禦減權 90%]", "status": "HOLDING", "close_date": null, "close_price": null, "realized_pnl_pct": 0.0, "holding_days": 3, "current_price": 46.15, "unrealized_pnl_pct": -1.6, "stage1_locked": false, "allocation_weight_pct": 8.1, "nav_contrib": -0.13, "trailing_locked": false, "trailing_stop_price": 0.0}, {"id": 13, "stock_id": "2449", "stock_name": "京元電子", "market": "TWSE", "action": "SHORT", "entry_date": "2026-12-23", "entry_price": 162.5, "stop_loss": 176.83, "take_profit": 141.0, "rr_ratio": 1.5, "tier_badge": "📉 機構破位對沖 (Tier 1)", "status": "HOLDING", "close_date": null, "close_price": null, "realized_pnl_pct": 0.0, "holding_days": 4, "current_price": 168.0, "unrealized_pnl_pct": -3.38, "stage1_locked": false, "allocation_weight_pct": 12.0, "nav_contrib": -0.41, "trailing_locked": false, "trailing_stop_price": 0.0}, {"id": 12, "stock_id": "3711", "stock_name": "日月光投控", "market": "TWSE", "action": "SHORT", "entry_date": "2026-12-23", "entry_price": 496.5, "stop_loss": 546.71, "take_profit": 445.88, "rr_ratio": 1.01, "tier_badge": "📉 機構破位對沖 (Tier 1)", "status": "HOLDING", "close_date": null, "close_price": null, "realized_pnl_pct": 0.0, "holding_days": 4, "current_price": 514.0, "unrealized_pnl_pct": -3.52, "stage1_locked": false, "allocation_weight_pct": 12.0, "nav_contrib": -0.42, "trailing_locked": false, "trailing_stop_price": 0.0}, {"id": 11, "stock_id": "6472", "stock_name": "保瑞", "market": "TWSE", "action": "LONG", "entry_date": "2026-12-23", "entry_price": 372.0, "stop_loss": 345.25, "take_profit": 415.75, "rr_ratio": 1.64, "tier_badge": "📈 機構戰術進攻 [防禦減權 64%]", "status": "HOLDING", "close_date": null, "close_price": null, "realized_pnl_pct": 0.0, "holding_days": 4, "current_price": 377.0, "unrealized_pnl_pct": 1.34, "stage1_locked": false, "allocation_weight_pct": 5.8, "nav_contrib": 0.08, "trailing_locked": false, "trailing_stop_price": 0.0}, {"id": 10, "stock_id": "3005", "stock_name": "神基", "market": "TWSE", "action": "LONG", "entry_date": "2026-12-23", "entry_price": 123.0, "stop_loss": 116.69, "take_profit": 130.94, "rr_ratio": 1.26, "tier_badge": "📈 機構戰術進攻 [防禦減權 64%]", "status": "HOLDING", "close_date": null, "close_price": null, "realized_pnl_pct": 0.0, "holding_days": 4, "current_price": 126.0, "unrealized_pnl_pct": 2.44, "stage1_locked": false, "allocation_weight_pct": 7.4, "nav_contrib": 0.18, "trailing_locked": false, "trailing_stop_price": 0.0}, {"id": 8, "stock_id": "2603", "stock_name": "長榮", "market": "TWSE", "action": "LONG", "entry_date": "2026-12-23", "entry_price": 256.5, "stop_loss": 251.46, "take_profit": 272.12, "rr_ratio": 3.1, "tier_badge": "🌟 機構核心重壓 [防禦減權 64%]", "status": "HOLDING", "close_date": null, "close_price": null, "realized_pnl_pct": 0.0, "holding_days": 4, "current_price": 269.5, "unrealized_pnl_pct": 5.07, "stage1_locked": false, "allocation_weight_pct": 17.5, "nav_contrib": 0.89, "trailing_locked": false, "trailing_stop_price": 0.0}, {"id": 7, "stock_id": "3324", "stock_name": "雙鴻", "market": "TPEX", "action": "SHORT", "entry_date": "2026-12-22", "entry_price": 842.0, "stop_loss": 941.42, "take_profit": 723.75, "rr_ratio": 1.19, "tier_badge": "📉 機構破位對沖 (Tier 1)", "status": "HOLDING", "close_date": null, "close_price": null, "realized_pnl_pct": 0.0, "holding_days": 5, "current_price": 814.0, "unrealized_pnl_pct": 3.33, "stage1_locked": false, "allocation_weight_pct": 12.0, "nav_contrib": 0.4, "trailing_locked": false, "trailing_stop_price": 0.0}, {"id": 1, "stock_id": "2609", "stock_name": "陽明", "market": "TWSE", "action": "LONG", "entry_date": "2026-12-22", "entry_price": 60.8, "stop_loss": 59.16, "take_profit": 64.11, "rr_ratio": 2.02, "tier_badge": "🌟 機構核心重壓 [防禦減權 64%]", "status": "HOLDING", "close_date": null, "close_price": null, "realized_pnl_pct": 0.0, "holding_days": 5, "current_price": 62.5, "unrealized_pnl_pct": 2.8, "stage1_locked": false, "allocation_weight_pct": 18.0, "nav_contrib": 0.5, "trailing_locked": false, "trailing_stop_price": 0.0}, {"id": 31, "stock_id": "4977", "stock_name": "眾達-KY", "market": "TWSE", "action": "SHORT", "entry_date": "2026-12-29", "entry_price": 141.5, "stop_loss": 146.9, "take_profit": 117.31, "rr_ratio": 4.48, "tier_badge": "📉 機構破位對沖 (Tier 1)", "status": "STOP_LOSS", "close_date": "2026-12-30", "close_price": 146.9, "realized_pnl_pct": -3.82, "holding_days": 1, "current_price": 139.0, "unrealized_pnl_pct": 1.77, "stage1_locked": false, "allocation_weight_pct": 12.0, "nav_contrib": -0.46, "trailing_locked": false, "trailing_stop_price": 0.0}, {"id": 27, "stock_id": "5243", "stock_name": "乙盛-KY", "market": "TWSE", "action": "SHORT", "entry_date": "2026-12-28", "entry_price": 71.5, "stop_loss": 76.53, "take_profit": 65.61, "rr_ratio": 1.17, "tier_badge": "📉 機構破位對沖 (Tier 1)", "status": "STOP_LOSS", "close_date": "2026-12-29", "close_price": 76.53, "realized_pnl_pct": -7.03, "holding_days": 1, "current_price": 78.6, "unrealized_pnl_pct": -9.93, "stage1_locked": false, "allocation_weight_pct": 12.0, "nav_contrib": -0.84, "trailing_locked": false, "trailing_stop_price": 0.0}, {"id": 26, "stock_id": "2454", "stock_name": "聯發科", "market": "TWSE", "action": "SHORT", "entry_date": "2026-12-28", "entry_price": 3475.0, "stop_loss": 3706.04, "take_profit": 3066.88, "rr_ratio": 1.77, "tier_badge": "📉 機構破位對沖 (Tier 1)", "status": "STOP_LOSS", "close_date": "2026-12-30", "close_price": 3706.04, "realized_pnl_pct": -6.65, "holding_days": 2, "current_price": 3720.0, "unrealized_pnl_pct": -7.05, "stage1_locked": false, "allocation_weight_pct": 12.0, "nav_contrib": -0.8, "trailing_locked": false, "trailing_stop_price": 0.0}, {"id": 25, "stock_id": "2059", "stock_name": "川湖", "market": "TWSE", "action": "SHORT", "entry_date": "2026-12-28", "entry_price": 5870.0, "stop_loss": 6213.54, "take_profit": 4744.38, "rr_ratio": 3.28, "tier_badge": "📉 機構破位對沖 (Tier 1)", "status": "STOP_LOSS", "close_date": "2026-12-29", "close_price": 6213.54, "realized_pnl_pct": -5.85, "holding_days": 1, "current_price": 6455.0, "unrealized_pnl_pct": -9.97, "stage1_locked": false, "allocation_weight_pct": 12.0, "nav_contrib": -0.7, "trailing_locked": false, "trailing_stop_price": 0.0}, {"id": 24, "stock_id": "2449", "stock_name": "京元電子", "market": "TWSE", "action": "SHORT", "entry_date": "2026-12-28", "entry_price": 160.5, "stop_loss": 171.38, "take_profit": 133.38, "rr_ratio": 2.49, "tier_badge": "📉 機構破位對沖 (Tier 1)", "status": "STOP_LOSS", "close_date": "2026-12-29", "close_price": 171.38, "realized_pnl_pct": -6.78, "holding_days": 1, "current_price": 171.0, "unrealized_pnl_pct": -6.54, "stage1_locked": false, "allocation_weight_pct": 12.0, "nav_contrib": -0.81, "trailing_locked": false, "trailing_stop_price": 0.0}, {"id": 20, "stock_id": "4977", "stock_name": "眾達-KY", "market": "TWSE", "action": "SHORT", "entry_date": "2026-12-24", "entry_price": 127.5, "stop_loss": 138.73, "take_profit": 110.31, "rr_ratio": 1.53, "tier_badge": "📉 機構破位對沖 (Tier 1)", "status": "STOP_LOSS", "close_date": "2026-12-29", "close_price": 138.73, "realized_pnl_pct": -8.81, "holding_days": 2, "current_price": 141.5, "unrealized_pnl_pct": -10.98, "stage1_locked": false, "allocation_weight_pct": 12.0, "nav_contrib": -1.06, "trailing_locked": false, "trailing_stop_price": 0.0}, {"id": 19, "stock_id": "3163", "stock_name": "波若威", "market": "TPEX", "action": "SHORT", "entry_date": "2026-12-24", "entry_price": 337.5, "stop_loss": 362.5, "take_profit": 258.5, "rr_ratio": 3.16, "tier_badge": "📉 機構破位對沖 (Tier 1)", "status": "STOP_LOSS", "close_date": "2026-12-30", "close_price": 365.5, "realized_pnl_pct": -8.3, "holding_days": 3, "current_price": 390.5, "unrealized_pnl_pct": -15.7, "stage1_locked": false, "allocation_weight_pct": 12.0, "nav_contrib": -1.0, "trailing_locked": false, "trailing_stop_price": 0.0}, {"id": 17, "stock_id": "3491", "stock_name": "昇達科", "market": "TPEX", "action": "LONG", "entry_date": "2026-12-24", "entry_price": 1550.0, "stop_loss": 1458.96, "take_profit": 1818.12, "rr_ratio": 2.95, "tier_badge": "🌟 機構核心重壓 [防禦減權 90%]", "status": "STOP_LOSS", "close_date": "2026-12-28", "close_price": 1458.96, "realized_pnl_pct": -5.87, "holding_days": 1, "current_price": 1505.0, "unrealized_pnl_pct": -2.9, "stage1_locked": false, "allocation_weight_pct": 16.2, "nav_contrib": -0.95, "trailing_locked": false, "trailing_stop_price": 0.0}, {"id": 16, "stock_id": "6221", "stock_name": "晉泰", "market": "TPEX", "action": "LONG", "entry_date": "2026-12-24", "entry_price": 41.7, "stop_loss": 39.3, "take_profit": 51.6, "rr_ratio": 4.12, "tier_badge": "📈 機構戰術進攻 [防禦減權 90%]", "status": "STOP_LOSS", "close_date": "2026-12-28", "close_price": 39.3, "realized_pnl_pct": -5.76, "holding_days": 1, "current_price": 38.4, "unrealized_pnl_pct": -7.91, "stage1_locked": false, "allocation_weight_pct": 8.1, "nav_contrib": -0.47, "trailing_locked": false, "trailing_stop_price": 0.0}, {"id": 15, "stock_id": "3035", "stock_name": "智原", "market": "TWSE", "action": "LONG", "entry_date": "2026-12-24", "entry_price": 185.5, "stop_loss": 177.88, "take_profit": 212.38, "rr_ratio": 3.53, "tier_badge": "📈 機構戰術進攻 [防禦減權 90%]", "status": "STOP_LOSS", "close_date": "2026-12-28", "close_price": 177.88, "realized_pnl_pct": -4.11, "holding_days": 1, "current_price": 180.0, "unrealized_pnl_pct": -2.96, "stage1_locked": false, "allocation_weight_pct": 8.1, "nav_contrib": -0.33, "trailing_locked": false, "trailing_stop_price": 0.0}, {"id": 14, "stock_id": "3036", "stock_name": "文曄", "market": "TWSE", "action": "LONG", "entry_date": "2026-12-23", "entry_price": 198.0, "stop_loss": 184.62, "take_profit": 212.62, "rr_ratio": 1.09, "tier_badge": "📈 機構戰術進攻 [防禦減權 64%]", "status": "TRAILING_TP", "close_date": "2026-12-30", "close_price": 214.0, "realized_pnl_pct": 8.08, "holding_days": 4, "current_price": 207.0, "unrealized_pnl_pct": 4.55, "stage1_locked": false, "allocation_weight_pct": 6.2, "nav_contrib": 0.5, "trailing_locked": true, "trailing_stop_price": 216.0}, {"id": 9, "stock_id": "6199", "stock_name": "天品", "market": "TPEX", "action": "LONG", "entry_date": "2026-12-23", "entry_price": 187.5, "stop_loss": 186.27, "take_profit": 192.19, "rr_ratio": 3.81, "tier_badge": "📈 機構戰術進攻 [防禦減權 64%]", "status": "TRAILING_TP", "close_date": "2026-12-30", "close_price": 191.0, "realized_pnl_pct": 1.87, "holding_days": 4, "current_price": 191.0, "unrealized_pnl_pct": 1.87, "stage1_locked": false, "allocation_weight_pct": 9.6, "nav_contrib": 0.18, "trailing_locked": true, "trailing_stop_price": 191.0}, {"id": 6, "stock_id": "3081", "stock_name": "聯亞", "market": "TPEX", "action": "SHORT", "entry_date": "2026-12-22", "entry_price": 1490.0, "stop_loss": 1702.92, "take_profit": 1211.25, "rr_ratio": 1.31, "tier_badge": "📉 機構破位對沖 (Tier 1)", "status": "TRAILING_TP", "close_date": "2026-12-29", "close_price": 1335.0, "realized_pnl_pct": 10.4, "holding_days": 4, "current_price": 1390.0, "unrealized_pnl_pct": 6.71, "stage1_locked": false, "allocation_weight_pct": 12.0, "nav_contrib": 1.25, "trailing_locked": true, "trailing_stop_price": 1325.0}, {"id": 5, "stock_id": "6472", "stock_name": "保瑞", "market": "TWSE", "action": "LONG", "entry_date": "2026-12-22", "entry_price": 355.5, "stop_loss": 332.0, "take_profit": 397.5, "rr_ratio": 1.79, "tier_badge": "📈 機構戰術進攻 [防禦減權 64%]", "status": "TRAILING_TP", "close_date": "2026-12-28", "close_price": 367.5, "realized_pnl_pct": 3.38, "holding_days": 3, "current_price": 372.0, "unrealized_pnl_pct": 4.64, "stage1_locked": false, "allocation_weight_pct": 5.8, "nav_contrib": 0.2, "trailing_locked": true, "trailing_stop_price": 367.5}, {"id": 4, "stock_id": "6446", "stock_name": "藥華藥", "market": "TWSE", "action": "LONG", "entry_date": "2026-12-22", "entry_price": 1325.0, "stop_loss": 1241.25, "take_profit": 1466.25, "rr_ratio": 1.69, "tier_badge": "📈 機構戰術進攻 [防禦減權 64%]", "status": "TRAILING_TP", "close_date": "2026-12-28", "close_price": 1395.0, "realized_pnl_pct": 5.28, "holding_days": 3, "current_price": 1445.0, "unrealized_pnl_pct": 9.06, "stage1_locked": false, "allocation_weight_pct": 5.8, "nav_contrib": 0.31, "trailing_locked": true, "trailing_stop_price": 1395.0}, {"id": 3, "stock_id": "3443", "stock_name": "創意", "market": "TWSE", "action": "LONG", "entry_date": "2026-12-22", "entry_price": 6700.0, "stop_loss": 6391.04, "take_profit": 7961.88, "rr_ratio": 4.08, "tier_badge": "📈 機構戰術進攻 [防禦減權 64%]", "status": "STOP_LOSS", "close_date": "2026-12-23", "close_price": 6391.04, "realized_pnl_pct": -4.61, "holding_days": 1, "current_price": 6030.0, "unrealized_pnl_pct": -10.0, "stage1_locked": false, "allocation_weight_pct": 5.8, "nav_contrib": -0.27, "trailing_locked": false, "trailing_stop_price": 0.0}, {"id": 2, "stock_id": "3533", "stock_name": "嘉澤", "market": "TWSE", "action": "LONG", "entry_date": "2026-12-22", "entry_price": 1815.0, "stop_loss": 1718.75, "take_profit": 2043.75, "rr_ratio": 2.38, "tier_badge": "🌟 機構核心重壓 [防禦減權 64%]", "status": "STOP_LOSS", "close_date": "2026-12-28", "close_price": 1718.75, "realized_pnl_pct": -5.3, "holding_days": 3, "current_price": 1725.0, "unrealized_pnl_pct": -4.96, "stage1_locked": false, "allocation_weight_pct": 11.5, "nav_contrib": -0.61, "trailing_locked": false, "trailing_stop_price": 0.0}];
         const ACTIVE_STOCK_IDS = new Set(["0050", "0056", "1303", "1503", "1504", "1513", "1514", "1519", "1536", "1597", "1609", "1795", "1802", "1907", "2049", "2059", "2233", "2254", "2303", "2308", "2313", "2317", "2327", "2330", "2354", "2356", "2359", "2368", "2376", "2377", "2379", "2382", "2383", "2395", "2449", "2451", "2454", "2464", "2480", "2492", "2603", "2606", "2609", "2615", "2618", "2634", "2637", "2880", "2886", "2891", "2912", "3014", "3017", "3022", "3026", "3029", "3036", "3037", "3081", "3088", "3105", "3131", "3163", "3211", "3227", "3231", "3260", "3324", "3363", "3413", "3443", "3450", "3491", "3529", "3533", "3558", "3583", "3587", "3596", "3653", "3661", "3665", "3680", "3704", "3711", "3715", "4147", "4510", "4540", "4561", "4583", "4908", "4919", "4966", "4967", "4977", "4979", "5243", "5388", "6112", "6146", "6148", "6150", "6166", "6183", "6187", "6188", "6196", "6199", "6206", "6214", "6215", "6245", "6263", "6285", "6414", "6415", "6416", "6442", "6446", "6451", "6472", "6488", "6526", "6589", "6640", "6689", "6690", "6811", "6829", "6907", "7714", "7765", "7777", "7823", "8033", "8046", "8050", "8081", "8099", "8210", "8234", "8272", "8299", "8374", "8996", "TAIEX", "TPEx", "TX"]);
         let currentTrackerFilter = 'ALL';
         let currentTrackerPage = 1;
@@ -5197,14 +5197,15 @@
                         let statusBadge = '';
                         if (r.status === 'HOLDING') {
                             if (r.trailing_locked && r.trailing_stop_price > 0) {
-                                statusBadge = `<span class="t-status-holding" style="background:rgba(16,185,129,0.2); color:#34d399; border:1px solid rgba(16,185,129,0.4); padding:3px 8px; border-radius:4px; font-weight:700; font-size:12px;">🚀 移動鎖利 ($${r.trailing_stop_price.toFixed(1)})</span>`;
+                                statusBadge = `<span class="t-status-holding" style="background:rgba(16,185,129,0.2); color:#34d399; border:1px solid rgba(16,185,129,0.4); padding:3px 8px; border-radius:4px; font-weight:700; font-size:12px;">🚀 移動鎖利 ($${r.trailing_stop_price.toFixed(2)})</span>`;
                             } else if (r.stage1_locked) {
                                 statusBadge = '<span class="t-status-holding" style="background:rgba(99,102,241,0.25); color:#a5b4fc; border:1px solid rgba(99,102,241,0.5); padding:3px 8px; border-radius:4px; font-weight:600; font-size:12px;">🔵 持倉中 (已保本)</span>';
                             } else {
                                 statusBadge = '<span class="t-status-holding">🔵 持倉中</span>';
                             }
                         } else if (r.status === 'TRAILING_TP') {
-                            statusBadge = `<span class="t-status-tp" style="background:rgba(16,185,129,0.2); color:#10b981; border:1px solid rgba(16,185,129,0.4); padding:3px 8px; border-radius:4px; font-weight:700; font-size:12px;">🚀 移動停利 (+${(r.realized_pnl_pct||0).toFixed(1)}%)</span>`;
+                            const tpVal = r.realized_pnl_pct || 0;
+                            statusBadge = `<span class="t-status-tp" style="background:rgba(16,185,129,0.2); color:#10b981; border:1px solid rgba(16,185,129,0.4); padding:3px 8px; border-radius:4px; font-weight:700; font-size:12px;">🚀 移動停利 (${tpVal >= 0 ? '+' : ''}${tpVal.toFixed(1)}%)</span>`;
                         } else if (r.status === 'TAKE_PROFIT') {
                             statusBadge = `<span class="t-status-tp">🟢 達標停利 (+${(r.realized_pnl_pct||0).toFixed(1)}%)</span>`;
                         } else if (r.status === 'BREAK_EVEN') {
